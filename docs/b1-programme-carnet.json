@@ -1,0 +1,113 @@
+{
+  "version": 2,
+  "debut": "2026-11-30",
+  "fin": "2027-01-03",
+  "journalDebut": "2026-11-02",
+  "semainesParCycle": 5,
+  "cycles": [
+    { "num": 1, "titre": "Niveau 0", "court": "N0" }
+  ],
+  "regles": { "monter": 0.5, "descendre": "deuxSemaines", "minSeances": 2 },
+  "minimale": {
+    "matin": { "A": "10 push-up + 20 air squats", "B": "10 ring rows + 20 swings à 20 kg" },
+    "midi": "Au moins 5 min d'activité au choix : marche, corde ou flow rope",
+    "soir": "Dead hang 1 × 1 min, deep squat 2 min et les 2 exercices pied"
+  },
+  "textes": {
+    "avant": "Le niveau 0 commence le lundi 30 novembre. Ce que tu notes avant ne compte ni dans la progression ni dans la tenue.",
+    "apres": "Le niveau 0 s'est terminé le dimanche 3 janvier. Niveau 1 en cycles de 5 semaines à partir du lundi 4 janvier 2027 : à définir. En attendant, le carnet garde le niveau 0."
+  },
+  "moments": [
+    {
+      "id": "matin", "titre": "Matin",
+      "sousMenus": [
+        { "id": "respiration", "titre": "Réveil", "objectif": "Facultatif : ne compte pas dans la tenue.", "offVisible": true,
+          "items": [
+            { "id": "respi", "nom": "Respiration", "type": "pratique", "cibleTexte": "1 pratique", "bonus": true, "tag": "facultatif" },
+            { "id": "reveil_lee", "nom": "Routine du réveil (Lee)", "type": "pratique", "bonus": true, "tag": "facultatif",
+              "cibleTexte": "Au lit, 3 s / 2 s : étirement 5, dos cambré 5, jambes 12, abdos 10, puis sit-up 5, relevés de jambes 5" }
+          ] },
+        { "id": "mobilite_m", "titre": "Équilibre", "objectif": "Cheville et pied.",
+          "items": [
+            { "id": "equilibre_m", "nom": "Équilibre unipodal", "type": "duree", "series": 1, "val": 60, "suffixe": " /pied" }
+          ] },
+        { "id": "echauf", "titre": "Échauffement", "objectif": "5 min de crawl au choix (bear, cat, crab walk), puis deep squat en mouvement. Quelques rotations de poignets avant de te mettre à quatre pattes.",
+          "items": [
+            { "id": "crawl", "nom": "Crawl", "type": "duree", "val": 300, "detail": "bear, cat ou crab walk, au choix" },
+            { "id": "deepsquat_m", "nom": "Deep squat en mouvement", "type": "duree", "val": 120, "detail": "pour t'échauffer" }
+          ] },
+        { "id": "muscu", "titre": "Musculation", "muscu": true, "objectif": "Push, pull, leg, core (un seul exercice en suspension par séance, pour le grip) : 1 série par exercice, technique propre.",
+          "items": [
+            { "id": "pushup", "nom": "Push-up", "type": "reps", "series": 1, "si": ["A"], "champCharge": "texte",
+              "prog": { "pas": 2, "niveaux": [ { "nom": "Push-up", "min": 10, "max": 20 }, { "nom": "Push-up déclinées", "min": 10, "max": 20 } ] } },
+            { "id": "kbpress", "nom": "KB press", "type": "reps", "series": 1, "si": ["B"], "champCharge": "texte", "suffixe": " /bras",
+              "prog": { "pas": 2, "niveaux": [ { "charge": 16, "min": 6, "max": 12 }, { "charge": 20, "min": 6, "max": 12 }, { "charge": 24, "min": 6, "max": 12 } ] } },
+            { "id": "pullup", "nom": "Pull-up", "type": "reps", "series": 1, "si": ["A"], "champCharge": "texte",
+              "prog": { "pas": 2, "niveaux": [ { "nom": "Pull-up bande verte", "min": 3, "max": 10 }, { "nom": "Pull-up bande bleue", "min": 3, "max": 10 }, { "nom": "Pull-up bande noire", "min": 3, "max": 10 }, { "nom": "Pull-up", "min": 3, "max": 10 } ] } },
+            { "id": "ringrows", "nom": "Ring rows", "type": "reps", "series": 1, "si": ["B"], "champCharge": "texte",
+              "prog": { "pas": 2, "niveaux": [ { "nom": "Ring rows", "min": 10, "max": 20 }, { "nom": "Ring rows corps plus horizontal", "min": 10, "max": 20 }, { "nom": "Ring rows pieds surélevés", "min": 10, "max": 20 } ] } },
+            { "id": "goblet", "nom": "Goblet squat", "type": "reps", "series": 1, "si": ["A"], "champCharge": "texte",
+              "prog": { "pas": 2, "niveaux": [ { "nom": "Goblet squat", "charge": 16, "min": 10, "max": 20 }, { "nom": "Goblet squat", "charge": 20, "min": 10, "max": 20 }, { "nom": "Goblet squat", "charge": 24, "min": 10, "max": 20 } ] } },
+            { "id": "swing", "nom": "KB swing", "type": "reps", "series": 3, "seriesWE": 6, "si": ["B"], "champCharge": "texte",
+              "val": 10, "detail": "talk test avant chaque série",
+              "paliers": { "semainesMin": 4, "charges": [[20, 20, 20], [20, 20, 24], [20, 24, 24], [24, 24, 24], [24, 24, 32], [24, 32, 32], [32, 32, 32]] } },
+            { "id": "carry", "nom": "KB carry", "type": "duree", "series": 1, "si": ["A"], "champCharge": "texte", "suffixe": " /main",
+              "prog": { "pas": 30, "niveaux": [ { "charge": 24, "min": 30, "max": 120 }, { "charge": 32, "min": 30, "max": 120 } ] } },
+            { "id": "hlr", "nom": "Hanging leg raises", "type": "reps", "series": 1, "si": ["B"], "champCharge": "texte",
+              "prog": { "pas": 2, "niveaux": [ { "nom": "Hanging leg raises", "min": 5, "max": 20 } ] } }
+          ] },
+        { "id": "etirements_m", "titre": "Étirements", "objectif": "Un étirement par jour : prayer stretch les jours A, pancake les jours B. Tenues de 30 s : épaules et adducteurs.",
+          "items": [
+            { "id": "prayer", "nom": "Prayer stretch", "type": "duree", "series": 1, "val": 30, "si": ["A"] },
+            { "id": "pancake", "nom": "Pancake", "type": "duree", "series": 1, "val": 30, "si": ["B"] }
+          ] },
+        { "id": "bonus_we", "titre": "Bonus du week-end", "objectif": "Si tu as le temps. Ne compte pas dans la tenue.",
+          "items": [
+            { "id": "serie2", "nom": "2e série de la séance du jour", "type": "libre", "si": ["WE"], "bonus": true, "cibleTexte": "Refais les 4 exercices une fois" },
+            { "id": "cossack", "nom": "Cossack squat", "type": "reps", "series": 2, "val": 10, "suffixe": " /côté", "si": ["WE"], "bonus": true }
+          ] }
+      ]
+    },
+    {
+      "id": "midi", "titre": "Midi",
+      "sousMenus": [
+        { "id": "cardio", "titre": "Cardio", "objectif": "Fond aérobie.",
+          "items": [
+            { "id": "cardio", "nom": "Cardio", "type": "cardio", "cibleTexte": "Marche ou flow rope", "choix": ["Marche", "Flow rope", "Corde"], "dureeDefaut": 30 }
+          ] }
+      ]
+    },
+    {
+      "id": "soir", "titre": "Soir",
+      "sousMenus": [
+        { "id": "mobilite_s", "titre": "Mobilité", "objectif": "Amplitude utile au combat : hanches, chevilles, épaules.",
+          "items": [
+            { "id": "deepsquat_s", "nom": "Deep squat + curls", "type": "duree", "val": 120, "champCharge": "kg", "detail": "curls pendant toute la tenue",
+              "extra": { "f": "curls", "libelle": "Curls", "unite": "curls" } },
+            { "id": "hang", "nom": "Dead hang", "type": "duree", "series": 1, "val": 60 }
+          ] },
+        { "id": "pied", "titre": "Pied et équilibre", "objectif": "Les 2 exercices de la semaine : renomme-les quand ils changent.",
+          "items": [
+            { "id": "pied1", "nom": "Exercice pied 1", "type": "libre", "nomLibre": true, "cibleLibre": true, "placeholder": "ex. fente profonde avec élastique" },
+            { "id": "pied2", "nom": "Exercice pied 2", "type": "libre", "nomLibre": true, "cibleLibre": true, "placeholder": "ex. rotation externe au mur" },
+            { "id": "equilibre_s", "nom": "Équilibre unipodal", "type": "duree", "series": 1, "val": 60, "suffixe": " /pied" }
+          ] },
+        { "id": "shadow", "titre": "Shadow", "objectif": "Sans sauts : garde haute, retour en garde après chaque coup.",
+          "items": [
+            { "id": "shadow_soir", "nom": "Shadow sans sauts", "type": "duree", "val": 180 }
+          ] },
+        { "id": "facultatif_s", "titre": "Facultatif", "objectif": "Ne compte pas dans la tenue. Horse stance les jours A, chaise les jours B.",
+          "items": [
+            { "id": "medit", "nom": "Petit Bambou", "type": "pratique", "cibleTexte": "1 séance", "bonus": true, "tag": "facultatif" },
+            { "id": "horse_stance", "nom": "Horse stance", "type": "duree", "series": 1, "si": ["A"], "bonus": true, "tag": "facultatif", "champCharge": "texte",
+              "prog": { "pas": 10, "niveaux": [ { "nom": "Horse stance", "min": 30, "max": 90 } ] } },
+            { "id": "chaise_mur", "nom": "Chaise contre le mur", "type": "duree", "series": 1, "si": ["B"], "bonus": true, "tag": "facultatif", "champCharge": "texte",
+              "prog": { "pas": 10, "niveaux": [ { "nom": "Chaise, cuisses à mi-hauteur", "min": 30, "max": 90 }, { "nom": "Chaise, cuisses parallèles", "min": 30, "max": 90 }, { "nom": "Chaise parallèle + bidon 10 kg", "min": 30, "max": 90 } ] } },
+            { "id": "copenhagen", "nom": "Copenhagen adduction", "type": "reps", "series": 1, "suffixe": " /côté", "bonus": true, "tag": "facultatif", "champCharge": "texte",
+              "detail": "monter et descendre le bassin",
+              "prog": { "pas": 2, "niveaux": [ { "nom": "Copenhagen, genou appuyé", "min": 4, "max": 8 }, { "nom": "Copenhagen, pied appuyé", "min": 4, "max": 8 } ] } }
+          ] }
+      ]
+    }
+  ]
+}
