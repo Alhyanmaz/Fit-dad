@@ -36,12 +36,17 @@ const VIBRATIONS: Record<Signal, number | number[]> = {
   fin: [300, 150, 300, 150, 300],
 };
 
-export function jouerLeSignal(signal: Signal): void {
+function sonner(signal: Signal): void {
+  if (signal === 'decompte') bip(620, 0.12);
+  else if (signal === 'travail') bip(990, 0.5);
+  else if (signal === 'repos') bip(440, 0.4);
+  else [0, 0.35, 0.7].forEach((dans_s) => bip(880, 0.28, dans_s));
+}
+
+/** « Muet » : la vibration seule. */
+export function jouerLeSignal(signal: Signal, muet = false): void {
   try {
-    if (signal === 'decompte') bip(620, 0.12);
-    else if (signal === 'travail') bip(990, 0.5);
-    else if (signal === 'repos') bip(440, 0.4);
-    else [0, 0.35, 0.7].forEach((dans_s) => bip(880, 0.28, dans_s));
+    if (!muet) sonner(signal);
     // `vibrate` manque sur certains navigateurs, malgré les types.
     (navigator as Partial<Navigator>).vibrate?.(VIBRATIONS[signal]);
   } catch {

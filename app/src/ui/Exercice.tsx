@@ -10,7 +10,7 @@ import {
   type EtatDeNiveau,
 } from '../domain/progression';
 import type { Jour, Qualite, Saisie } from '../domain/seance';
-import { dateLongue, dosage, valeursTexte } from './libelles';
+import { dateLongue, dosage, etapeTexte, nomsDesEtapes, valeursTexte } from './libelles';
 import { Proposition } from './Proposition';
 
 /** Valeur saisie directement, ou réglée avec − et + ; grisée tant qu'elle n'est que proposée. */
@@ -190,7 +190,9 @@ export function Exercice({
             onClick={() =>
               surMinuteur(
                 depart.valeurs[0] ?? cibles.valeurs[0] ?? 0,
-                charges?.map((kg) => `${ex.niveaux?.[niveau]?.max ?? ''} × ${kg} kg`) ?? null,
+                ex.etapes
+                  ? nomsDesEtapes(ex.etapes)
+                  : (charges?.map((kg) => `${ex.niveaux?.[niveau]?.max ?? ''} × ${kg} kg`) ?? null),
               )
             }
           >
@@ -198,6 +200,17 @@ export function Exercice({
           </button>
         )}
       </div>
+
+      {ex.etapes && (
+        <ol className="etapes">
+          {ex.etapes.map((e) => (
+            <li key={e.nom}>
+              <span>{e.nom}</span>
+              <span className="discret">{etapeTexte(e, ex.minuteur)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
 
       {ex.niveaux && (
         <div className="exercice-corps">

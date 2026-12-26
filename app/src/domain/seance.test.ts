@@ -78,7 +78,7 @@ describe('jour off', () => {
 
   it('restent la marche, l’équilibre et le soir', () => {
     const ids = programme.moments.map((m) => categoriesDuJour(m, DIMANCHE, true).map((c) => c.id));
-    expect(ids).toEqual([['equilibre'], ['marche'], ['mobilite_soir', 'pied', 'shadow']]);
+    expect(ids).toEqual([['reveil', 'equilibre'], ['marche'], ['mobilite_soir', 'pied', 'shadow']]);
   });
 });
 
@@ -88,8 +88,16 @@ describe('catégories du jour', () => {
   const ids = (date: string) => categoriesDuJour(matin, date, false).map((c) => c.id);
 
   it('l’isométrie apparaît le 08/02/2027, entre la force et le power', () => {
-    expect(ids('2027-02-07')).toEqual(['equilibre', 'athletisme', 'mobilite', 'force', 'power']);
+    expect(ids('2027-02-07')).toEqual([
+      'reveil',
+      'equilibre',
+      'athletisme',
+      'mobilite',
+      'force',
+      'power',
+    ]);
     expect(ids('2027-02-08')).toEqual([
+      'reveil',
       'equilibre',
       'athletisme',
       'mobilite',

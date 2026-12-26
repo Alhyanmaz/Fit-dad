@@ -77,6 +77,13 @@ describe('signaux', () => {
     expect(signaux.filter((s) => s === 'repos')).toHaveLength(4);
   });
 
+  it('routine du réveil, 3 s / 2 s : pas de décompte, sauf dans la préparation', () => {
+    const reveil: Intervalles = { ...corde, travail_s: 3, repos_s: 2, tours: 32 };
+    const signaux = jouer(reveil);
+    expect(signaux.filter((s) => s === 'decompte')).toHaveLength(3);
+    expect(signaux.filter((s) => s === 'travail')).toHaveLength(32);
+  });
+
   it('après une pause du téléphone : un seul signal, celui du moment', () => {
     expect(signalEntre(corde, 10_000, 200_000)).toBe('travail');
     expect(signalEntre(corde, 10_000, 900_000)).toBe('fin');

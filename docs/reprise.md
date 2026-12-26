@@ -20,7 +20,7 @@ Pars de la branche v2. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'ess
 
 ## Questions ouvertes
 
-1. Adresse de la page « Routine du réveil », pour le lien dans l'onglet Matin (demandé par la note B1).
+1. Refonte demandée le 26/12, avant la fusion : style arts martiaux orange et rouge (trois maquettes à arbitrer), avatar et expérience, moins d'onglets. En attente de l'arbitrage de José.
 2. Choix de Claude à confirmer : liste dans `docs/decisions.md`, 26/12/2026.
 
 **À faire par José**

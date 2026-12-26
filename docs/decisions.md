@@ -273,3 +273,10 @@ Choix de Claude [Interprétation], à corriger si besoin :
 - avant le 04/01, tout s'enregistre mais rien ne compte.
 
 Technique : base Dexie en version 2 ; zod 4.6.7 (la faille de la 4.6.5 est corrigée, et `npm audit` ne trouve plus rien dans ce qui part sur le téléphone). Restent des alertes dans les outils de fabrication (vite, eslint, workbox) : à traiter dans une session dédiée.
+
+## 26/12/2026 — routine du réveil dans l'appli (demande de José)
+
+- La note B1 prévoyait un lien vers la page « Routine du réveil » ; José veut la routine dans l'appli, avant la fusion.
+- Contenu repris de sa page : étirement complet 5, dos cambré 5, jambes tendues 12, abdos contractés 10 (contracter 3 s, relâcher 2 s), puis sit-up aux orteils 5 et relevés de jambes fléchies 5. Une seule case, chaque matin, jour off compris.
+- Minuteur muet, par vibration : la routine se fait au lit [Interprétation].
+- L'historique de la page (jours cochés) n'est pas repris.

@@ -56,6 +56,9 @@ export function etatDuMinuteur(m: Intervalles, ecoule_ms: number): EtatDuMinuteu
 /** Bip grave dans les 3 dernières secondes, aigu à chaque travail, long à la fin, doux au repos. */
 export type Signal = 'decompte' | 'travail' | 'repos' | 'fin';
 
+/** En dessous, un décompte couvrirait toute la phase (contracter 3 s, relâcher 2 s). */
+const DUREE_A_DECOMPTER_S = 5;
+
 /**
  * Le signal à jouer entre deux lectures du minuteur. Un seul : après une pause du téléphone, on ne
  * rejoue pas ceux qui ont été manqués.
@@ -69,5 +72,10 @@ export function signalEntre(m: Intervalles, avant_ms: number, apres_ms: number):
     if (apres.phase === 'fini') return 'fin';
     return apres.phase === 'repos' ? 'repos' : 'travail';
   }
-  return apres.reste_s <= 3 && apres.reste_s < avant.reste_s ? 'decompte' : null;
+  const duree_s = { preparation: m.preparation_s, travail: m.travail_s, repos: m.repos_s, fini: 0 };
+  return duree_s[apres.phase] >= DUREE_A_DECOMPTER_S &&
+    apres.reste_s <= 3 &&
+    apres.reste_s < avant.reste_s
+    ? 'decompte'
+    : null;
 }

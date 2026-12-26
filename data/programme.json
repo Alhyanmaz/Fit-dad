@@ -3,7 +3,7 @@
   "meta": {
     "titre": "Carnet d'entraînement B1",
     "version": "2026-12-26",
-    "source": "docs/b1-note-de-cadrage.md (25/12/2026, prime en cas d'écart), puis docs/b1-seance-ab.md (19/12/2026). Le programme d'octobre est archivé dans docs/octobre/.",
+    "source": "docs/b1-note-de-cadrage.md (25/12/2026, prime en cas d'écart), puis docs/b1-seance-ab.md (19/12/2026) ; routine du réveil : page « Routine du réveil » de José (28/11/2026). Le programme d'octobre est archivé dans docs/octobre/.",
     "conventions": {
       "durees": "secondes dans les clés en _s ; minutes dans les clés en _min",
       "charges": "kg",
@@ -27,6 +27,14 @@
       "id": "matin",
       "nom": "Matin",
       "categories": [
+        {
+          "id": "reveil",
+          "nom": "Réveil",
+          "duree_min": 3,
+          "consigne": "Au lit : contracter 3 s, relâcher 2 s.",
+          "jour_off": true,
+          "exercices": ["reveil"]
+        },
         {
           "id": "equilibre",
           "nom": "Équilibre",
@@ -122,6 +130,20 @@
     }
   ],
   "exercices": {
+    "reveil": {
+      "nom": "Routine du réveil",
+      "saisie": "fait",
+      "detail": "3 min",
+      "etapes": [
+        { "nom": "Étirement complet", "fois": 5 },
+        { "nom": "Dos cambré", "fois": 5 },
+        { "nom": "Jambes tendues", "fois": 12 },
+        { "nom": "Abdos contractés", "fois": 10 },
+        { "nom": "Sit-up aux orteils", "fois": 5, "libre": true },
+        { "nom": "Relevés de jambes fléchies", "fois": 5, "libre": true }
+      ],
+      "minuteur": { "travail_s": 3, "repos_s": 2, "tours": 32, "muet": true }
+    },
     "equilibre_matin": {
       "nom": "Équilibre unipodal",
       "saisie": "fait",

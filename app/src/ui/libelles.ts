@@ -59,6 +59,18 @@ export function valeursTexte(ex: Exercice, s: Pick<Saisie, 'valeurs' | 'tenue_s'
   return `${valeurs}${unite}${s.tenue_s !== null ? `, tenue ${s.tenue_s} s` : ''}`;
 }
 
+type Etapes = NonNullable<Exercice['etapes']>;
+
+/** « 5 × (3 s / 2 s) », ou « 5 reps » pour un mouvement libre. */
+export const etapeTexte = (e: Etapes[number], m: ReglageDeMinuteur | undefined): string =>
+  e.libre || !m ? `${e.fois} reps` : `${e.fois} × (${m.travail_s} s / ${m.repos_s} s)`;
+
+/** Un nom par contraction : « Dos cambré, 2 sur 5 ». */
+export const nomsDesEtapes = (etapes: Etapes): string[] =>
+  etapes
+    .filter((e) => !e.libre)
+    .flatMap((e) => Array.from({ length: e.fois }, (_, i) => `${e.nom}, ${i + 1} sur ${e.fois}`));
+
 /** Réglage de départ d'un minuteur : celui du programme, avec la tenue visée s'il la suit. */
 export const reglageDOrigine = (m: ReglageDeMinuteur, cible_s: number): Intervalle => ({
   travail_s: m.travail_s === 'cible' ? cible_s : m.travail_s,

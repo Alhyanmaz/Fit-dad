@@ -18,9 +18,20 @@ describe('programme B1 (docs/b1-note-de-cadrage.md)', () => {
     expect([p.debut, p.premiere_lettre, p.seances_par_semaine]).toEqual(['2027-01-04', 'A', 6]);
   });
 
-  it('matin : environ 30 min avec l’équilibre, avant l’isométrie', () => {
-    const minutes = matin.filter((c) => !c.des).reduce((n, c) => n + c.duree_min, 0);
+  it('matin : environ 30 min avec l’équilibre, avant l’isométrie, sans la routine au lit', () => {
+    const minutes = matin
+      .filter((c) => !c.des && c.id !== 'reveil')
+      .reduce((n, c) => n + c.duree_min, 0);
     expect(minutes).toBe(30);
+  });
+
+  it('routine du réveil : six mouvements au lit, 32 contractions de 3 s', () => {
+    const { etapes, minuteur } = p.exercices.reveil ?? {};
+    expect(etapes?.map((e) => e.fois)).toEqual([5, 5, 12, 10, 5, 5]);
+    expect(minuteur).toMatchObject({ travail_s: 3, repos_s: 2, tours: 32, muet: true });
+    const faux = copie();
+    faux.exercices.reveil.minuteur.tours = 30;
+    expect(erreursDe(faux)).toMatch(/reveil › minuteur : 30 tours pour 32 contractions/);
   });
 
   it('force : fourchettes et charges de la note', () => {
@@ -87,7 +98,7 @@ describe('le schéma refuse un programme fautif, avec un message en français', 
   it('minuteur « cible » hors d’un exercice en secondes ; catégorie datée d’avant le début', () => {
     const p = copie();
     p.exercices.corde.minuteur.travail_s = 'cible';
-    p.moments[0].categories[4].des = '2026-12-01';
+    p.moments[0].categories[5].des = '2026-12-01';
     const erreurs = erreursDe(p);
     expect(erreurs).toMatch(/corde › minuteur : « cible » ne vaut que pour/);
     expect(erreurs).toMatch(/des : date avant le début du programme/);

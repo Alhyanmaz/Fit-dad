@@ -12,6 +12,7 @@ export interface DemandeDeMinuteur {
   origine: Intervalle;
   noms: readonly string[];
   emom: boolean;
+  muet: boolean;
   preparation_s: number;
 }
 
@@ -96,7 +97,7 @@ export function Minuteur({
   surReglage: (cle: string, reglage: Intervalle | null) => void;
   surFermer: () => void;
 }) {
-  const { cle, titre, origine, noms, emom, preparation_s } = demande;
+  const { cle, titre, origine, noms, emom, muet, preparation_s } = demande;
   const [reglage, setReglage] = useState(demande.reglage);
   const [ecoule, setEcoule] = useState(0);
   const [marche, setMarche] = useState(false);
@@ -112,7 +113,7 @@ export function Minuteur({
     const lire = () => {
       const maintenant = Date.now() - depart.current;
       const signal = signalEntre(intervalles, lu.current, maintenant);
-      if (signal) jouerLeSignal(signal);
+      if (signal) jouerLeSignal(signal, muet);
       lu.current = maintenant;
       setEcoule(maintenant);
       if (etatDuMinuteur(intervalles, maintenant).phase === 'fini') setMarche(false);
@@ -123,10 +124,10 @@ export function Minuteur({
       clearInterval(battement);
       document.removeEventListener('visibilitychange', lire);
     };
-  }, [marche, preparation_s, travail_s, repos_s, tours, noms]);
+  }, [marche, preparation_s, travail_s, repos_s, tours, noms, muet]);
 
   const lancer = () => {
-    debloquerLeSon();
+    if (!muet) debloquerLeSon();
     depart.current = Date.now() - ecoule;
     lu.current = ecoule;
     setMarche(true);

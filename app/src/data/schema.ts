@@ -36,6 +36,8 @@ const minuteur = z.strictObject({
   emom: drapeau,
   /** Ce qui s'affiche à chaque tour ; la liste reprend au début si elle est plus courte. */
   noms: z.array(texte).min(1).optional(),
+  /** Vibrations seules : la routine du réveil se fait au lit. */
+  muet: drapeau,
   interpretation: drapeau,
 });
 
@@ -79,6 +81,11 @@ const exercice = z
     detail: texte.optional(),
     note: texte.optional(),
     renommable: drapeau,
+    /** Mouvements d'une routine, dans l'ordre ; « libre » : en répétitions, sans minuteur. */
+    etapes: z
+      .array(z.strictObject({ nom: texte, fois: entierPositif, libre: drapeau }))
+      .min(1)
+      .optional(),
     minuteur: minuteur.optional(),
   })
   .superRefine((ex, ctx) => {
@@ -92,6 +99,9 @@ const exercice = z
       signaler('series_min', 'plus de séries obligatoires que de séries');
     if (ex.minuteur?.travail_s === 'cible' && ex.saisie !== 'secondes')
       signaler('minuteur', '« cible » ne vaut que pour un exercice en secondes');
+    const tenues = ex.etapes?.filter((e) => !e.libre).reduce((n, e) => n + e.fois, 0);
+    if (tenues !== undefined && ex.minuteur && ex.minuteur.tours !== tenues)
+      signaler('minuteur', `${ex.minuteur.tours} tours pour ${tenues} contractions`);
     ex.niveaux?.forEach((n, i) => {
       if (n.charges_kg && n.charges_kg.length !== ex.series)
         ctx.addIssue({

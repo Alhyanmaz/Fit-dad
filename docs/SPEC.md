@@ -27,7 +27,7 @@ Carnet d'entraînement personnel de José : une appli installée sur son Pixel, 
 ### 3.2 Jour off
 
 - Le dimanche par défaut, déplaçable d'un appui. Un jour off pris dans la semaine rend sa séance au dimanche.
-- Restent ce jour-là : l'équilibre, la marche et le soir.
+- Restent ce jour-là : la routine du réveil, l'équilibre, la marche et le soir.
 
 ### 3.3 Saisie
 
@@ -42,6 +42,7 @@ Carnet d'entraînement personnel de José : une appli installée sur son Pixel, 
 
 - Intervalles : préparation de 5 s [Interprétation], puis travail et repos, autant de tours que voulu. EMOM : une série au début de chaque minute.
 - Travail, repos et tours sont réglables ; le réglage est gardé par exercice, et « Réglage d'origine » le ramène au programme. Pour une tenue, la durée suit la valeur affichée.
+- Routine du réveil : six mouvements au lit, contracter 3 s, relâcher 2 s ; le minuteur nomme chaque contraction et vibre sans faire de son.
 - Son et vibration : à chaque début de travail et de repos, dans les 3 dernières secondes, et à la fin. L'écran reste allumé.
 - Le temps se déduit de l'heure : le minuteur reste juste après une mise en veille.
 

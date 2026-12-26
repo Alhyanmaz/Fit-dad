@@ -156,6 +156,7 @@ export function Aujourdhui({
       reglage: garde ? { ...garde, travail_s: garde.travail_s ?? origine.travail_s } : origine,
       noms: noms ?? m.noms ?? [],
       emom: m.emom ?? false,
+      muet: m.muet ?? false,
       preparation_s: programme.minuteur.preparation_s,
     });
   };
