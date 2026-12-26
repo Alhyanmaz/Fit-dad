@@ -77,9 +77,7 @@ describe('jour off', () => {
   });
 
   it('restent la marche, l’équilibre et le soir', () => {
-    const ids = programme.moments.map((m) =>
-      categoriesDuJour(m, DIMANCHE, true).map((c) => c.id),
-    );
+    const ids = programme.moments.map((m) => categoriesDuJour(m, DIMANCHE, true).map((c) => c.id));
     expect(ids).toEqual([['equilibre'], ['marche'], ['mobilite_soir', 'pied', 'shadow']]);
   });
 });

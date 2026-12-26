@@ -1,0 +1,66 @@
+import type { Exercice, ReglageDeMinuteur } from '../data/schema';
+import { versUtc, type DateIso } from '../domain/dates';
+import type { Saisie } from '../domain/seance';
+
+/** Libellés affichés à l'écran (sans règle métier). */
+
+const enTexte = (date: DateIso, format: Intl.DateTimeFormatOptions): string =>
+  new Intl.DateTimeFormat('fr-FR', { ...format, timeZone: 'UTC' }).format(new Date(versUtc(date)));
+
+const majuscule = (texte: string): string => texte.charAt(0).toUpperCase() + texte.slice(1);
+
+/** « Lundi 4 janvier ». */
+export const dateLongue = (date: DateIso): string =>
+  majuscule(enTexte(date, { weekday: 'long', day: 'numeric', month: 'long' }));
+
+/** « 4 janvier ». */
+export const dateCourte = (date: DateIso): string =>
+  enTexte(date, { day: 'numeric', month: 'long' });
+
+/** « 2 min 30 », « 5 min », « 45 s ». */
+export function dureeTexte(secondes: number): string {
+  const min = Math.floor(secondes / 60);
+  const s = secondes % 60;
+  if (min === 0) return `${s} s`;
+  return s === 0 ? `${min} min` : `${min} min ${String(s).padStart(2, '0')}`;
+}
+
+/** Affichage du minuteur : « 0:45 », « 4:05 ». */
+export const chrono = (secondes: number): string =>
+  `${Math.floor(secondes / 60)}:${String(secondes % 60).padStart(2, '0')}`;
+
+export interface Intervalle {
+  travail_s: number;
+  repos_s: number;
+  tours: number;
+}
+
+/** « 5 × 45 s, repos 15 s », « 2 min 30 ». */
+export function intervalleTexte({ travail_s, repos_s, tours }: Intervalle): string {
+  const travail = tours > 1 ? `${tours} × ${dureeTexte(travail_s)}` : dureeTexte(travail_s);
+  return repos_s > 0 && tours > 1 ? `${travail}, repos ${dureeTexte(repos_s)}` : travail;
+}
+
+/** Ce que demande un exercice à un niveau : « 10 à 20 reps par jambe », « 2 min 30 », « 1 min ». */
+export function dosage(ex: Exercice, niveau: number): string {
+  const n = ex.niveaux?.[niveau];
+  if (!n) return ex.detail ?? '';
+  if (ex.saisie === 'secondes')
+    return n.min === n.max ? dureeTexte(n.max) : `${n.min} à ${n.max} s`;
+  const reps = n.min === n.max ? `${n.max} reps` : `${n.min} à ${n.max} reps`;
+  return ex.cote ? `${reps} ${ex.cote}` : reps;
+}
+
+/** « 12 · 11 », « 10 · 10, tenue 15 s ». */
+export function valeursTexte(ex: Exercice, s: Pick<Saisie, 'valeurs' | 'tenue_s'>): string {
+  const valeurs = s.valeurs.filter((v) => v !== null).join(' · ');
+  const unite = ex.saisie === 'secondes' ? ' s' : '';
+  return `${valeurs}${unite}${s.tenue_s !== null ? `, tenue ${s.tenue_s} s` : ''}`;
+}
+
+/** Réglage de départ d'un minuteur : celui du programme, avec la tenue visée s'il la suit. */
+export const reglageDOrigine = (m: ReglageDeMinuteur, cible_s: number): Intervalle => ({
+  travail_s: m.travail_s === 'cible' ? cible_s : m.travail_s,
+  repos_s: m.repos_s,
+  tours: m.tours,
+});
