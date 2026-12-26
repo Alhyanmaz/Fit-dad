@@ -1,0 +1,129 @@
+import type { Categorie, Moment, Programme } from '../data/schema';
+import { ajouterJours, jourDeLaSemaine, JOURS, joursEntre, type DateIso } from './dates';
+
+/** Séance du jour : lettre A ou B, jour off, catégories à faire (docs/SPEC.md §3). */
+
+export type Lettre = 'A' | 'B';
+export type Qualite = 'propre' | 'echec';
+
+/** Ce que José saisit pour un exercice, un jour donné. */
+export interface Saisie {
+  /** Une valeur par série, en répétitions ou en secondes ; null tant qu'elle n'est pas saisie. */
+  valeurs: (number | null)[];
+  fait: boolean;
+  /** Niveau du jour : son rang dans le programme, et son nom tel qu'affiché ce jour-là. */
+  niveau: number;
+  variante: string | null;
+  /** Demandée seulement en haut de la fourchette. */
+  qualite: Qualite | null;
+  tenue_s: number | null;
+  /** Nom donné par José (exercices de pied). */
+  nom: string | null;
+}
+
+export interface Jour {
+  date: DateIso;
+  /** Jour off choisi (true) ou refusé (false) par José ; null : la règle par défaut. */
+  off: boolean | null;
+  /** Lettre choisie à la main ; null : « la suivante ». */
+  lettre: Lettre | null;
+  saisies: Record<string, Saisie>;
+}
+
+export const jourVide = (date: DateIso): Jour => ({ date, off: null, lettre: null, saisies: {} });
+
+export const saisieEntamee = (s: Saisie | undefined): boolean =>
+  s !== undefined && (s.fait || s.valeurs.some((v) => v !== null));
+
+/** Un jour où José n'a rien noté ni choisi n'a pas à être gardé. */
+export const estVide = (jour: Jour): boolean =>
+  jour.off === null && jour.lettre === null && Object.keys(jour.saisies).length === 0;
+
+/**
+ * Les jours d'essai, avant le début du programme, ne comptent ni pour l'alternance ni pour la
+ * progression des vraies séances ; ils comptent entre eux, pour essayer l'appli.
+ */
+export const memePeriode = (programme: Programme, a: DateIso, b: DateIso): boolean =>
+  a >= programme.debut === b >= programme.debut;
+
+export const exercicesDe = (categorie: Categorie, lettre: Lettre): string[] =>
+  Array.isArray(categorie.exercices) ? categorie.exercices : categorie.exercices[lettre];
+
+/** La séance faite ce jour-là : au moins un exercice de force entamé. */
+export function lettreFaite(programme: Programme, jour: Jour | undefined): Lettre | null {
+  if (!jour) return null;
+  const force = programme.moments.flatMap((m) => m.categories).find((c) => c.seance);
+  if (!force) return null;
+  for (const lettre of ['A', 'B'] as const)
+    if (exercicesDe(force, lettre).some((id) => saisieEntamee(jour.saisies[id]))) return lettre;
+  return null;
+}
+
+const autre = (lettre: Lettre): Lettre => (lettre === 'A' ? 'B' : 'A');
+
+/**
+ * La lettre du jour : celle déjà commencée, sinon celle choisie par José, sinon « la suivante »
+ * de la dernière séance faite. Un jour manqué ne décale rien.
+ */
+export function lettreDuJour(programme: Programme, jours: readonly Jour[], date: DateIso): Lettre {
+  const jour = jours.find((j) => j.date === date);
+  const commencee = lettreFaite(programme, jour) ?? jour?.lettre;
+  if (commencee) return commencee;
+  let derniere: { date: DateIso; lettre: Lettre } | null = null;
+  for (const j of jours) {
+    if (j.date >= date || !memePeriode(programme, j.date, date)) continue;
+    if (derniere && j.date < derniere.date) continue;
+    const lettre = lettreFaite(programme, j);
+    if (lettre) derniere = { date: j.date, lettre };
+  }
+  return derniere ? autre(derniere.lettre) : programme.premiere_lettre;
+}
+
+const lundiDe = (date: DateIso): DateIso =>
+  ajouterJours(date, -JOURS.indexOf(jourDeLaSemaine(date)));
+
+/**
+ * Jour off : le dimanche par défaut, déplaçable d'un appui. Un jour off déjà pris dans la semaine
+ * rend sa séance au dimanche ; une séance commencée l'emporte sur tout.
+ */
+export function estJourOff(programme: Programme, jours: readonly Jour[], date: DateIso): boolean {
+  const jour = jours.find((j) => j.date === date);
+  if (lettreFaite(programme, jour)) return false;
+  if (jour && jour.off !== null) return jour.off;
+  if (jourDeLaSemaine(date) !== programme.jour_off) return false;
+  const lundi = lundiDe(date);
+  return !jours.some((j) => j.off === true && j.date >= lundi && j.date < date);
+}
+
+/** Les catégories du jour : sans l'isométrie avant sa date, sans la séance le jour off. */
+export const categoriesDuJour = (moment: Moment, date: DateIso, off: boolean): Categorie[] =>
+  moment.categories.filter((c) => (!c.des || date >= c.des) && (!off || c.jour_off === true));
+
+export type Etat = 'rien' | 'entame' | 'fait';
+
+/** Où en sont des exercices : rien, entamé, ou tout fait. */
+export function etatDe(ids: readonly string[], saisies: Jour['saisies']): Etat {
+  if (ids.length > 0 && ids.every((id) => saisies[id]?.fait)) return 'fait';
+  return ids.some((id) => saisieEntamee(saisies[id])) ? 'entame' : 'rien';
+}
+
+/** Séances faites dans la semaine de `date`, du lundi au dimanche. */
+export function seancesDeLaSemaine(
+  programme: Programme,
+  jours: readonly Jour[],
+  date: DateIso,
+): number {
+  const lundi = lundiDe(date);
+  const dimanche = ajouterJours(lundi, 6);
+  return jours.filter(
+    (j) =>
+      j.date >= lundi &&
+      j.date <= dimanche &&
+      memePeriode(programme, j.date, date) &&
+      lettreFaite(programme, j) !== null,
+  ).length;
+}
+
+/** Semaine du programme : 1 à partir du premier jour ; 0 ou moins pendant l'essai. */
+export const semaineDuProgramme = (programme: Programme, date: DateIso): number =>
+  Math.floor(joursEntre(programme.debut, date) / 7) + 1;
