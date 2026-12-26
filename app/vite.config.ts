@@ -12,7 +12,7 @@ export default defineConfig({
   base: '/Fit-dad/v2/',
   plugins: [
     react(),
-    // Hors ligne (docs/SPEC.md §8 et §8.1) : service worker limité à /Fit-dad/v2/ jusqu'au J6 ; la
+    // Hors ligne (docs/SPEC.md §8 et §8.1) : service worker limité à /Fit-dad/v2/ ; la
     // v1 et son sw.js, à la racine, ne sont pas touchés. Une nouvelle version attend José
     // (bandeau « Recharger »).
     VitePWA({

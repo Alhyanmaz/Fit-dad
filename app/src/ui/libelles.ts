@@ -47,6 +47,7 @@ export function dosage(ex: Exercice, niveau: number): string {
   if (!n) return ex.detail ?? '';
   if (ex.saisie === 'secondes')
     return n.min === n.max ? dureeTexte(n.max) : `${n.min} à ${n.max} s`;
+  if (ex.serie === 'Minute') return `${ex.series ?? 1} × ${n.max} reps, une série par minute`;
   const reps = n.min === n.max ? `${n.max} reps` : `${n.min} à ${n.max} reps`;
   return ex.cote ? `${reps} ${ex.cote}` : reps;
 }

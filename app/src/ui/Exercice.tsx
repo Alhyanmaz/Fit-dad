@@ -19,6 +19,7 @@ function Valeur({
   nom,
   valeur,
   proposee,
+  repli,
   pas,
   surChangement,
 }: {
@@ -27,19 +28,19 @@ function Valeur({
   nom: string;
   valeur: number | null;
   proposee: number | null;
+  /** Première valeur d'une série facultative, au premier appui sur − ou +. */
+  repli: number;
   pas: number;
   surChangement: (valeur: number | null) => void;
 }) {
-  const depart = valeur ?? proposee ?? 0;
+  const depart = valeur ?? proposee;
+  const regler = (ecart: number) =>
+    surChangement(depart === null ? repli : Math.min(999, Math.max(0, depart + ecart)));
   return (
     <div className="valeur">
       <span className="valeur-nom">{libelle}</span>
       <div className="valeur-champ">
-        <button
-          type="button"
-          aria-label={`${nom} : moins`}
-          onClick={() => surChangement(Math.max(0, depart - pas))}
-        >
+        <button type="button" aria-label={`${nom} : moins`} onClick={() => regler(-pas)}>
           −
         </button>
         <input
@@ -59,11 +60,7 @@ function Valeur({
             surChangement(chiffres === '' ? null : Number(chiffres));
           }}
         />
-        <button
-          type="button"
-          aria-label={`${nom} : plus`}
-          onClick={() => surChangement(Math.min(999, depart + pas))}
-        >
+        <button type="button" aria-label={`${nom} : plus`} onClick={() => regler(pas)}>
           +
         </button>
       </div>
@@ -243,6 +240,7 @@ export function Exercice({
                   nom={`${nom}, ${libelleDeSerie(i)}`}
                   valeur={depart.valeurs[i] ?? null}
                   proposee={cible}
+                  repli={cibles.valeurs[0] ?? 0}
                   pas={pas}
                   surChangement={(v) =>
                     enregistrer({
@@ -259,6 +257,7 @@ export function Exercice({
                   nom={`${nom}, tenue`}
                   valeur={saisie ? depart.tenue_s : null}
                   proposee={cibles.tenue_s}
+                  repli={ex.tenue_s.depart}
                   pas={ex.tenue_s.pas}
                   surChangement={(v) => {
                     if (saisie) enregistrer({ tenue_s: v ?? 0 });
