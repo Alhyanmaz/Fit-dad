@@ -9,7 +9,7 @@ Le fond est dessiné par José avec Gemini. On garde le dessin actuel et on le r
 
 Cotes mesurées dans l'appli, pour des écrans de 412 points de large et de 840 à 917 de haut. Le fond finit juste au-dessus du menu : toute sa hauteur se voit. À droite de la colonne, on voit l'image de 66-69 à 100 % de sa largeur. La date et le niveau s'écrivent entre 1 et 14 % de la hauteur. À gauche, 6 à 15 % de l'image sort de l'écran.
 
-Le portique prend 65 % de la largeur de l'écran (62 à 68 % selon sa hauteur). Son pilier gauche tombe sous les étiquettes ; le droit et la pointe droite de la poutre se voient. Le drapeau de guerre du samouraï porte 不屈 (« fukutsu ») : indomptable, qui ne plie pas. Sens vérifié dans deux dictionnaires, JMdict et kanji-data.
+Le portique prend 65 % de la largeur de l'écran (62 à 68 % selon sa hauteur). Son pilier gauche tombe sous les étiquettes ; le droit et la pointe droite de la poutre se voient. Le drapeau de guerre du samouraï porte 不屈 (« fukutsu ») : indomptable, qui ne plie pas. Le pilier droit porte 七転八起 (« shichiten hakki » ou « nanakorobi yaoki ») : tomber sept fois, se relever huit. Sens vérifiés dans deux dictionnaires, JMdict pour les mots et kanji-data pour chaque signe.
 
 ## Étape 1 : le haut
 
@@ -53,7 +53,7 @@ Tout le haut de l'image : le soleil, les montagnes, les nuages, le tuyau, la pag
 
 CE QUI CHANGE
 5. Un très grand portique japonais rouge (torii), DEVANT l'arbre et devant les maisons, haut et élancé. Il est visible en entier : les deux pointes relevées de sa poutre tiennent dans l'image, avec un peu de vide à droite. La poutre va de 40 à 98 % de la largeur, le portique de 63 à 99 % de la hauteur. Le haut de la poutre arrive un tout petit peu plus haut que la base de la deuxième branche. Deux piliers seulement : le gauche de 46 à 54 % de la largeur, le droit de 84 à 92 %, chacun en retrait du bout de la poutre. Bois laqué rouge, usé, trait à l'encre, pieds noirs.
-   Le portique est gravé, et les creux sont noirs : des volutes de nuages sur les deux poutres, une tige à volutes qui monte le long de chaque pilier, des vagues japonaises en bas des piliers. Traits épais, motifs peu nombreux, lisibles en tout petit. Le rouge domine. Ce sont des ornements, jamais des lettres ni des signes.
+   Sur le pilier droit seulement, une inscription gravée dans le bois, aux creux noirs : quatre signes japonais au pinceau, l'un sous l'autre, de haut en bas 七, 転, 八, 起. Ils occupent presque toute la largeur du pilier, entre la petite poutre et la crête du samouraï, de 74 à 85 % de la hauteur. Recopie-les exactement comme sur l'image 2. Rien d'autre n'est gravé : les poutres et le pilier gauche restent en bois uni.
 6. Un samouraï punk dort au pied de l'arbre, de 70 à 90 % de la largeur et de 85 à 99 % de la hauteur. Il est DEVANT le pied du pilier droit. Il est assis par terre, adossé, les jambes allongées vers la gauche, les bras croisés. Son chapeau de paille conique est rabattu sur son visage : on ne voit pas ses yeux. Une crête rouge dépasse derrière le chapeau. Veste de cuir cloutée sur un kimono usé, grosses bottes. Son sabre dans son fourreau est posé contre son épaule. Les racines de l'arbre restent visibles autour de lui.
 7. Son drapeau de guerre, planté dans la terre juste à côté de lui, à gauche, de 69 à 77 % de la largeur et de 84 à 98 % de la hauteur. C'est une bannière verticale de samouraï : une hampe noire, une petite barre en haut, une toile crème étroite, usée par les combats et déchirée en bas. Deux signes écrits au pinceau noir, l'un sous l'autre : 不 en haut, 屈 en dessous. Recopie-les exactement comme sur l'image 2. Le drapeau reste sous la branche basse, sans la cacher.
 8. Un peu plus de sol : la terre au pied de l'arbre se prolonge vers la gauche, sous les deux piliers, jusqu'à 25 % de la largeur, en bande fine tout en bas, de 96 à 100 % de la hauteur. Mêmes hachures à l'encre que sous les racines. Elle s'amincit et se perd dans le papier.
@@ -63,7 +63,7 @@ STYLE
 Le même que l'image 1 : papier crème, encre noire, un seul rouge. La plus haute résolution possible.
 
 INTERDIT
-Aucun bleu, aucun chiffre, aucun autre texte que les deux signes du drapeau, aucun cadre, aucun autre personnage.
+Aucun bleu, aucun chiffre, aucun autre texte que les deux signes du drapeau et les quatre signes du pilier droit, aucun cadre, aucun autre personnage.
 ```
 
 ## Si Gemini change ce qu'il devait garder
