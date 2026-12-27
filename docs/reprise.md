@@ -33,6 +33,6 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 
 **À faire par José**
 
-- Nouveau fond avec Gemini : `docs/fond-script-gemini.md`. L'image remplace `app/src/ui/cite.webp`.
+- Nouveau fond avec Gemini, en deux étapes (le haut, puis le bas) : `docs/fond-script-gemini.md` et ses deux schémas. L'image remplace `app/src/ui/cite.webp`.
 - Images 3 et 4 avec Gemini : la 3 avant le 07/02, la 4 avant le 22/02.
 - Retenter de passer la branche par défaut du dépôt de `Mainold` à `main` (refus de GitHub le 08/10, cause inconnue).
