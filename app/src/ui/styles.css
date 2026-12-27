@@ -121,6 +121,7 @@ small,
 
 small {
   font-family: 'Gowun Dodum', system-ui, sans-serif;
+  font-weight: 400;
 }
 
 a {
