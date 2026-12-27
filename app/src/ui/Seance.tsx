@@ -15,8 +15,6 @@ import {
   exercicesDe,
   lettreDuJour,
   lettreFaite,
-  seancesDeLaSemaine,
-  semaineDuProgramme,
   type Etat,
   type Saisie,
 } from '../domain/seance';
@@ -25,7 +23,7 @@ import type { Carnet } from './carnet';
 import { Anneau, Corde, Extrait } from './decor';
 import { Exercice, IconeMinuteur } from './Exercice';
 import type { Ancre } from './Heros';
-import { dateCourte, dateLongue, intervalleTexte, pluriel, reglageDOrigine } from './libelles';
+import { dateCourte, dateLongue, intervalleTexte, reglageDOrigine } from './libelles';
 import type { DemandeDeMinuteur } from './Minuteur';
 
 type IdDeMoment = Programme['moments'][number]['id'];
@@ -147,7 +145,6 @@ export function Seance({
   return (
     <main className="ecran">
       <header>
-        <Extrait etape={etape} y={75} classe="vue" alt="Ton guerrier dans la cour" />
         <div className="enseigne">
           <div className="enseigne-date">
             <button
@@ -157,7 +154,9 @@ export function Seance({
             >
               ‹
             </button>
-            <h1>{dateLongue(date)}</h1>
+            <h1>
+              {dateLongue(date)}, <strong>{off ? 'jour off' : `séance ${lettre}`}</strong>
+            </h1>
             <button
               type="button"
               aria-label="Jour suivant"
@@ -167,22 +166,15 @@ export function Seance({
               ›
             </button>
           </div>
-          <p className="enseigne-ligne grande">
-            <strong>{off ? 'Jour off' : `Séance ${lettre}`}</strong>
+          <p className="enseigne-niveau">
             <strong>Niveau {niveau.niveau}</strong>
-          </p>
-          <Corde part={niveau.acquis / niveau.cout} libelle="Expérience" />
-          <p className="enseigne-ligne">
-            <span>
-              {essai > 0 ? 'Essai' : `Semaine ${semaineDuProgramme(programme, date)}`},{' '}
-              {pluriel(seancesDeLaSemaine(programme, jours, date), 'séance')} sur{' '}
-              {programme.seances_par_semaine}
-            </span>
+            <Corde part={niveau.acquis / niveau.cout} libelle="Expérience" />
             <span>
               {niveau.acquis} / {niveau.cout} XP
             </span>
           </p>
         </div>
+        <Extrait etape={etape} classe="plein" alt="Ton guerrier dans la cour" />
       </header>
 
       <div className="corps">

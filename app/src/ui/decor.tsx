@@ -39,7 +39,7 @@ export function Extrait({
 export function Corde({ part, libelle }: { part: number; libelle: string }) {
   const pourcent = Math.round(100 * Math.min(1, Math.max(0, part)));
   return (
-    <div
+    <span
       className="corde"
       role="progressbar"
       aria-label={libelle}
@@ -48,7 +48,7 @@ export function Corde({ part, libelle }: { part: number; libelle: string }) {
       aria-valuenow={pourcent}
     >
       <span style={{ width: `${pourcent}%` }} />
-    </div>
+    </span>
   );
 }
 

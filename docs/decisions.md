@@ -301,3 +301,8 @@ Choix de Claude [Interprétation], à corriger si besoin :
 Technique : base Dexie en version 3 (`tests`, étape vue) ; les sauvegardes faites avant se lisent toujours. Polices Gowun (licence OFL) et images intégrées au build : environ 800 Ko à télécharger, puis tout marche hors ligne. Aucune dépendance ajoutée.
 
 Fusion : José donne son accord le 27/12 (« Oui, fusionne v2 dans main »), au lieu du 30/12 prévu.
+
+## 27/12/2026 — enseigne en haut de la Séance (décision de José)
+
+- L'enseigne passe au-dessus de l'image, en version compacte sur deux lignes, et la cour se voit en entier. Choisi sur essai visuel, contre l'enseigne complète : les quêtes restent plus proches.
+- « Semaine 1, 0 séance sur 6 » quitte la Séance ; l'information reste dans Héros.

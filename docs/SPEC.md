@@ -70,7 +70,7 @@ Le jeu se calcule à partir de ce que José note. Il ne change jamais l'entraîn
 
 ### 5.1 Écrans
 
-- **Séance** : l'image du guerrier, l'enseigne (date, séance, niveau, expérience), puis six quêtes sur une seule page, du matin au soir (§3).
+- **Séance** : en haut, l'enseigne sur deux lignes (date et séance, puis niveau et expérience) ; dessous, la cour entière ; puis six quêtes sur une seule page, du matin au soir (§3). Le compte des séances de la semaine est dans Héros.
 - **Héros** : le guerrier en pied, le test de cycle quand il est à faire, « À décider », les forces, la semaine, l'année, les exploits, les tests, le détail par exercice, la sauvegarde (§6.3) et un lien vers la v1. Les courbes viendront après le 04/01.
 - **Nouvelle étape** : la nouvelle image, l'ancienne en petit, ce qui est nouveau dans la cour. José appuie sur « Continuer ».
 

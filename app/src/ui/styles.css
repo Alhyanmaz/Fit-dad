@@ -177,10 +177,6 @@ small {
   max-width: none;
 }
 
-.vue {
-  aspect-ratio: 412 / 270;
-}
-
 .plein {
   aspect-ratio: 1;
 }
@@ -201,16 +197,12 @@ small {
   fill: #4d5963;
 }
 
+/* L'enseigne est une poutre, sur toute la largeur, au-dessus de la cour. */
 .enseigne {
   position: relative;
-  display: grid;
-  gap: 0.375rem;
-  margin: -58px 1rem 0;
-  padding: 0.25rem 1rem 0.75rem;
+  padding: 0 0.75rem 0.75rem;
   background: var(--bois);
-  border: 3px solid var(--bois-sombre);
-  border-radius: 5px;
-  box-shadow: 0 5px 0 #2b1a1033;
+  border-bottom: 3px solid var(--bois-sombre);
   color: var(--clair);
 }
 
@@ -260,18 +252,24 @@ small {
   opacity: 0.4;
 }
 
-.enseigne-ligne {
-  display: flex;
-  justify-content: space-between;
+.enseigne-niveau {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
   gap: 0.75rem;
+  padding: 0 0.25rem;
 }
 
-.enseigne-ligne.grande {
-  font-size: 1.5rem;
-  line-height: 1.2;
+.enseigne-niveau strong {
+  font-size: 1.25rem;
+}
+
+.enseigne + .plein {
+  border-bottom: 3px solid var(--bois-sombre);
 }
 
 .corde {
+  display: block;
   height: 17px;
   padding: 3px;
   border-radius: 9px;
