@@ -63,7 +63,7 @@ STYLE
 Le même que l'image 1 : papier crème, encre noire, un seul rouge. La plus haute résolution possible.
 
 INTERDIT
-Aucun bleu, aucun chiffre, aucun autre texte que les deux signes du drapeau et les quatre signes du pilier droit, aucun cadre, aucun autre personnage.
+Aucun bleu, aucun des numéros 5 à 9 de l'image 2, aucun autre texte que les deux signes du drapeau et les quatre signes du pilier droit, aucun cadre, aucun autre personnage.
 ```
 
 ## Si Gemini change ce qu'il devait garder
