@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { ETAPES } from '../data/jeu';
 import { lireProgramme, programmeBrut } from '../data/programme';
 import type { DateIso } from '../domain/dates';
+import { position } from '../domain/jeu';
 import type { MinuteurRegle } from '../storage/base';
-import { Aujourdhui } from './Aujourdhui';
+import { etapeIllustree } from './avatars';
 import { useCarnet } from './carnet';
+import { Heros, type Ancre } from './Heros';
 import type { Intervalle } from './libelles';
 import { Minuteur, type DemandeDeMinuteur } from './Minuteur';
 import { NavBas, type Ecran } from './NavBas';
-import { Progres } from './Progres';
-import { Sauvegarde } from './Sauvegarde';
+import { NouvelleEtape } from './NouvelleEtape';
+import { Seance } from './Seance';
 
 /** Nombre d'erreurs affichées au plus ; le reste est résumé. */
 const ERREURS_AFFICHEES = 5;
@@ -24,7 +28,7 @@ function dateDuTelephone(): DateIso {
 }
 
 export function App() {
-  const [ecran, setEcran] = useState<Ecran>('aujourdhui');
+  const [ecran, setEcran] = useState<Ecran>('seance');
   const [aujourdhui, setAujourdhui] = useState<DateIso>(dateDuTelephone);
   /** Jour passé que José complète ; null : aujourd'hui. */
   const [autreDate, setAutreDate] = useState<DateIso | null>(null);
@@ -53,12 +57,34 @@ export function App() {
   if (charge.etat === 'charge')
     return (
       <main className="ecran">
-        <p className="discret">Chargement…</p>
+        <p className="corps discret">Chargement…</p>
       </main>
     );
 
   const { carnet } = charge;
   const date = autreDate ?? aujourdhui;
+  const ou = position(programme, carnet.tests, aujourdhui);
+  const etape = etapeIllustree(ou.etape);
+  const vue = carnet.options.etape_vue;
+  const saison = ETAPES[etape - 1]?.saison;
+  if (etape > vue)
+    return (
+      <div className="cour" data-saison={saison}>
+        <NouvelleEtape
+          etape={etape}
+          vue={vue}
+          surContinuer={() => {
+            carnet.modifierOptions({ ...carnet.options, etape_vue: etape });
+            window.scrollTo(0, 0);
+          }}
+        />
+      </div>
+    );
+  const allerA = (vers: Ecran, ancre?: Ancre) => {
+    flushSync(() => setEcran(vers));
+    if (ancre) document.getElementById(ancre)?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  };
   const garderLeReglage = (cle: string, reglage: Intervalle | null) => {
     const minuteurs = Object.fromEntries(
       Object.entries(carnet.options.minuteurs).filter(([autre]) => autre !== cle),
@@ -73,24 +99,28 @@ export function App() {
   };
 
   return (
-    <div className={minuteur ? 'avec-minuteur' : undefined}>
-      {ecran === 'aujourdhui' && (
-        <Aujourdhui
+    <div className={`cour${minuteur ? ' avec-minuteur' : ''}`} data-saison={saison}>
+      {ecran === 'seance' ? (
+        <Seance
           key={date}
           programme={programme}
           carnet={carnet}
           aujourdhui={aujourdhui}
           date={date}
+          position={ou}
+          etape={etape}
           surDate={(d) => setAutreDate(d >= aujourdhui ? null : d)}
           surMinuteur={(demande) => setMinuteur({ demande, numero: (minuteur?.numero ?? 0) + 1 })}
-          surSauvegarde={() => setEcran('sauvegarde')}
+          surHeros={(ancre) => allerA('heros', ancre)}
         />
-      )}
-      {ecran === 'progres' && (
-        <Progres programme={programme} carnet={carnet} aujourdhui={aujourdhui} />
-      )}
-      {ecran === 'sauvegarde' && (
-        <Sauvegarde programme={programme} carnet={carnet} aujourdhui={aujourdhui} />
+      ) : (
+        <Heros
+          programme={programme}
+          carnet={carnet}
+          aujourdhui={aujourdhui}
+          position={ou}
+          etape={etape}
+        />
       )}
       {minuteur && (
         <Minuteur
@@ -100,7 +130,7 @@ export function App() {
           surFermer={() => setMinuteur(null)}
         />
       )}
-      <NavBas ecran={ecran} surEcran={setEcran} />
+      <NavBas ecran={ecran} surEcran={(vers) => allerA(vers)} />
     </div>
   );
 }
@@ -108,10 +138,10 @@ export function App() {
 function Message({ titre, lignes }: { titre: string; lignes: string[] }) {
   const reste = lignes.length - ERREURS_AFFICHEES;
   return (
-    <main className="ecran">
+    <main className="ecran corps">
       <h1>Fit-dad</h1>
       <section className="carte erreur" role="alert">
-        <p className="titre-carte">{titre}</p>
+        <h2>{titre}</h2>
         <ul>
           {lignes.slice(0, ERREURS_AFFICHEES).map((ligne) => (
             <li key={ligne}>{ligne}</li>

@@ -5,7 +5,9 @@ import type { Saisie } from '../domain/seance';
 /** Libellés affichés à l'écran (sans règle métier). */
 
 const enTexte = (date: DateIso, format: Intl.DateTimeFormatOptions): string =>
-  new Intl.DateTimeFormat('fr-FR', { ...format, timeZone: 'UTC' }).format(new Date(versUtc(date)));
+  new Intl.DateTimeFormat('fr-FR', { ...format, timeZone: 'UTC' })
+    .format(new Date(versUtc(date)))
+    .replace(/(?<!\d)1 /, '1er ');
 
 const majuscule = (texte: string): string => texte.charAt(0).toUpperCase() + texte.slice(1);
 
@@ -16,6 +18,9 @@ export const dateLongue = (date: DateIso): string =>
 /** « 4 janvier ». */
 export const dateCourte = (date: DateIso): string =>
   enTexte(date, { day: 'numeric', month: 'long' });
+
+/** « 1 séance », « 3 séances ». */
+export const pluriel = (n: number, mot: string): string => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
 /** « 2 min 30 », « 5 min », « 45 s ». */
 export function dureeTexte(secondes: number): string {

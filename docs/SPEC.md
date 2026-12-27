@@ -31,7 +31,7 @@ Carnet d'entraînement personnel de José : une appli installée sur son Pixel, 
 
 ### 3.3 Saisie
 
-- Trois moments (Matin, Midi, Soir), puis un onglet par catégorie. L'écran s'ouvre sur le moment de l'heure (matin avant 12h, midi jusqu'à 17h) et sur la première catégorie à faire ; ensuite, rien ne bouge tout seul. Un point dit où en est chaque onglet : vide, à moitié, plein.
+- Six quêtes pliables sur une page, sous Matin, Midi et Soir ; une seule ouverte à la fois. Au départ s'ouvre la quête entamée, sinon la première à faire du moment (matin avant 12h, midi jusqu'à 17h) ; ensuite, rien ne bouge tout seul. L'anneau de corde dit où en est chaque quête : vide, point rouge, coché.
 - Une valeur par série, tapée au clavier ou réglée avec − et +. En gris : la valeur proposée, celle de la dernière séance au même niveau, sinon le bas de la fourchette. Une valeur grise n'est pas enregistrée.
 - La case valide les valeurs affichées ; un second appui annule la saisie. Un exercice est fait quand toutes ses séries obligatoires ont une valeur.
 - Le niveau (charge ou variante) se change à la main à tout moment.
@@ -64,12 +64,53 @@ Avant le 04/01/2027, tout fonctionne et s'enregistre, mais rien ne compte ensuit
 - Swing : 5 × 10 ; un niveau de plus = une série de plus au kettlebell du dessus ; 4 semaines au moins par niveau.
 - Deep squat : le contrepoids diminue (16 → 8 kg → poids du corps) quand les 2 × 2 min 30 sont tenues [Interprétation].
 
-## 5. Écrans
+## 5. Écrans et jeu
 
-- **Aujourd'hui** : la séance (§3), les propositions, le rappel de sauvegarde.
-- **Progrès** : la semaine (A, B, off), « À décider », et pour chaque exercice son niveau et ses 3 dernières séances. Les courbes viendront après le 04/01.
-- **Sauvegarde** : §6.3, et un lien vers la v1.
-- Thème noir et orange, vert pour ce qui est fait. Téléphone d'abord, de 360 à 430 px ; textes de saisie à 16 px au moins, zones à toucher de 44 px (36 px de large pour les réglages du minuteur).
+Le jeu se calcule à partir de ce que José note. Il ne change jamais l'entraînement, et rien ne se perd : ni étape, ni niveau, ni expérience après une absence.
+
+### 5.1 Écrans
+
+- **Séance** : l'image du guerrier, l'enseigne (date, séance, niveau, expérience), puis six quêtes sur une seule page, du matin au soir (§3).
+- **Héros** : le guerrier en pied, le test de cycle quand il est à faire, « À décider », les forces, la semaine, l'année, les exploits, les tests, le détail par exercice, la sauvegarde (§6.3) et un lien vers la v1. Les courbes viendront après le 04/01.
+- **Nouvelle étape** : la nouvelle image, l'ancienne en petit, ce qui est nouveau dans la cour. José appuie sur « Continuer ».
+
+### 5.2 Étapes de l'avatar
+
+- Un cycle dure 5 semaines : 4 d'entraînement, 1 de test. L'avatar change au début de la 3e semaine, puis à l'issue du test. Vingt étapes en dix cycles ; calendrier dans `avatar-script-gemini.md`.
+- La saison change au test le plus proche de sa vraie date : 15/03, 28/06 et 06/09/2027.
+- La première moitié du cycle avance à la date ; la seconde attend le test. Un test en retard fait attendre l'avatar, qui rattrape ensuite le calendrier.
+- Images dans `app/src/ui/avatar/etape-NN.webp`, 1024 × 1024. Une étape sans image garde la dernière image et le signale.
+
+### 5.3 Test de cycle
+
+- La 5e semaine, José fait ses séances et note sa répétition max sur les huit exercices de force [Interprétation]. « Terminer le test » suffit pour changer d'étape, quel que soit le résultat.
+- Un test terminé se corrige jusqu'à la fin de la semaine de test.
+
+### 5.4 Expérience et niveau
+
+| Quête | Contenu | XP |
+| --- | --- | --- |
+| Réveil | Routine au lit | 10 |
+| Échauffement | Équilibre, athlétisme, mobilité | 20 |
+| Force | Circuit, et isométrie dès le 08/02 | 40 |
+| Power | Swing | 20 |
+| Marche | 30 min le midi | 10 |
+| Rituel du soir | Mobilité, pied, shadow | 20 |
+
+- Chaque exercice fait rapporte sa part de la quête. Battre sa dernière séance au même niveau, sur un exercice de force : 5 de plus.
+- Passer un niveau coûte 250 XP, puis 50 de plus à chaque fois, jusqu'à 750.
+- L'essai a son propre compte : tout repart de zéro le 04/01/2027.
+
+### 5.5 Forces
+
+Pousser, Tirer, Jambes, Gainage, Explosivité : un nœud par niveau gagné dans le programme, 25 au total.
+
+### 5.6 Style « La cour »
+
+- L'image est le lieu de l'entraînement. Bois de l'enseigne, tuiles et corde viennent du décor. La couleur de la page suit la saison.
+- Le rouge se touche, ou dit ce qui est fait. Minuteur : rouge au travail, noir au repos, vert à la fin.
+- Polices Gowun Batang et Gowun Dodum, licence libre OFL, intégrées à l'appli.
+- Téléphone d'abord, de 360 à 430 px ; textes de saisie à 16 px au moins, zones à toucher de 44 px (34 px de large pour les réglages du minuteur). Contraste de 4,5:1 au moins.
 
 ## 6. Données
 
@@ -79,7 +120,7 @@ Avant le 04/01/2027, tout fonctionne et s'enregistre, mais rien ne compte ensuit
 
 ### 6.2 Stockage
 
-- IndexedDB (Dexie), base `fit-dad-v2`, version 2 : `jours`, `niveaux`, `options`, `instantanes`.
+- IndexedDB (Dexie), base `fit-dad-v2`, version 3 : `jours`, `niveaux`, `tests` (répétitions max par cycle), `options`, `instantanes`.
 - `journal` et `reglages` : les saisies de la v2 d'octobre, gardées et exportées, plus affichées.
 - La v1 garde ses données dans le `localStorage`, clés `suivi_app_` : la v2 ne les lit pas, ne les écrit pas, ne les efface pas.
 
@@ -108,12 +149,14 @@ Le service worker de la v2 est limité à `/Fit-dad/v2/`. Ne pas toucher à celu
 
 ## 9. Tests
 
-Les règles des §3, §4 et §6 sont couvertes par `app/src/**/*.test.ts`. Écrire le test avec la règle.
+Les règles des §3 à §6 sont couvertes par `app/src/**/*.test.ts`. Écrire le test avec la règle.
 
 ## 10. Étapes
 
-1. Avant le 31/12 : programme, minuteur, export et import. **Fait le 26/12.**
+1. Avant le 31/12 : programme, minuteur, export et import. **Fait le 26/12.** Refonte « La cour ». **Faite le 27/12.**
 2. Du 31/12 au 03/01 : essai sur le Pixel, corrections.
 3. 04/01/2027 : première séance.
-4. 08/02/2027 : isométrie et premier bilan.
-5. Ensuite : courbes par exercice, mesure hebdomadaire.
+4. 18/01/2027 : l'avatar passe à l'étape 2.
+5. Du 01/02 au 07/02/2027 : premier test. L'image 3 doit être dans l'appli.
+6. 08/02/2027 : isométrie et premier bilan.
+7. Ensuite : courbes par exercice, mesure hebdomadaire.

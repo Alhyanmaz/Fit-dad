@@ -1,30 +1,53 @@
-/* Thème de la v2 : fond noir, accent orange (décision du 18/10/2026). L'orange est ce qui se
-   touche, le vert ce qui est fait. Contrastes calculés : orange sur noir 8,0:1, sur carte 7,1:1 ;
-   vert sur carte 10,6:1 ; gris discret sur carte 7,3:1 ; noir sur orange 8:1, sur vert 12:1. */
+/* « La cour » (docs/SPEC.md §5) : l'image de José est le lieu de l'entraînement ; l'enseigne en
+   bois, les tuiles et la corde en viennent. La couleur de la page suit la saison. Le rouge du
+   ruban se touche, ou dit ce qui est fait. Contrastes calculés le 27/12/2026, au plus bas des
+   quatre saisons : encre 12,8:1, gris-brun 5,4:1, rouge 5,1:1 ; clair sur bois 4,9:1. */
+@font-face {
+  font-family: 'Gowun Batang';
+  font-weight: 700;
+  font-display: block;
+  src: url('./polices/gowun-batang-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Gowun Dodum';
+  font-weight: 400;
+  font-display: block;
+  src: url('./polices/gowun-dodum-latin-400-normal.woff2') format('woff2');
+}
+
 :root {
-  color-scheme: dark;
-  --fond: #000000;
-  --carte: #141414;
-  --carte-2: #1f1f1f;
-  --bordure: #2a2a2a;
-  --bordure-champ: #6b6b6b;
-  --texte: #f5f5f5;
-  --discret: #a3a3a3;
-  --orange: #ff7a1a;
-  --sur-orange: #000000;
-  --vert: #4ade80;
-  --sur-vert: #000000;
-  --erreur: #ff8a80;
-  --rayon: 16px;
-  --hauteur-nav: 64px;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  color-scheme: light;
+  --encre: #2b211b;
+  --doux: #6a5a4f;
+  --rouge: #b3301a;
+  --vert: #2f6b3c;
+  --clair: #fff6e8;
+  --papier: #ffffff;
+  --filet: #2b211b26;
+  --trait: #8a6a47;
+  --bois-sombre: #2b1a10;
+  --bois:
+    repeating-linear-gradient(178deg, #0000 0 9px, #3a21122e 9px 10.5px),
+    linear-gradient(#8f623d, #75492b);
+  --sol: #eff4f7;
+  --titres: 'Gowun Batang', Georgia, serif;
+  --hauteur-nav: 58px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-anchor: none;
+}
+
+[data-saison='printemps'] {
+  --sol: #f9ebe3;
+}
+
+[data-saison='ete'] {
+  --sol: #eef3df;
+}
+
+[data-saison='automne'] {
+  --sol: #f6e6cf;
 }
 
 * {
@@ -33,46 +56,92 @@
 
 body {
   margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  font-size: 1rem;
-  line-height: 1.45;
+  background: var(--sol);
+  color: var(--encre);
+  font:
+    400 1.0625rem/1.45 'Gowun Dodum',
+    system-ui,
+    sans-serif;
 }
 
 button,
 input,
-select {
+select,
+summary {
   font: inherit;
   color: inherit;
   touch-action: manipulation;
 }
 
+button {
+  cursor: pointer;
+}
+
 :focus-visible {
-  outline: 2px solid var(--texte);
+  outline: 3px solid var(--encre);
   outline-offset: 2px;
 }
 
 h1,
 h2,
-p {
+h3,
+p,
+ul,
+ol {
   margin: 0;
+  padding: 0;
 }
 
-h1 {
-  font-size: 1.5rem;
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-family: var(--titres);
+  font-weight: 700;
   line-height: 1.2;
 }
 
+h2 {
+  font-size: 1.375rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+small,
+.petit {
+  font-size: 0.9375rem;
+}
+
+small {
+  font-family: 'Gowun Dodum', system-ui, sans-serif;
+}
+
 a {
-  color: var(--orange);
+  color: var(--rouge);
   touch-action: manipulation;
+}
+
+.discret,
+small {
+  color: var(--doux);
+}
+
+.cour {
+  min-height: 100dvh;
+  background: var(--sol);
 }
 
 .ecran {
   max-width: 40rem;
   margin: 0 auto;
-  padding: max(1rem, env(safe-area-inset-top)) 1rem
-    calc(var(--hauteur-nav) + max(1.5rem, env(safe-area-inset-bottom)));
+  padding-bottom: calc(var(--hauteur-nav) + 1.5rem + env(safe-area-inset-bottom));
 }
 
 /* Le minuteur ouvert couvre le bas de l'écran : la page peut défiler au-dessus de lui. */
@@ -80,73 +149,177 @@ a {
   padding-bottom: calc(var(--hauteur-nav) + 19rem);
 }
 
-.discret {
-  color: var(--discret);
-}
-
-.petit {
-  font-size: 0.875rem;
-}
-
-.nom {
-  font-weight: 650;
-  overflow-wrap: anywhere;
-}
-
-/* En-tête : le jour, la séance, ses réglages */
-.entete {
+.corps {
   display: grid;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  gap: 1rem;
+  padding: 1rem;
 }
 
-.entete-date {
+.corps > *,
+.carte > *,
+.exercice > *,
+.exercice-corps > * {
+  min-width: 0;
+}
+
+/* ---------- Décor ---------- */
+
+.extrait {
+  position: relative;
+  overflow: hidden;
+}
+
+.extrait > img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+}
+
+.vue {
+  aspect-ratio: 412 / 270;
+}
+
+.plein {
+  aspect-ratio: 1;
+}
+
+.tuiles {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 30px;
+  margin-top: -15px;
+  fill: #6d7b86;
+  stroke: #1f1814;
+  stroke-width: 2.5;
+}
+
+.tuiles-faitage,
+.tuiles-creux {
+  fill: #4d5963;
+}
+
+.enseigne {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  margin: -58px 1rem 0;
+  padding: 0.25rem 1rem 0.75rem;
+  background: var(--bois);
+  border: 3px solid var(--bois-sombre);
+  border-radius: 5px;
+  box-shadow: 0 5px 0 #2b1a1033;
+  color: var(--clair);
+}
+
+.enseigne::before,
+.enseigne::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bois-sombre);
+}
+
+.enseigne::before {
+  left: 7px;
+}
+
+.enseigne::after {
+  right: 7px;
+}
+
+.enseigne-date {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
   align-items: center;
   text-align: center;
-  margin: 0 -0.5rem;
 }
 
-.entete-date button {
+.enseigne-date h1 {
+  font:
+    400 1.0625rem/1.2 'Gowun Dodum',
+    system-ui,
+    sans-serif;
+}
+
+.enseigne-date button {
   height: 44px;
+  padding: 0;
   border: 0;
   background: none;
-  color: var(--orange);
   font-size: 1.75rem;
   line-height: 1;
 }
 
-.entete-date button:disabled {
-  color: var(--bordure-champ);
+.enseigne-date button:disabled {
+  opacity: 0.4;
 }
 
-.entete-seance {
+.enseigne-ligne {
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.entete-seance strong {
-  font-size: 1.25rem;
+.enseigne-ligne.grande {
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 
-.bandeau {
-  padding: 0.625rem 0.875rem;
-  background: var(--carte-2);
-  border-radius: 12px;
+.corde {
+  height: 17px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--bois-sombre);
 }
 
-.bandeau.erreur {
-  color: var(--erreur);
+.corde span {
+  display: block;
+  height: 100%;
+  min-width: 11px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(118deg, #e9cb93 0 6px, #c59a5c 6px 11px, #7c5630 11px 13px);
+  transition: width 0.4s ease-out;
 }
 
-.ecran > .bandeau {
-  margin-bottom: 1rem;
+.anneau {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--papier);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Boutons */
+.anneau-fond {
+  fill: var(--papier);
+  stroke: var(--encre);
+  stroke-width: 6.5;
+}
+
+.anneau[data-etat='fait'] .anneau-fond {
+  fill: var(--rouge);
+}
+
+.anneau-corde {
+  stroke: #dcb77a;
+  stroke-width: 3.2;
+  stroke-dasharray: 5 1.8;
+  stroke-linecap: butt;
+}
+
+.anneau-point {
+  fill: var(--rouge);
+  stroke: none;
+}
+
+/* ---------- Boutons et bandeaux ---------- */
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -158,18 +331,33 @@ a {
 .mise-a-jour button {
   min-height: 44px;
   padding: 0.25rem 1rem;
-  border-radius: 999px;
-  border: 1px solid var(--bordure-champ);
-  background: none;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
+  color: var(--encre);
 }
 
 .actions button.principal,
 .actions button[aria-pressed='true'],
-.mise-a-jour button:first-of-type {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--sur-orange);
-  font-weight: 650;
+.mise-a-jour button:first-of-type,
+.continuer {
+  background: var(--rouge);
+  color: var(--papier);
+  font-family: var(--titres);
+  font-weight: 700;
+}
+
+.actions button:disabled {
+  border-color: var(--trait);
+  background: none;
+  color: var(--doux);
+}
+
+.continuer {
+  min-height: 52px;
+  border: 3px solid var(--encre);
+  border-radius: 6px;
+  font-size: 1.1875rem;
 }
 
 .lien {
@@ -178,120 +366,117 @@ a {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--orange);
+  color: var(--rouge);
   text-decoration: underline;
 }
 
-/* Onglets : moments de la journée, puis catégories de travail. Le point dit où en est le contenu :
-   vide, à moitié, plein. */
-.moments,
-.categories {
-  display: grid;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+.bandeau {
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--trait);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
-.moments {
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+.bandeau.erreur,
+.bandeau.montee {
+  border-color: var(--rouge);
+  color: var(--rouge);
 }
 
-.categories {
-  grid-template-columns: repeat(3, 1fr);
+.bandeau.montee {
+  font-family: var(--titres);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
 }
 
-.moments button,
-.categories button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  min-height: 44px;
-  padding: 0 0.25rem;
-  border: 1px solid transparent;
-  background: var(--carte);
-  color: var(--discret);
-}
-
-.moments button {
-  border-radius: 999px;
-  font-weight: 650;
-}
-
-.categories button {
-  border-radius: 12px;
-  font-size: 0.9375rem;
-}
-
-.moments button[aria-pressed='true'],
-.categories button[aria-pressed='true'] {
-  border-color: var(--orange);
-  color: var(--texte);
-}
-
-.moments button::before,
-.categories button::before {
-  content: '';
-  flex: none;
-  width: 0.625rem;
-  height: 0.625rem;
-  border: 2px solid var(--bordure-champ);
-  border-radius: 50%;
-}
-
-.moments button[data-etat='entame']::before,
-.categories button[data-etat='entame']::before {
-  border-color: var(--vert);
-  background: linear-gradient(90deg, var(--vert) 50%, transparent 50%);
-}
-
-.moments button[data-etat='fait']::before,
-.categories button[data-etat='fait']::before {
-  border-color: var(--vert);
-  background: var(--vert);
-}
-
-/* Cartes */
 .carte {
   display: grid;
   gap: 0.75rem;
-  background: var(--carte);
-  border-radius: var(--rayon);
   padding: 1rem;
-  margin-bottom: 1rem;
+  border: 3px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
-.carte > *,
-.exercice > *,
-.exercice-corps > * {
-  min-width: 0;
+.carte.erreur ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+  overflow-wrap: anywhere;
 }
 
-.carte-tete,
-.suivi-tete {
+/* ---------- Séance : quêtes ---------- */
+
+.moment {
+  margin-top: 0.25rem;
+}
+
+.quete {
+  border-bottom: 2px solid var(--filet);
+}
+
+.quete-ligne {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6875rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.quete-ligne strong,
+.quete-ligne small {
+  display: block;
+}
+
+.quete-ligne strong {
+  font-size: 1.1875rem;
+}
+
+.quete-ligne em {
+  color: var(--rouge);
+  font-style: normal;
+}
+
+.quete-ligne em::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px 3px 0.625rem;
+  border: solid var(--encre);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.quete-ligne[aria-expanded='true'] em::after {
+  margin-bottom: -2px;
+  transform: rotate(225deg);
+}
+
+.categorie {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.25rem 0 0.75rem;
+}
+
+.categorie + .categorie {
+  padding-top: 1rem;
+}
+
+.categorie-nom,
+.titre-ligne {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.suivi-tete p:last-child {
+.titre-ligne > :last-child {
   text-align: right;
-}
-
-.titre-carte {
-  font-size: 1.125rem;
-  font-weight: 650;
-}
-
-.carte.erreur .titre-carte {
-  color: var(--erreur);
-}
-
-.carte.erreur ul {
-  margin: 0;
-  padding-left: 1.25rem;
-  overflow-wrap: anywhere;
 }
 
 .minuteur-de-categorie {
@@ -302,46 +487,23 @@ a {
 }
 
 .minuteur-de-categorie svg,
-.bouton-minuteur svg,
-.nav-item svg {
+.bouton-minuteur svg {
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
+  stroke: var(--rouge);
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.minuteur-de-categorie svg,
-.bouton-minuteur svg {
-  color: var(--orange);
-}
-
-.suivant {
-  min-height: 48px;
-  border: 0;
-  border-top: 1px solid var(--bordure);
-  margin: 0 -1rem -1rem;
-  background: none;
-  color: var(--orange);
-  font-weight: 650;
-}
-
-/* Exercices */
-.liste,
-.seances,
-.semaine {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
+/* ---------- Exercices ---------- */
 
 .exercice {
   display: grid;
   gap: 0.625rem;
-  padding: 0.875rem 0;
-  border-top: 1px solid var(--bordure);
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--filet);
 }
 
 .exercice-tete {
@@ -349,7 +511,7 @@ a {
   grid-template-columns: 44px 1fr auto;
   align-items: center;
   gap: 0.375rem;
-  margin-left: -0.5rem;
+  margin-left: -5px;
 }
 
 .exercice-corps {
@@ -357,13 +519,20 @@ a {
   gap: 0.625rem;
 }
 
-.exercice.fait .nom {
-  color: var(--vert);
+.nom {
+  font-family: var(--titres);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .note-exercice {
-  color: var(--discret);
-  font-size: 0.875rem;
+  color: var(--doux);
+  font-size: 0.9375rem;
+}
+
+.battu {
+  color: var(--rouge);
 }
 
 .case {
@@ -379,13 +548,13 @@ a {
   content: '';
   position: absolute;
   inset: 8px;
+  border: 2.5px solid var(--encre);
   border-radius: 50%;
-  border: 2px solid var(--orange);
+  background: var(--papier);
 }
 
 .case[aria-pressed='true']::before {
-  border-color: var(--vert);
-  background: var(--vert);
+  background: var(--rouge);
 }
 
 .case[aria-pressed='true']::after {
@@ -395,7 +564,7 @@ a {
   top: 13px;
   width: 7px;
   height: 13px;
-  border: solid var(--sur-vert);
+  border: solid var(--papier);
   border-width: 0 3px 3px 0;
   transform: rotate(45deg);
 }
@@ -405,9 +574,10 @@ a {
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--bordure-champ);
-  border-radius: 50%;
-  background: none;
+  padding: 0;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
 select,
@@ -415,13 +585,14 @@ select,
   width: 100%;
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid var(--bordure-champ);
-  border-radius: 12px;
-  background: var(--carte-2);
+  border: 2px solid var(--trait);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
 select:disabled {
-  color: var(--discret);
+  color: var(--doux);
+  opacity: 1;
 }
 
 /* Valeurs par série : saisie directe au clavier, ou − et + */
@@ -439,17 +610,17 @@ select:disabled {
 .valeur-nom,
 .reglage-nom {
   display: block;
-  margin-bottom: 0.25rem;
-  color: var(--discret);
-  font-size: 0.875rem;
+  margin-bottom: 0.125rem;
+  color: var(--doux);
+  font-size: 0.9375rem;
 }
 
 .valeur-champ {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
-  border: 1px solid var(--bordure-champ);
-  border-radius: 12px;
-  background: var(--carte-2);
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
   overflow: hidden;
 }
 
@@ -459,15 +630,15 @@ select:disabled {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--orange);
-  font-size: 1.375rem;
+  color: var(--rouge);
+  font-size: 1.5rem;
   line-height: 1;
 }
 
 .valeur-champ button:active,
 .reglage button:active {
-  background: var(--orange);
-  color: var(--sur-orange);
+  background: var(--rouge);
+  color: var(--papier);
 }
 
 .valeur-champ input {
@@ -478,13 +649,13 @@ select:disabled {
   border: 0;
   background: none;
   text-align: center;
-  font-size: 1.25rem;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--titres);
+  font-size: 1.375rem;
+  font-weight: 700;
 }
 
 .valeur-champ:focus-within {
-  border-color: var(--orange);
+  outline: 3px solid var(--rouge);
 }
 
 .valeur-champ input:focus {
@@ -492,7 +663,8 @@ select:disabled {
 }
 
 input::placeholder {
-  color: var(--discret);
+  color: var(--doux);
+  font-family: 'Gowun Dodum', system-ui, sans-serif;
   font-weight: 400;
   opacity: 1;
 }
@@ -504,15 +676,14 @@ input::placeholder {
   gap: 0.75rem;
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid var(--bordure-champ);
-  border-radius: 12px;
-  background: var(--carte-2);
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
   font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
 }
 
 .lien-texte {
-  color: var(--orange);
+  color: var(--rouge);
   font-size: 1rem;
 }
 
@@ -521,11 +692,84 @@ input::placeholder {
   display: grid;
   gap: 0.625rem;
   padding: 0.75rem;
-  border-radius: 12px;
-  background: var(--carte-2);
+  border: 2px solid var(--rouge);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
-/* Progrès */
+.etapes {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.etapes li,
+.seances li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* ---------- Héros ---------- */
+
+.grand {
+  margin-bottom: 0.5rem;
+  font-size: 2.375rem;
+  line-height: 1.1;
+}
+
+.corps > header > .corde + p {
+  margin-top: 0.375rem;
+}
+
+.corps > section > h2,
+.titre-ligne {
+  margin-bottom: 0.375rem;
+}
+
+.corps > .carte > h2 {
+  margin-bottom: 0;
+}
+
+.jauges li {
+  display: grid;
+  grid-template-columns: 6.25rem 1fr 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0;
+}
+
+.jauges li > :last-child {
+  text-align: right;
+}
+
+.crans {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  background: linear-gradient(#0000 7px, #b98d54 7px 11px, #0000 11px);
+}
+
+.crans i {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.crans i::before {
+  content: '';
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--trait);
+  border-radius: 50%;
+  background: var(--sol);
+}
+
+.crans i[data-gagne='true']::before {
+  border-color: var(--encre);
+  background: var(--rouge);
+}
+
 .semaine {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -534,46 +778,147 @@ input::placeholder {
 
 .semaine li {
   display: grid;
-  gap: 0.125rem;
   padding: 0.375rem 0;
-  border-radius: 12px;
-  font-variant-numeric: tabular-nums;
+  border: 2px solid transparent;
+  border-radius: 6px;
 }
 
 .semaine li[data-fait='true'] span:last-child {
-  color: var(--vert);
-  font-weight: 650;
+  color: var(--rouge);
+  font-family: var(--titres);
+  font-weight: 700;
 }
 
 .semaine li[data-aujourdhui='true'] {
-  background: var(--carte-2);
+  border-color: var(--trait);
+}
+
+.annee {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.annee li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid #2b211b44;
+  border-radius: 6px;
+  color: var(--doux);
+}
+
+.annee li:has(.visage) {
+  border-color: var(--encre);
+}
+
+.visage {
+  width: 100%;
+  height: 100%;
+}
+
+.lignes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid var(--filet);
+}
+
+.lignes li > :last-child:not(:first-child) {
+  text-align: right;
+}
+
+.lignes small {
+  display: block;
+}
+
+.ligne-test > span {
+  min-width: 0;
+}
+
+.ligne-test .valeur {
+  flex: 0 0 9.5rem;
+}
+
+.lignes .valeur {
+  text-align: left;
+}
+
+.par-exercice summary {
+  min-height: 44px;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid var(--filet);
+  font-family: var(--titres);
+  font-size: 1.375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.par-exercice h3 {
+  margin: 1rem 0 0.25rem;
 }
 
 .suivi {
   display: grid;
   gap: 0.375rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--bordure);
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--filet);
 }
 
-.etapes {
+.suivi .titre-ligne {
+  margin-bottom: 0;
+}
+
+#sauvegarde {
   display: grid;
-  gap: 0.375rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.etapes li,
-.seances li {
-  display: flex;
-  justify-content: space-between;
   gap: 0.75rem;
-  font-variant-numeric: tabular-nums;
 }
 
-/* Minuteur, au-dessus de la barre du bas. La couleur du fond se lit de loin : orange, travail ;
-   sombre, repos ; vert, terminé. */
+#sauvegarde > div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* ---------- Nouvelle étape ---------- */
+
+.avant-apres {
+  position: relative;
+}
+
+.avant {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 26%;
+  aspect-ratio: 1;
+  border: 4px solid var(--papier);
+  box-shadow: 0 2px 0 #2b211b55;
+  transform: rotate(-4deg);
+}
+
+.gains {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+
+.gains li {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.gain {
+  aspect-ratio: 1.15;
+  border: 3px solid var(--encre);
+  border-radius: 6px;
+}
+
+/* ---------- Minuteur ----------
+   La couleur du fond se lit de loin : rouge, travail ; bois, repos ; vert, terminé. */
+
 .minuteur {
   position: fixed;
   left: 0;
@@ -585,19 +930,24 @@ input::placeholder {
   max-width: 40rem;
   margin: 0 auto;
   padding: 0.75rem 1rem 1rem;
-  border-radius: var(--rayon) var(--rayon) 0 0;
-  border-top: 1px solid var(--bordure-champ);
-  background: var(--carte-2);
+  border-top: 3px solid var(--encre);
+  background: var(--papier);
+}
+
+.minuteur[data-phase='preparation'],
+.minuteur[data-phase='repos'] {
+  background: var(--encre);
+  color: var(--papier);
 }
 
 .minuteur[data-phase='travail'] {
-  background: var(--orange);
-  color: var(--sur-orange);
+  background: var(--rouge);
+  color: var(--papier);
 }
 
 .minuteur[data-phase='fini'] {
   background: var(--vert);
-  color: var(--sur-vert);
+  color: var(--papier);
 }
 
 .minuteur-tete {
@@ -607,8 +957,9 @@ input::placeholder {
 }
 
 .minuteur-titre {
-  font-size: 1.125rem;
-  font-weight: 650;
+  font-family: var(--titres);
+  font-size: 1.1875rem;
+  font-weight: 700;
 }
 
 .minuteur-fermer {
@@ -626,8 +977,10 @@ input::placeholder {
   text-align: center;
 }
 
+/* Police du téléphone : ses chiffres ont tous la même largeur, le compte à rebours ne tremble pas. */
 .minuteur-chiffres {
   text-align: center;
+  font-family: system-ui, sans-serif;
   font-size: 6rem;
   font-weight: 700;
   line-height: 1;
@@ -637,7 +990,7 @@ input::placeholder {
 .minuteur-avance {
   height: 6px;
   border-radius: 3px;
-  background: color-mix(in srgb, currentColor 25%, transparent);
+  background: color-mix(in srgb, currentColor 30%, transparent);
   overflow: hidden;
 }
 
@@ -654,14 +1007,17 @@ input::placeholder {
 
 .minuteur .actions button {
   flex: 1;
-  border-color: currentColor;
 }
 
-.minuteur[data-phase='travail'] .actions button.principal,
-.minuteur[data-phase='fini'] .actions button.principal {
-  background: #000000;
-  border-color: #000000;
-  color: var(--texte);
+.minuteur:not([data-phase='pret']) .actions button {
+  border-color: var(--papier);
+  background: none;
+  color: var(--papier);
+}
+
+.minuteur:not([data-phase='pret']) .actions button.principal {
+  background: var(--papier);
+  color: var(--encre);
 }
 
 .reglages {
@@ -677,73 +1033,85 @@ input::placeholder {
 
 .reglage-boutons {
   display: grid;
-  grid-template-columns: 36px 1fr 36px;
+  grid-template-columns: 34px 1fr 34px;
   align-items: center;
-  border: 1px solid var(--bordure-champ);
-  border-radius: 12px;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
 }
 
 .reglage button:disabled {
-  color: var(--bordure-champ);
+  color: var(--trait);
+  opacity: 0.5;
 }
 
 .reglage output {
-  font-weight: 650;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.1;
-  font-variant-numeric: tabular-nums;
 }
 
-/* Barre du bas */
+/* ---------- Barre du bas et mise à jour ---------- */
+
 .nav-bas {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 1;
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   height: calc(var(--hauteur-nav) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--fond);
-  border-top: 1px solid var(--bordure);
+  background: var(--bois);
+  border-top: 3px solid var(--bois-sombre);
 }
 
-.nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  min-width: 88px;
-  padding: 0;
+.nav-bas button {
   border: 0;
   background: none;
-  color: var(--discret);
-  font-size: 0.8125rem;
+  color: var(--clair);
+  font-size: 1.125rem;
 }
 
-.nav-item.actif {
-  color: var(--orange);
+.nav-bas button[aria-current] {
+  background: #f0d9b4;
+  color: var(--bois-sombre);
+  font-family: var(--titres);
+  font-weight: 700;
 }
 
-/* Bandeau de mise à jour, au-dessus de la barre du bas */
+.nav-bas button:focus-visible {
+  outline-color: var(--clair);
+  outline-offset: -5px;
+}
+
+.nav-bas button[aria-current]:focus-visible {
+  outline-color: var(--bois-sombre);
+}
+
 .mise-a-jour {
   position: fixed;
   left: 1rem;
   right: 1rem;
-  bottom: calc(var(--hauteur-nav) + 0.75rem);
+  bottom: calc(var(--hauteur-nav) + 0.75rem + env(safe-area-inset-bottom));
   z-index: 3;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  max-width: 38rem;
+  margin: 0 auto;
   padding: 0.75rem 1rem;
-  border-radius: var(--rayon);
-  background: var(--carte-2);
-  border: 1px solid var(--orange);
+  border: 3px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
 .mise-a-jour span {
   flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corde span {
+    transition: none;
+  }
 }

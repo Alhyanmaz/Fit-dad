@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { XP_DE_RECORD } from '../data/jeu';
 import type { Programme } from '../data/schema';
 import type { DateIso } from '../domain/dates';
 import {
@@ -14,7 +15,7 @@ import { dateLongue, dosage, etapeTexte, nomsDesEtapes, valeursTexte } from './l
 import { Proposition } from './Proposition';
 
 /** Valeur saisie directement, ou réglée avec − et + ; grisée tant qu'elle n'est que proposée. */
-function Valeur({
+export function Valeur({
   libelle,
   nom,
   valeur,
@@ -81,6 +82,7 @@ export function Exercice({
   jours,
   etat,
   aujourdhui,
+  battu,
   nomLibre,
   surSaisie,
   surNiveau,
@@ -94,6 +96,8 @@ export function Exercice({
   etat: EtatDeNiveau;
   /** Le jour affiché est celui d'aujourd'hui : les niveaux se changent, les propositions s'affichent. */
   aujourdhui: boolean;
+  /** La dernière séance de cet exercice est battue. */
+  battu: boolean;
   nomLibre: string;
   surSaisie: (saisie: Saisie | null) => void;
   surNiveau: (etat: EtatDeNiveau) => void;
@@ -285,6 +289,7 @@ export function Exercice({
             </div>
           )}
 
+          {battu && <p className="battu">Dernière séance battue : +{XP_DE_RECORD}</p>}
           {cibles.derniere && (
             <p className="discret petit">
               {dateLongue(cibles.derniere)} :{' '}

@@ -1,5 +1,5 @@
 /**
- * Le jeu (docs/SPEC.md §7) : six quêtes par jour, vingt étapes d'avatar en un an, cinq forces.
+ * Le jeu (docs/SPEC.md §5) : six quêtes par jour, vingt étapes d'avatar en un an, cinq forces.
  * Rien ici ne change l'entraînement : les dosages et la progression viennent de programme.json.
  */
 
@@ -11,7 +11,8 @@ export interface Quete {
   categories: readonly string[];
   /** Expérience quand tout est fait. */
   xp: number;
-  resume: string;
+  /** Ce qui attend José ; par défaut, le nom des catégories du jour. */
+  resume?: string;
 }
 
 export const QUETES: readonly Quete[] = [
@@ -29,7 +30,6 @@ export const QUETES: readonly Quete[] = [
     moment: 'matin',
     categories: ['equilibre', 'athletisme', 'mobilite'],
     xp: 20,
-    resume: 'Équilibre, athlétisme, mobilité',
   },
   {
     id: 'force',
@@ -61,7 +61,6 @@ export const QUETES: readonly Quete[] = [
     moment: 'soir',
     categories: ['mobilite_soir', 'pied', 'shadow'],
     xp: 20,
-    resume: 'Mobilité, pied, shadow',
   },
 ];
 
@@ -94,6 +93,8 @@ export interface Etape {
   saison: Saison;
   /** Ce que cette étape apporte, à l'homme ou à la cour. */
   gains: readonly string[];
+  /** Où voir chaque gain dans l'image, dans le même ordre : x, y et largeur, en pixels sur 1024. */
+  vues?: readonly (readonly [x: number, y: number, largeur: number])[];
 }
 
 /**
@@ -103,7 +104,15 @@ export interface Etape {
  */
 export const ETAPES: readonly Etape[] = [
   { nom: 'Le départ', saison: 'hiver', gains: [] },
-  { nom: 'Le déclic', saison: 'hiver', gains: ['Kettlebell', 'Corde à sauter'] },
+  {
+    nom: 'Le déclic',
+    saison: 'hiver',
+    gains: ['Kettlebell', 'Corde à sauter'],
+    vues: [
+      [290, 590, 250],
+      [745, 365, 250],
+    ],
+  },
   {
     nom: 'Les premiers effets',
     saison: 'hiver',

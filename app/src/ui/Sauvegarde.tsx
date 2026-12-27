@@ -10,7 +10,7 @@ import {
   type Apercu,
 } from '../storage/sauvegarde';
 import type { Carnet } from './carnet';
-import { dateLongue } from './libelles';
+import { dateLongue, pluriel } from './libelles';
 
 function telecharger(nom: string, contenu: string) {
   const url = URL.createObjectURL(new Blob([contenu], { type: 'application/json' }));
@@ -22,8 +22,6 @@ function telecharger(nom: string, contenu: string) {
   lien.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
-const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
 /** Sauvegarde et restauration par fichier : la seule sortie de données, lancée par José. */
 export function Sauvegarde({
@@ -78,13 +76,11 @@ export function Sauvegarde({
   };
 
   return (
-    <main className="ecran">
-      <header className="entete">
-        <h1>Sauvegarde</h1>
-        <p className="discret">
-          Ton carnet reste sur ce téléphone. Effacer les données du navigateur l'efface aussi.
-        </p>
-      </header>
+    <section id="sauvegarde" aria-labelledby="titre-sauvegarde">
+      <h2 id="titre-sauvegarde">Sauvegarde</h2>
+      <p className="discret">
+        Ton carnet reste sur ce téléphone. Effacer les données du navigateur l'efface aussi.
+      </p>
 
       {message && (
         <p className="bandeau" role="status">
@@ -97,8 +93,7 @@ export function Sauvegarde({
         </p>
       )}
 
-      <section className="carte" aria-label="Sauvegarder">
-        <h2 className="titre-carte">Sauvegarder</h2>
+      <div role="group" aria-label="Sauvegarder">
         <p className="discret">
           {options.dernier_export
             ? `Dernière sauvegarde : ${dateLongue(options.dernier_export).toLowerCase()}.`
@@ -112,10 +107,10 @@ export function Sauvegarde({
             Enregistrer un fichier
           </button>
         </div>
-      </section>
+      </div>
 
-      <section className="carte" aria-label="Restaurer">
-        <h2 className="titre-carte">Restaurer</h2>
+      <div role="group" aria-labelledby="restaurer">
+        <h3 id="restaurer">Restaurer</h3>
         {aImporter ? (
           <div role="group" aria-label="Confirmer la restauration">
             <p>
@@ -166,11 +161,11 @@ export function Sauvegarde({
           aria-label="Fichier de sauvegarde"
           onChange={(e) => void choisir(e.target.files?.[0])}
         />
-      </section>
+      </div>
 
       <p className="discret petit">
         <a href="../">Ouvrir l'ancienne appli (v1)</a>
       </p>
-    </main>
+    </section>
   );
 }

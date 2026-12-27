@@ -280,3 +280,22 @@ Technique : base Dexie en version 2 ; zod 4.6.7 (la faille de la 4.6.5 est corri
 - Contenu repris de sa page : étirement complet 5, dos cambré 5, jambes tendues 12, abdos contractés 10 (contracter 3 s, relâcher 2 s), puis sit-up aux orteils 5 et relevés de jambes fléchies 5. Une seule case, chaque matin, jour off compris.
 - Minuteur muet, par vibration : la routine se fait au lit [Interprétation].
 - L'historique de la page (jours cochés) n'est pas repris.
+
+## 27/12/2026 — refonte « La cour » : jeu, avatar, deux onglets (décisions de José)
+
+Demande du 26/12 : « style art martiaux », avatar qui évolue, barre d'expérience, moins d'onglets.
+
+- **Style** : « La cour », choisi parmi trois maquettes faites à partir des images de José. Il remplace le thème noir et orange du 18/10.
+- **Images** : José les crée avec Gemini, à partir du script `avatar-script-gemini.md`. Claude ne dessine pas l'avatar. José accepte que les images soient publiques dans le dépôt.
+- **Évolution** : un cycle = 4 semaines d'entraînement + 1 de test. L'avatar change au début de la 3e semaine, puis à l'issue du test.
+- **Saisons** : José demandait un changement toutes les 15 semaines « pour coller au rythme réel des saisons ». Quatre fois 15 semaines font 60 semaines, donc un décalage croissant. Accord (« Ok ») : la saison change au test le plus proche de sa vraie date. 20 images au lieu de 24.
+- **Deux onglets**, Séance et Héros, au lieu de 12 boutons. Cela annule « un onglet par catégorie de travail » de la note B1.
+
+Choix de Claude [Interprétation], à corriger si besoin :
+
+- le test : séances normales et répétition max notée sur les huit exercices de force ; le terminer suffit, quel que soit le résultat ;
+- un test en retard fait attendre l'avatar ; la mi-cycle avance à la date, même sans séance ;
+- le barème d'expérience et le coût des niveaux (SPEC §5.4) ; rien ne se perd ;
+- poutre, haltères en pierre et tambour : la poutre seule est gardée dans la version à 20 images.
+
+Technique : base Dexie en version 3 (`tests`, étape vue) ; les sauvegardes faites avant se lisent toujours. Polices Gowun (licence OFL) et images intégrées au build : environ 800 Ko à télécharger, puis tout marche hors ligne. Aucune dépendance ajoutée.

@@ -39,7 +39,7 @@ describe('les données du jeu suivent le programme', () => {
   });
 });
 
-describe('étape de l’avatar (docs/SPEC.md §7)', () => {
+describe('étape de l’avatar (docs/SPEC.md §5)', () => {
   const etape = (date: string, faits: TestDeCycle[] = []) => position(programme, faits, date).etape;
 
   it('pendant l’essai : l’étape 1, et la première évolution annoncée', () => {
@@ -96,7 +96,7 @@ describe('étape de l’avatar (docs/SPEC.md §7)', () => {
   });
 });
 
-describe('quêtes et expérience (docs/SPEC.md §7)', () => {
+describe('quêtes et expérience (docs/SPEC.md §5)', () => {
   const tout = (date: string, lettre: 'A' | 'B') =>
     jour(
       date,

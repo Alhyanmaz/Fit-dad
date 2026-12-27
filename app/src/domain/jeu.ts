@@ -1,11 +1,11 @@
 import { coutDuNiveau, ETAPES, FORCES, QUETES, XP_DE_RECORD, type Quete } from '../data/jeu';
-import type { Programme } from '../data/schema';
+import type { Categorie, Programme } from '../data/schema';
 import { ajouterJours, joursEntre, type DateIso } from './dates';
 import type { EtatDeNiveau } from './progression';
-import { exercicesDe, memePeriode, type Jour, type Lettre } from './seance';
+import { categoriesDuJour, exercicesDe, memePeriode, type Jour, type Lettre } from './seance';
 
 /**
- * Le jeu (docs/SPEC.md §7) : il se calcule à partir de ce que José note, et ne change jamais
+ * Le jeu (docs/SPEC.md §5) : il se calcule à partir de ce que José note, et ne change jamais
  * l'entraînement. Rien ne se perd : ni étape, ni niveau, et une absence ne retire rien.
  */
 
@@ -85,28 +85,10 @@ export function position(
   };
 }
 
-export interface QueteDuJour extends Quete {
+export interface QueteDuJour extends Omit<Quete, 'categories'> {
+  categories: Categorie[];
   /** Exercices à faire ce jour-là. */
   ids: string[];
-}
-
-/** Exercices d'une quête pour une lettre, sans ceux dont la date n'est pas venue. */
-function exercicesDeLaQuete(
-  programme: Programme,
-  quete: Quete,
-  date: DateIso,
-  lettre: Lettre,
-  off: boolean,
-): string[] {
-  return programme.moments
-    .flatMap((m) => m.categories)
-    .filter(
-      (c) =>
-        quete.categories.includes(c.id) &&
-        (!c.des || date >= c.des) &&
-        (!off || c.jour_off === true),
-    )
-    .flatMap((c) => exercicesDe(c, lettre));
 }
 
 /** Les quêtes du jour ; un jour off, chacune vaut la part qui reste à faire. */
@@ -117,10 +99,21 @@ export function quetesDuJour(
   off: boolean,
 ): QueteDuJour[] {
   return QUETES.flatMap((q) => {
-    const ids = exercicesDeLaQuete(programme, q, date, lettre, off);
-    if (ids.length === 0) return [];
-    const entiere = exercicesDeLaQuete(programme, q, date, lettre, false).length;
-    return [{ ...q, ids, xp: Math.round((q.xp * ids.length) / entiere) }];
+    const reunies = (sansSeance: boolean) =>
+      programme.moments
+        .flatMap((m) => categoriesDuJour(m, date, sansSeance))
+        .filter((c) => q.categories.includes(c.id));
+    const nombre = (cs: Categorie[]) => cs.flatMap((c) => exercicesDe(c, lettre)).length;
+    const categories = reunies(off);
+    if (categories.length === 0) return [];
+    return [
+      {
+        ...q,
+        categories,
+        ids: categories.flatMap((c) => exercicesDe(c, lettre)),
+        xp: Math.round((q.xp * nombre(categories)) / nombre(reunies(false))),
+      },
+    ];
   });
 }
 
