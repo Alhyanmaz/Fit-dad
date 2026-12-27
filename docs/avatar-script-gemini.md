@@ -94,20 +94,23 @@ Cette image est l'étape 5 d'une série d'illustrations. Crée l'étape 6 en par
 
 ### Étapes 7 et 9, où le corps change
 
-Demander d'abord une maquette à Claude. Gemini recopie très fidèlement les contours qu'on lui donne : les mots seuls, puis des lignes rouges, n'ont presque rien changé à l'étape 5. Une copie de l'image, au torse resserré par découpage, puis « redessine-la au propre, garde exactement les contours », a marché du premier coup. La maquette reste un document de travail : ni dans l'appli, ni dans le dépôt.
+Demander d'abord une maquette à Claude. Gemini recopie très fidèlement les contours qu'on lui donne : les mots seuls, puis des lignes rouges, n'ont presque rien changé à l'étape 5. Une copie de l'image, au torse resserré par découpage, puis « redessine-la au propre, garde exactement les contours », a marché du premier coup. Dans la maquette, prolonger le vrai fond dans les vides : un aplat de couleur invite Gemini à le remplir avec le corps [Interprétation]. La maquette reste un document de travail : ni dans l'appli, ni dans le dépôt.
 
 ### Étape 7
 
-**1. Avec la maquette seule** (image 6, épaules élargies et taille resserrée) :
+La première maquette (épaules élargies et taille resserrée, vides remplis d'aplats) a donné les bonnes épaules, mais Gemini a rempli les vides en élargissant la taille. La deuxième part de cette image : taille resserrée de 12 à 13 %, et vrai mur prolongé dans les vides.
+
+**1. Avec la deuxième maquette seule** :
 
 ```
-Cette image est une maquette grossière : l'homme a été redessiné par découpage, avec des épaules plus larges et une taille plus fine. Redessine-la au propre, dans exactement le même style : trait à l'encre noire, hachures fines, lavis légers, papier crème.
+Cette image est presque finie. Redessine-la au propre, dans exactement le même style : trait à l'encre noire, hachures fines, lavis légers, papier crème.
 
-- Garde exactement les contours de la maquette : mêmes épaules larges, même taille étroite, mêmes espaces vides entre le corps et chaque bras. Ne le fais pas regrossir.
-- Le ventre est presque plat : adoucis les ombres rondes du kimono à cet endroit. Les avant-bras sont fermes.
-- Répare les raccords : dans les espaces vides, continue le mur, les pierres et le sol. Le contour du kimono, du pantalon et des bras est un trait d'encre net.
+- Ne déplace aucun contour. La taille est volontairement étroite, et le mur doit rester visible entre le corps et chaque bras. N'élargis ni le kimono, ni la ceinture, ni le pantalon.
+- Repasse d'un trait d'encre net le bord du kimono, de la ceinture et du pantalon, des aisselles jusqu'aux genoux.
+- Le ventre est presque plat : adoucis les ombres rondes du kimono à cet endroit.
+- Redessine proprement les pierres du mur, de chaque côté de la taille.
 
-Tout le reste est identique : visage, coiffure, ruban, tenue, kettlebell, sac de frappe, cour, équipements, cadrage.
+Tout le reste est identique : visage, coiffure, ruban, épaules, bras, tenue, kettlebell, sac de frappe, cour, équipements, cadrage.
 ```
 
 **2. Quand le corps est bon :**
