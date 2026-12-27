@@ -1,53 +1,59 @@
-/* « La cour » (docs/SPEC.md §5) : l'image de José est le lieu de l'entraînement ; l'enseigne en
-   bois, les tuiles et la corde en viennent. La couleur de la page suit la saison. Le rouge du
-   ruban se touche, ou dit ce qui est fait. Contrastes calculés le 27/12/2026, au plus bas des
-   quatre saisons : encre 12,8:1, gris-brun 5,4:1, rouge 5,1:1 ; clair sur bois 4,9:1. */
+/* « Japonais moderne » (docs/SPEC.md §5) : la cité dessinée de José est derrière la page ; papier,
+   encre bleu nuit, un seul rouge. Le rouge se touche, ou dit ce qui est fait. Rien ne s'écrit
+   directement sur le dessin, sauf la date, posée dans la partie vide du bandeau. */
 @font-face {
-  font-family: 'Gowun Batang';
-  font-weight: 700;
+  font-family: 'Zen Antique';
   font-display: block;
-  src: url('./polices/gowun-batang-latin-700-normal.woff2') format('woff2');
+  src: url('./polices/zen-antique-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Gowun Dodum';
+  font-family: 'Zen Kaku Gothic New';
   font-weight: 400;
   font-display: block;
-  src: url('./polices/gowun-dodum-latin-400-normal.woff2') format('woff2');
+  src: url('./polices/zen-kaku-gothic-new-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  font-weight: 700;
+  font-display: block;
+  src: url('./polices/zen-kaku-gothic-new-latin-700-normal.woff2') format('woff2');
+}
+
+/* Réduite aux trois kanji de la séance. */
+@font-face {
+  font-family: 'Yuji Boku';
+  font-display: block;
+  src: url('./polices/yuji-boku-matin-soir.woff2') format('woff2');
+  unicode-range: U+671D, U+591C;
+}
+
+@font-face {
+  font-family: 'Yuji Boku';
+  font-display: block;
+  src: url('./polices/yuji-boku-midi.woff2') format('woff2');
+  unicode-range: U+663C;
 }
 
 :root {
   color-scheme: light;
-  --encre: #2b211b;
-  --doux: #6a5a4f;
-  --rouge: #b3301a;
+  --encre: #14212e;
+  --doux: #56606a;
+  --rouge: #bd3024;
   --vert: #2f6b3c;
-  --clair: #fff6e8;
-  --papier: #ffffff;
-  --filet: #2b211b26;
-  --trait: #8a6a47;
-  --bois-sombre: #2b1a10;
-  --bois:
-    repeating-linear-gradient(178deg, #0000 0 9px, #3a21122e 9px 10.5px),
-    linear-gradient(#8f623d, #75492b);
-  --sol: #eff4f7;
-  --titres: 'Gowun Batang', Georgia, serif;
+  --papier: #fffaf2;
+  --fond: #f4e8d8;
+  --filet: #14212e22;
+  --trait: #7c7f83;
+  --orange: #d9703a;
+  --nuit: linear-gradient(135deg, #21364a, #0f1a25);
+  --texte: 'Zen Kaku Gothic New', system-ui, sans-serif;
+  --titres: 'Zen Antique', Georgia, serif;
   --hauteur-nav: 58px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overflow-anchor: none;
-}
-
-[data-saison='printemps'] {
-  --sol: #f9ebe3;
-}
-
-[data-saison='ete'] {
-  --sol: #eef3df;
-}
-
-[data-saison='automne'] {
-  --sol: #f6e6cf;
 }
 
 * {
@@ -56,12 +62,22 @@
 
 body {
   margin: 0;
-  background: var(--sol);
   color: var(--encre);
-  font:
-    400 1.0625rem/1.45 'Gowun Dodum',
-    system-ui,
-    sans-serif;
+  font: 400 1.0625rem/1.45 var(--texte);
+}
+
+html {
+  background: var(--fond);
+}
+
+/* La cité reste en place pendant que la page défile. À droite : c'est là qu'est le dessin. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  height: 100lvh;
+  background: url('./cite.webp') right top / cover no-repeat;
 }
 
 button,
@@ -102,7 +118,7 @@ h2,
 h3,
 strong {
   font-family: var(--titres);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.2;
 }
 
@@ -120,7 +136,7 @@ small,
 }
 
 small {
-  font-family: 'Gowun Dodum', system-ui, sans-serif;
+  font-family: var(--texte);
   font-weight: 400;
 }
 
@@ -136,7 +152,6 @@ small {
 
 .cour {
   min-height: 100dvh;
-  background: var(--sol);
 }
 
 .ecran {
@@ -157,7 +172,7 @@ small {
 }
 
 .corps > *,
-.carte > *,
+.panneau > *,
 .exercice > *,
 .exercice-corps > * {
   min-width: 0;
@@ -181,75 +196,59 @@ small {
   aspect-ratio: 1;
 }
 
-.tuiles {
-  display: block;
-  position: relative;
-  width: 100%;
-  height: 30px;
-  margin-top: -15px;
-  fill: #6d7b86;
-  stroke: #1f1814;
-  stroke-width: 2.5;
-}
-
-.tuiles-faitage,
-.tuiles-creux {
-  fill: #4d5963;
-}
-
-/* L'enseigne est une poutre, sur toute la largeur, au-dessus de la cour. */
+/* L'enseigne, en haut : la date tient sur deux lignes dans le calme du bandeau, entre les fleurs
+   et le soleil. */
 .enseigne {
-  position: relative;
-  padding: 0 0.75rem 0.75rem;
-  background: var(--bois);
-  border-bottom: 3px solid var(--bois-sombre);
-  color: var(--clair);
-}
-
-.enseigne::before,
-.enseigne::after {
-  content: '';
-  position: absolute;
-  top: 7px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--bois-sombre);
-}
-
-.enseigne::before {
-  left: 7px;
-}
-
-.enseigne::after {
-  right: 7px;
+  padding: 0 0.5rem 0.5rem;
+  background: url('./bandeau.webp') center top / max(500px, 100%) auto no-repeat;
 }
 
 .enseigne-date {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
   align-items: center;
+  height: 62px;
   text-align: center;
 }
 
 .enseigne-date h1 {
-  font:
-    400 1.0625rem/1.2 'Gowun Dodum',
-    system-ui,
-    sans-serif;
+  font: 700 1rem/1.3 var(--texte);
+}
+
+.enseigne-date h1 strong {
+  display: block;
+  color: var(--rouge);
+  font-size: 1.4375rem;
+  line-height: 1.1;
 }
 
 .enseigne-date button {
+  position: relative;
+  z-index: 0;
   height: 44px;
-  padding: 0;
+  padding: 0 0 3px;
   border: 0;
   background: none;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   line-height: 1;
 }
 
+.enseigne-date button::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  z-index: -1;
+  border: 1.5px solid var(--encre);
+  border-radius: 50%;
+  background: var(--papier);
+}
+
 .enseigne-date button:disabled {
-  opacity: 0.4;
+  color: var(--trait);
+}
+
+.enseigne-date button:disabled::before {
+  border-color: var(--trait);
 }
 
 .enseigne-niveau {
@@ -257,64 +256,65 @@ small {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 0.75rem;
-  padding: 0 0.25rem;
+  height: 38px;
+  padding: 0 0.875rem;
+  border-radius: 5px;
+  background: var(--nuit);
+  box-shadow:
+    inset 0 0 0 3px #14212e,
+    inset 0 0 0 4px var(--orange);
+  color: var(--papier);
 }
 
 .enseigne-niveau strong {
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
 }
 
-.enseigne + .plein {
-  border-bottom: 3px solid var(--bois-sombre);
+.plein {
+  border-block: 3px solid var(--encre);
+  box-shadow: 0 2px 0 var(--orange);
 }
 
-.corde {
+.barre {
   display: block;
-  height: 17px;
-  padding: 3px;
-  border-radius: 9px;
-  background: var(--bois-sombre);
+  height: 10px;
+  border-radius: 5px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  overflow: hidden;
 }
 
-.corde span {
+.barre span {
   display: block;
   height: 100%;
-  min-width: 11px;
-  border-radius: 6px;
-  background: repeating-linear-gradient(118deg, #e9cb93 0 6px, #c59a5c 6px 11px, #7c5630 11px 13px);
+  min-width: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #c4392b, #f08d76);
   transition: width 0.4s ease-out;
 }
 
-.anneau {
+.fleur {
   width: 34px;
   height: 34px;
+  overflow: visible;
   fill: none;
-  stroke: var(--papier);
-  stroke-width: 3.5;
+  stroke: var(--encre);
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.anneau-fond {
+.fleur circle {
   fill: var(--papier);
-  stroke: var(--encre);
-  stroke-width: 6.5;
 }
 
-.anneau[data-etat='fait'] .anneau-fond {
+.fleur .petale {
   fill: var(--rouge);
+  stroke-width: 1.2;
 }
 
-.anneau-corde {
-  stroke: #dcb77a;
-  stroke-width: 3.2;
-  stroke-dasharray: 5 1.8;
-  stroke-linecap: butt;
-}
-
-.anneau-point {
-  fill: var(--rouge);
-  stroke: none;
+.fleur .coche {
+  stroke: var(--papier);
+  stroke-width: 3.5;
 }
 
 /* ---------- Boutons et bandeaux ---------- */
@@ -330,8 +330,8 @@ small {
 .mise-a-jour button {
   min-height: 44px;
   padding: 0.25rem 1rem;
-  border: 2px solid var(--encre);
-  border-radius: 6px;
+  border: 1.5px solid var(--encre);
+  border-radius: 5px;
   background: var(--papier);
   color: var(--encre);
 }
@@ -343,12 +343,10 @@ small {
   background: var(--rouge);
   color: var(--papier);
   font-family: var(--titres);
-  font-weight: 700;
 }
 
 .actions button:disabled {
   border-color: var(--trait);
-  background: none;
   color: var(--doux);
 }
 
@@ -371,8 +369,8 @@ small {
 
 .bandeau {
   padding: 0.625rem 0.875rem;
-  border: 2px solid var(--trait);
-  border-radius: 6px;
+  border: 1.5px solid var(--trait);
+  border-radius: 5px;
   background: var(--papier);
 }
 
@@ -385,20 +383,32 @@ small {
 .bandeau.montee {
   font-family: var(--titres);
   font-size: 1.25rem;
-  font-weight: 700;
   text-align: center;
 }
 
-.carte {
-  display: grid;
-  gap: 0.75rem;
-  padding: 1rem;
-  border: 3px solid var(--encre);
+/* Double filet, comme le cartouche d'un plan. */
+.panneau,
+.quete {
+  border: 1.5px solid var(--encre);
   border-radius: 6px;
   background: var(--papier);
+  box-shadow:
+    inset 0 0 0 2.5px var(--papier),
+    inset 0 0 0 3.2px #d9703a88;
 }
 
-.carte.erreur ul {
+.panneau {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem;
+}
+
+.panneau.important {
+  border-color: var(--rouge);
+  box-shadow: inset 0 0 0 2px var(--rouge);
+}
+
+.panneau.erreur ul {
   padding-left: 1.25rem;
   list-style: disc;
   overflow-wrap: anywhere;
@@ -406,19 +416,46 @@ small {
 
 /* ---------- Séance : quêtes ---------- */
 
+/* L'espace au-dessus de Midi et de Soir laisse voir la cité. */
+section + section > .moment {
+  margin-top: 5rem;
+}
+
 .moment {
-  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+  border: 1.5px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
+}
+
+.sceau {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 3px;
+  background: var(--rouge);
+  color: var(--papier);
+  font: 400 1.5rem/1 'Yuji Boku';
 }
 
 .quete {
-  border-bottom: 2px solid var(--filet);
+  padding: 0 0.75rem;
+}
+
+.quete + .quete {
+  margin-top: 0.5rem;
 }
 
 .quete-ligne {
   display: grid;
   grid-template-columns: 34px 1fr auto;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.625rem;
   width: 100%;
   padding: 0.6875rem 0;
   border: 0;
@@ -435,8 +472,14 @@ small {
   font-size: 1.1875rem;
 }
 
+.quete-ligne small {
+  font-size: 0.875rem;
+}
+
 .quete-ligne em {
   color: var(--rouge);
+  font-family: var(--texte);
+  font-weight: 700;
   font-style: normal;
 }
 
@@ -519,7 +562,6 @@ small {
 }
 
 .nom {
-  font-family: var(--titres);
   font-weight: 700;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -547,7 +589,7 @@ small {
   content: '';
   position: absolute;
   inset: 8px;
-  border: 2.5px solid var(--encre);
+  border: 1.5px solid var(--encre);
   border-radius: 50%;
   background: var(--papier);
 }
@@ -574,7 +616,7 @@ small {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 2px solid var(--encre);
+  border: 1.5px solid var(--encre);
   border-radius: 6px;
   background: var(--papier);
 }
@@ -584,8 +626,8 @@ select,
   width: 100%;
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 2px solid var(--trait);
-  border-radius: 6px;
+  border: 1.5px solid var(--trait);
+  border-radius: 5px;
   background: var(--papier);
 }
 
@@ -617,7 +659,7 @@ select:disabled {
 .valeur-champ {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
-  border: 2px solid var(--encre);
+  border: 1.5px solid var(--encre);
   border-radius: 6px;
   background: var(--papier);
   overflow: hidden;
@@ -648,8 +690,7 @@ select:disabled {
   border: 0;
   background: none;
   text-align: center;
-  font-family: var(--titres);
-  font-size: 1.375rem;
+  font-size: 1.3125rem;
   font-weight: 700;
 }
 
@@ -663,7 +704,6 @@ select:disabled {
 
 input::placeholder {
   color: var(--doux);
-  font-family: 'Gowun Dodum', system-ui, sans-serif;
   font-weight: 400;
   opacity: 1;
 }
@@ -675,7 +715,7 @@ input::placeholder {
   gap: 0.75rem;
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 2px solid var(--encre);
+  border: 1.5px solid var(--encre);
   border-radius: 6px;
   background: var(--papier);
   font-size: 1.125rem;
@@ -711,27 +751,13 @@ input::placeholder {
 /* ---------- Héros ---------- */
 
 .grand {
-  margin-bottom: 0.5rem;
   font-size: 2.375rem;
   line-height: 1.1;
 }
 
-.corps > header > .corde + p {
-  margin-top: 0.375rem;
-}
-
-.corps > section > h2,
-.titre-ligne {
-  margin-bottom: 0.375rem;
-}
-
-.corps > .carte > h2 {
-  margin-bottom: 0;
-}
-
 .jauges li {
   display: grid;
-  grid-template-columns: 6.25rem 1fr 2.75rem;
+  grid-template-columns: 6rem 1fr 2.75rem;
   align-items: center;
   gap: 0.5rem;
   padding: 0.3125rem 0;
@@ -745,7 +771,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   height: 18px;
-  background: linear-gradient(#0000 7px, #b98d54 7px 11px, #0000 11px);
+  background: linear-gradient(#0000 8px, #14212e66 8px 10px, #0000 10px);
 }
 
 .crans i {
@@ -761,7 +787,7 @@ input::placeholder {
   height: 16px;
   border: 2px solid var(--trait);
   border-radius: 50%;
-  background: var(--sol);
+  background: var(--papier);
 }
 
 .crans i[data-gagne='true']::before {
@@ -785,11 +811,10 @@ input::placeholder {
 .semaine li[data-fait='true'] span:last-child {
   color: var(--rouge);
   font-family: var(--titres);
-  font-weight: 700;
 }
 
 .semaine li[data-aujourdhui='true'] {
-  border-color: var(--trait);
+  border-color: var(--rouge);
 }
 
 .annee {
@@ -803,7 +828,7 @@ input::placeholder {
   place-items: center;
   aspect-ratio: 1;
   overflow: hidden;
-  border: 2px solid #2b211b44;
+  border: 2px solid #14212e44;
   border-radius: 6px;
   color: var(--doux);
 }
@@ -846,13 +871,16 @@ input::placeholder {
   text-align: left;
 }
 
+.par-exercice {
+  display: block;
+  padding-block: 0.375rem;
+}
+
 .par-exercice summary {
   min-height: 44px;
   padding: 0.5rem 0;
-  border-bottom: 2px solid var(--filet);
   font-family: var(--titres);
   font-size: 1.375rem;
-  font-weight: 700;
   cursor: pointer;
 }
 
@@ -894,7 +922,7 @@ input::placeholder {
   width: 26%;
   aspect-ratio: 1;
   border: 4px solid var(--papier);
-  box-shadow: 0 2px 0 #2b211b55;
+  box-shadow: 0 2px 0 #14212e55;
   transform: rotate(-4deg);
 }
 
@@ -916,7 +944,7 @@ input::placeholder {
 }
 
 /* ---------- Minuteur ----------
-   La couleur du fond se lit de loin : rouge, travail ; bois, repos ; vert, terminé. */
+   La couleur du fond se lit de loin : rouge, travail ; bleu nuit, repos ; vert, terminé. */
 
 .minuteur {
   position: fixed;
@@ -958,7 +986,6 @@ input::placeholder {
 .minuteur-titre {
   font-family: var(--titres);
   font-size: 1.1875rem;
-  font-weight: 700;
 }
 
 .minuteur-fermer {
@@ -1034,7 +1061,7 @@ input::placeholder {
   display: grid;
   grid-template-columns: 34px 1fr 34px;
   align-items: center;
-  border: 2px solid var(--encre);
+  border: 1.5px solid var(--encre);
   border-radius: 6px;
 }
 
@@ -1060,31 +1087,38 @@ input::placeholder {
   grid-template-columns: 1fr 1fr;
   height: calc(var(--hauteur-nav) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--bois);
-  border-top: 3px solid var(--bois-sombre);
+  background: var(--nuit);
+  box-shadow:
+    inset 0 2px 0 #14212e,
+    inset 0 3px 0 var(--orange);
 }
 
 .nav-bas button {
+  position: relative;
+  z-index: 0;
   border: 0;
   background: none;
-  color: var(--clair);
-  font-size: 1.125rem;
+  color: #cfd3d6;
+  font-family: var(--titres);
+  font-size: 1.1875rem;
 }
 
 .nav-bas button[aria-current] {
-  background: #f0d9b4;
-  color: var(--bois-sombre);
-  font-family: var(--titres);
-  font-weight: 700;
+  color: var(--papier);
+}
+
+.nav-bas button[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset: 9px 10px 7px;
+  z-index: -1;
+  border-radius: 5px;
+  background: var(--rouge);
 }
 
 .nav-bas button:focus-visible {
-  outline-color: var(--clair);
+  outline-color: var(--papier);
   outline-offset: -5px;
-}
-
-.nav-bas button[aria-current]:focus-visible {
-  outline-color: var(--bois-sombre);
 }
 
 .mise-a-jour {
@@ -1110,7 +1144,7 @@ input::placeholder {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .corde span {
+  .barre span {
     transition: none;
   }
 }

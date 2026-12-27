@@ -20,7 +20,7 @@ import {
 } from '../domain/seance';
 import { joursSansSauvegarde } from '../storage/sauvegarde';
 import type { Carnet } from './carnet';
-import { Anneau, Corde, Extrait } from './decor';
+import { Barre, Extrait, Fleur } from './decor';
 import { Exercice, IconeMinuteur } from './Exercice';
 import type { Ancre } from './Heros';
 import { dateCourte, dateLongue, intervalleTexte, reglageDOrigine } from './libelles';
@@ -33,6 +33,9 @@ function momentDeLHeure(heure: number): IdDeMoment {
   if (heure < 12) return 'matin';
   return heure < 17 ? 'midi' : 'soir';
 }
+
+/** Matin, midi, soir ; sens vérifié dans le dictionnaire kanji-data (27/12/2026). */
+const KANJI: Record<IdDeMoment, string> = { matin: '朝', midi: '昼', soir: '夜' };
 
 const ETATS: Record<Etat, string> = { rien: 'à faire', entame: 'en cours', fait: 'fait' };
 
@@ -155,7 +158,7 @@ export function Seance({
               ‹
             </button>
             <h1>
-              {dateLongue(date)}, <strong>{off ? 'jour off' : `séance ${lettre}`}</strong>
+              {dateLongue(date)} <strong>{off ? 'Jour off' : `Séance ${lettre}`}</strong>
             </h1>
             <button
               type="button"
@@ -168,7 +171,7 @@ export function Seance({
           </div>
           <p className="enseigne-niveau">
             <strong>Niveau {niveau.niveau}</strong>
-            <Corde part={niveau.acquis / niveau.cout} libelle="Expérience" />
+            <Barre part={niveau.acquis / niveau.cout} libelle="Expérience" />
             <span>
               {niveau.acquis} / {niveau.cout} XP
             </span>
@@ -231,7 +234,12 @@ export function Seance({
 
         {programme.moments.map((m) => (
           <section key={m.id} aria-label={m.nom}>
-            <h2 className="moment">{m.nom}</h2>
+            <h2 className="moment">
+              <span className="sceau" aria-hidden="true">
+                {KANJI[m.id]}
+              </span>
+              {m.nom}
+            </h2>
             {quetes
               .filter((q) => q.moment === m.id)
               .map((q) => (
@@ -244,7 +252,7 @@ export function Seance({
                       aria-label={`${q.nom}, ${ETATS[q.etat]}, ${q.xp} points d'expérience`}
                       onClick={(e) => basculer(q.id, e.currentTarget)}
                     >
-                      <Anneau etat={q.etat} />
+                      <Fleur etat={q.etat} />
                       <span>
                         <strong>{q.nom}</strong>
                         <small>{resume(q)}</small>

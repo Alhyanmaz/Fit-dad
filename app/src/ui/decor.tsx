@@ -1,7 +1,7 @@
 import type { Etat } from '../domain/seance';
 import { imageDe } from './avatars';
 
-/** Le décor de « La cour » : ce qui vient des images de José (docs/SPEC.md §5). */
+/** Le décor « japonais moderne » : les images de José, et ce qui les prolonge (docs/SPEC.md §5). */
 
 const TAILLE = 1024;
 
@@ -35,12 +35,12 @@ export function Extrait({
   );
 }
 
-/** Barre d'avancement en corde tressée ; `part` de 0 à 1. */
-export function Corde({ part, libelle }: { part: number; libelle: string }) {
+/** Barre d'avancement ; `part` de 0 à 1. */
+export function Barre({ part, libelle }: { part: number; libelle: string }) {
   const pourcent = Math.round(100 * Math.min(1, Math.max(0, part)));
   return (
     <span
-      className="corde"
+      className="barre"
       role="progressbar"
       aria-label={libelle}
       aria-valuemin={0}
@@ -52,32 +52,23 @@ export function Corde({ part, libelle }: { part: number; libelle: string }) {
   );
 }
 
-/** Où en est une quête : anneau de corde vide, marqué ou coché. */
-export function Anneau({ etat }: { etat: Etat }) {
-  return (
-    <svg className="anneau" viewBox="0 0 34 34" aria-hidden="true" data-etat={etat}>
-      <circle className="anneau-fond" cx="17" cy="17" r="13" />
-      <circle className="anneau-corde" cx="17" cy="17" r="13" />
-      {etat === 'entame' && <circle className="anneau-point" cx="17" cy="17" r="5" />}
-      {etat === 'fait' && <path d="M11 17l4.5 5 8-10" />}
-    </svg>
-  );
-}
+/** Un pétale échancré, dessiné vers le haut depuis le centre de la fleur. */
+const PETALE = 'M0 0C-7-3-7.6-11.6-3.4-14.4Q-1.4-15.4 0-13.2Q1.4-15.4 3.4-14.4C7.6-11.6 7-3 0 0Z';
+const TOURS = [0, 72, 144, 216, 288];
 
-const TUILES = Array.from({ length: 18 }, (_, i) => i * 23.5);
-
-/** Rang de tuiles qui sépare l'image de la page. */
-export function Tuiles() {
+/** Où en est une quête : cercle vide, petite fleur dans le cercle, ou fleur ouverte et cochée. */
+export function Fleur({ etat }: { etat: Etat }) {
   return (
-    <svg className="tuiles" viewBox="0 0 412 30" preserveAspectRatio="none" aria-hidden="true">
-      <path className="tuiles-faitage" d="M0 4H412V17H0Z" />
-      {TUILES.map((x) => (
-        <g key={x}>
-          <path d={`M${x} 5v12`} />
-          <circle cx={x} cy="19" r="8.5" />
-          <circle className="tuiles-creux" cx={x} cy="19" r="3.2" />
+    <svg className="fleur" viewBox="-17 -17 34 34" aria-hidden="true">
+      {etat !== 'fait' && <circle r="13" />}
+      {etat !== 'rien' && (
+        <g transform={etat === 'fait' ? 'scale(1.08)' : 'scale(0.62)'}>
+          {TOURS.map((angle) => (
+            <path key={angle} className="petale" d={PETALE} transform={`rotate(${angle})`} />
+          ))}
         </g>
-      ))}
+      )}
+      {etat === 'fait' && <path className="coche" d="M-6 0.500l4.200 4.600 7.800-9.200" />}
     </svg>
   );
 }

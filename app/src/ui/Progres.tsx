@@ -39,7 +39,7 @@ export function CetteSemaine({ programme, carnet, aujourdhui }: Props) {
   const lundi = ajouterJours(aujourdhui, -JOURS.indexOf(jourDeLaSemaine(aujourdhui)));
   const semaine = semaineDuProgramme(programme, aujourdhui);
   return (
-    <section aria-labelledby="semaine">
+    <section className="panneau" aria-labelledby="semaine">
       <div className="titre-ligne">
         <h2 id="semaine">Cette semaine</h2>
         <span className="discret">
@@ -75,7 +75,7 @@ export function ADecider({ programme, carnet, aujourdhui }: Props) {
     .filter((id) => analyser(programme, carnet.niveau(id), carnet.jours, aujourdhui).proposition);
   if (ids.length === 0) return null;
   return (
-    <section className="carte" aria-labelledby="a-decider">
+    <section className="panneau important" aria-labelledby="a-decider">
       <h2 id="a-decider">À décider</h2>
       {ids.map((id) => (
         <div key={id} className="suivi">
@@ -97,7 +97,7 @@ export function ADecider({ programme, carnet, aujourdhui }: Props) {
 export function ParExercice({ programme, carnet, aujourdhui }: Props) {
   const { jours } = carnet;
   return (
-    <details className="par-exercice">
+    <details className="panneau par-exercice">
       <summary>Tes exercices en détail</summary>
       {suivisDe(programme, aujourdhui).map((c) => (
         <section key={c.nom} aria-label={c.nom}>

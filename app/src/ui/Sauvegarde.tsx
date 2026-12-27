@@ -76,7 +76,7 @@ export function Sauvegarde({
   };
 
   return (
-    <section id="sauvegarde" aria-labelledby="titre-sauvegarde">
+    <section id="sauvegarde" className="panneau" aria-labelledby="titre-sauvegarde">
       <h2 id="titre-sauvegarde">Sauvegarde</h2>
       <p className="discret">
         Ton carnet reste sur ce téléphone. Effacer les données du navigateur l'efface aussi.
