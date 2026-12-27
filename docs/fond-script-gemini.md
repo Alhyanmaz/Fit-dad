@@ -9,7 +9,7 @@ Le fond est dessiné par José avec Gemini. On garde le dessin actuel et on le r
 
 Cotes mesurées dans l'appli, pour des écrans de 412 points de large et de 840 à 917 de haut. Le fond finit juste au-dessus du menu : toute sa hauteur se voit. À droite de la colonne, on voit l'image de 66-69 à 100 % de sa largeur. La date et le niveau s'écrivent entre 1 et 14 % de la hauteur. À gauche, 6 à 15 % de l'image sort de l'écran.
 
-Le drapeau porte 不屈 (« fukutsu ») : indomptable, qui ne plie pas. Sens vérifié dans deux dictionnaires, JMdict et kanji-data.
+Le portique est plus large que la partie visible : son poteau gauche tombe sous les étiquettes, seul le droit se voit en entier. Le drapeau de guerre du samouraï porte 不屈 (« fukutsu ») : indomptable, qui ne plie pas. Sens vérifié dans deux dictionnaires, JMdict et kanji-data.
 
 ## Étape 1 : le haut
 
@@ -52,9 +52,9 @@ IMAGES JOINTES
 Tout le haut de l'image : le soleil, les montagnes, les nuages, le tuyau, la pagode. L'arbre, ses branches et ses fleurs, les maisons, les lanternes. Même cadrage, même format 9:16.
 
 CE QUI CHANGE
-5. Un très grand portique japonais rouge (torii), DEVANT l'arbre, haut et élancé : de 62 à 100 % de la largeur et de 63 à 99 % de la hauteur. Le haut de sa poutre arrive un tout petit peu plus haut que la base de la deuxième branche. Un poteau à gauche du tronc, un poteau à droite. L'arbre se voit entre les poteaux et dépasse au-dessus. Bois laqué rouge, usé, trait à l'encre, pieds noirs.
-6. Un samouraï punk dort au pied de l'arbre, entre les poteaux, de 73 à 93 % de la largeur et de 85 à 99 % de la hauteur. Il est assis par terre, le dos contre le tronc, les jambes allongées vers la gauche, les bras croisés. Son chapeau de paille conique est rabattu sur son visage : on ne voit pas ses yeux. Une crête rouge dépasse derrière le chapeau. Veste de cuir cloutée sur un kimono usé, grosses bottes. Son sabre dans son fourreau est posé contre son épaule. Les racines de l'arbre restent visibles autour de lui.
-7. Un drapeau japonais vertical (nobori) accroché au balcon de la maison de droite, au-dessus du portique, de 78 à 89 % de la largeur et de 49 à 61 % de la hauteur. Toile crème un peu déchirée en bas, hampe noire. Deux signes écrits au pinceau noir, l'un sous l'autre : 不 en haut, 屈 en dessous. Recopie-les exactement comme sur l'image 2. Le drapeau ne cache aucune branche.
+5. Un très grand portique japonais rouge (torii), DEVANT l'arbre et devant les maisons, large et majestueux. Sa poutre va de 31 % de la largeur jusqu'au bord droit, où l'image la coupe. Il occupe de 63 à 99 % de la hauteur. Le haut de la poutre arrive un tout petit peu plus haut que la base de la deuxième branche. Deux poteaux seulement : le gauche de 48 à 55 % de la largeur, le droit de 92 à 99 %. Entre les deux, aucun autre poteau : on voit l'arbre, qui dépasse aussi au-dessus de la poutre. Bois laqué rouge, usé, trait à l'encre, pieds noirs.
+6. Un samouraï punk dort au pied de l'arbre, à gauche du poteau droit, de 72 à 92 % de la largeur et de 85 à 99 % de la hauteur. Il est assis par terre, le dos contre le tronc, les jambes allongées vers la gauche, les bras croisés. Son chapeau de paille conique est rabattu sur son visage : on ne voit pas ses yeux. Une crête rouge dépasse derrière le chapeau. Veste de cuir cloutée sur un kimono usé, grosses bottes. Son sabre dans son fourreau est posé contre son épaule. Les racines de l'arbre restent visibles autour de lui.
+7. Son drapeau de guerre, planté dans la terre juste à côté de lui, à gauche, de 71 à 79 % de la largeur et de 84 à 98 % de la hauteur. C'est une bannière verticale de samouraï : une hampe noire, une petite barre en haut, une toile crème étroite, usée par les combats et déchirée en bas. Deux signes écrits au pinceau noir, l'un sous l'autre : 不 en haut, 屈 en dessous. Recopie-les exactement comme sur l'image 2. Le drapeau reste sous la branche basse, sans la cacher.
 8. Un peu plus de sol : la terre au pied de l'arbre se prolonge vers la gauche, jusqu'à 25 % de la largeur, en bande fine tout en bas, de 96 à 100 % de la hauteur. Mêmes hachures à l'encre que sous les racines. Elle s'amincit et se perd dans le papier.
 
 STYLE
