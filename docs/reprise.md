@@ -2,22 +2,21 @@
 
 ## État
 
-- **B1 et la refonte « La cour » sont codés sur la branche `v2`**, pas encore fusionnés : programme A/B, progression à valider, minuteur, routine du réveil, sauvegarde, et maintenant six quêtes, avatar, expérience, forces et test de cycle, en deux onglets. Voir `docs/SPEC.md`.
+- **B1 et la refonte « La cour » sont fusionnés dans `main`** le 27/12, avec l'accord de José : programme A/B, progression à valider, minuteur, routine du réveil, sauvegarde, et maintenant six quêtes, avatar, expérience, forces et test de cycle, en deux onglets. Voir `docs/SPEC.md`.
 - **Images** : étapes 1 et 2 dans l'appli. Les suivantes viennent de José, avec `docs/avatar-script-gemini.md`.
-- **En ligne** (`main`) : la v2 du 25/10 sous `/v2/`, et la v1 à la racine, intactes.
+- **En ligne** (`main`) : cette version sous `/v2/`, et la v1 à la racine, intacte.
 - **Vérifié** : 77 tests ; dans le navigateur, parcours complet du 31/12 au 08/02, jeu, minuteur, réveil, écran de 360 px, hors ligne, et remplacement de la version d'octobre déjà installée sans perte de ses saisies.
 - **Pas vérifié** : rien n'a encore tourné sur le Pixel (son du minuteur écran éteint, téléchargement du fichier, lisibilité en plein soleil).
 
 ## Prochaine étape
 
-1. **30/12** : demander l'accord de José, puis fusionner `v2` dans `main`. Sans cela, rien à tester sur le Pixel.
-2. **31/12 au 03/01** : essai sur le Pixel, corrections.
-3. **04/01/2027** : première séance, un jour A.
-4. **18/01** : l'avatar passe à l'étape 2. **01/02** : premier test. **Avant le 07/02** : ajouter l'image 3.
-5. Ensuite : courbes par exercice, mesure hebdomadaire.
+1. **Du 27/12 au 03/01** : essai sur le Pixel, corrections.
+2. **04/01/2027** : première séance, un jour A.
+3. **18/01** : l'avatar passe à l'étape 2. **01/02** : premier test. **Avant le 07/02** : ajouter l'image 3.
+4. Ensuite : courbes par exercice, mesure hebdomadaire.
 
 ```
-Pars de la branche v2. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le Pixel : …
+Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le Pixel : …
 ```
 
 ## Ajouter une image

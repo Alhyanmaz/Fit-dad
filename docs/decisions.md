@@ -299,3 +299,5 @@ Choix de Claude [Interprétation], à corriger si besoin :
 - poutre, haltères en pierre et tambour : la poutre seule est gardée dans la version à 20 images.
 
 Technique : base Dexie en version 3 (`tests`, étape vue) ; les sauvegardes faites avant se lisent toujours. Polices Gowun (licence OFL) et images intégrées au build : environ 800 Ko à télécharger, puis tout marche hors ligne. Aucune dépendance ajoutée.
+
+Fusion : José donne son accord le 27/12 (« Oui, fusionne v2 dans main »), au lieu du 30/12 prévu.
