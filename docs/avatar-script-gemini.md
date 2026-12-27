@@ -74,15 +74,86 @@ Crée une seule image à la fois, dans la plus haute résolution possible. Pour 
 Commence par l'étape 2, puis attends que j'écrive « suivante ».
 ```
 
-## Printemps, été, automne : images 5 à 20
+## Printemps : images 5 à 10
 
-1. Ouvre une nouvelle conversation Gemini à chaque saison.
-2. Joins l'image 1 retravaillée et la dernière image réussie. Au printemps, c'est l'image 4.
-3. Colle le script. À partir de l'été, change le deuxième numéro de la première phrase et celui de la dernière ligne.
+Joindre les images 1 et 4, qui montrent le départ et l'état actuel. L'arbre de gauche est un érable : ses fleurs sont minuscules. Les fleurs roses du printemps sont donc sur des cerisiers, derrière le mur.
+
+1. Ouvre une nouvelle conversation Gemini.
+2. Joins l'image 1, puis l'image 4.
+3. Colle le script.
 4. Écris « suivante » après chaque image réussie.
 
 ```
-Les deux images jointes sont les étapes 1 et 4 d'une série de 20 illustrations pour mon jeu de musculation, dans un univers d'arts martiaux. Elles sont terminées : ne les refais pas. Elles servent de référence pour le visage, le style, le cadrage et le décor. Tu vas créer les étapes suivantes, une par une.
+Les deux images jointes sont les étapes 1 et 4 d'une série d'illustrations pour mon jeu de musculation. Elles sont terminées : ne les refais pas. L'étape 1 montre le départ, l'étape 4 montre où l'homme en est aujourd'hui. Tu vas créer le printemps, les étapes 5 à 10, une par une. Il s'entraîne depuis l'hiver, dans la même cour d'arts martiaux japonaise : son ventre fond, ses épaules s'élargissent.
+
+STYLE, EXACTEMENT CELUI DES IMAGES JOINTES
+- Trait à l'encre noire, hachures fines, lavis légers, papier crème un peu vieilli.
+- Couleurs sourdes : gris, brun, beige. Le printemps ajoute un vert tendre et un rose très pâle. Le ciel reste couleur papier, jamais bleu.
+- Deux rouges vifs seulement : les lanternes de la porte et le ruban dans ses cheveux.
+- Anatomie crédible, sans caricature.
+
+CE QUI NE CHANGE JAMAIS
+- L'homme : mêmes yeux, même nez, mêmes sourcils, même barbe courte, même chignon brun foncé avec des mèches qui dépassent, environ 40 ans. Son visage s'affine, mais on le reconnaît au premier coup d'œil.
+- Le cadrage : carré 1:1, homme entier du chignon aux pieds, debout au centre, de trois quarts tourné vers la droite, même taille et même position que sur les images jointes.
+- La cour : même point de vue. L'érable en haut à gauche, la porte au toit de tuiles avec ses deux lanternes rouges et ses marches, le mur, le portique en bois à droite et le cercle de corde au sol restent au même endroit.
+
+LES ÉQUIPEMENTS
+- Ils s'accumulent, ne disparaissent jamais et gardent leur place. La corde à sauter reste au poteau droit du portique, les deux anneaux restent à la poutre. Matériaux anciens : bois, corde, cuir, toile, fonte. Rien de moderne.
+- Une seule kettlebell, en fonte noire, dans sa main droite, celle qui est à gauche de l'image, bras le long du corps. Toujours entièrement visible. Elle grossit seulement aux étapes 5 et 9.
+- Les bandages de toile beige restent aux poignets et aux mains.
+
+DEUX SORTES D'ÉTAPES
+- Étapes 5, 7 et 9 : il vient de réussir un test, son CORPS change. Redessine la silhouette, ne la recopie pas. La différence se voit au premier coup d'œil, même sur une petite image. Visage calme et sûr, sans sueur.
+- Étapes 6, 8 et 10 : il est en plein entraînement. Repars de l'image précédente : même corps, même tenue, même kettlebell. Visage en sueur, regard déterminé. Un nouvel équipement apparaît. Ne change rien d'autre que ce qui est écrit.
+
+ÉTAPE 5, LA FONTE
+- Corps : le ventre est réduit d'un tiers par rapport à l'étape 1 et ne déborde plus de la ceinture. La taille est plus étroite que les épaules, des deux côtés. On voit le décor entre son flanc et chaque avant-bras. Il est encore un peu rond.
+- Visage : nettement aminci. Plus de double menton, joues moins pleines, mâchoire qui se dessine sous la barbe.
+- Tenue : kimono neuf bleu nuit très foncé, veste à manches courtes et pantalon. Ceinture brun-rouge. Un ruban rouge noué autour du chignon, qu'il garde ensuite.
+- Kettlebell : un dixième plus grosse.
+- Cour : plus aucune neige ni glace, ni au sol, ni sur les toits, ni sur les arbres. Terre brune, premières touffes d'herbe. Petits bourgeons sur l'érable. Une touche de rose très léger au bas du ciel.
+
+ÉTAPE 6
+- Nouvel équipement : un sac de frappe en toile et cuir, pendu par une corde à une branche de l'érable, tout à gauche de l'image, devant le mur. Il ne cache ni la porte ni ses lanternes.
+- Cour : petites feuilles vert tendre sur l'érable, herbe courte au bord du cercle.
+
+ÉTAPE 7, L'ÉLAN
+- Corps : il ne reste qu'un petit ventre, à peine visible sous le kimono. Les épaules sont nettement plus larges que la taille, le dos est droit, les avant-bras sont fermes, le cou est dégagé.
+- Tenue et kettlebell : les mêmes qu'à l'étape 6.
+- Cour : les arbres derrière le mur sont des cerisiers en pleine fleur, rose très pâle. L'érable reste vert tendre, plus fourni.
+
+ÉTAPE 8
+- Nouvel équipement : un makiwara, planche de frappe en bois plantée dans le sol, à hauteur de poitrine, le haut entouré de corde de paille. Il est tout à droite, entre le poteau du portique et le bord de l'image, devant le mur.
+- Cour : pétales de cerisier au vent et sur le sol. Fin de journée, léger lavis orangé au bas du ciel.
+
+ÉTAPE 9, LE SOLIDE
+- Corps : ventre plat, taille marquée par la ceinture. Les épaules et les bras prennent du volume, la poitrine est pleine. Il est athlétique, pas encore très musclé.
+- Tenue : le même kimono bleu nuit, sans manches. Les épaules et les bras sont nus.
+- Kettlebell : un dixième plus grosse.
+- Cour : les cerisiers n'ont plus de fleurs, tous les feuillages sont verts et denses. Il vient de pleuvoir : sol mouillé, quelques flaques.
+
+ÉTAPE 10
+- Nouvel équipement : deux barres parallèles basses, en bois, posées au fond, contre le mur, dans l'ouverture du portique, sous les anneaux. Elles ne cachent rien.
+- Cour : sol sec, herbe verte autour du cercle, lumière claire de fin de printemps.
+
+INTERDIT
+Aucun texte, aucun chiffre, aucun logo, aucun cadre, aucune signature, aucun autre personnage.
+
+MÉTHODE
+Crée une seule image à la fois, dans la plus haute résolution possible. Garde toujours le visage, le style et le cadrage des images jointes. Commence par l'étape 5, puis attends que j'écrive « suivante ».
+```
+
+## Été et automne : images 11 à 20
+
+À détailler étape par étape avant l'été, comme pour l'hiver et le printemps.
+
+1. Ouvre une nouvelle conversation Gemini à chaque saison.
+2. Joins l'image 1 et la dernière image réussie. En été, c'est l'image 10.
+3. Colle le script. En automne, change le deuxième numéro de la première phrase et celui de la dernière ligne : 14 et 15.
+4. Écris « suivante » après chaque image réussie.
+
+```
+Les deux images jointes sont les étapes 1 et 10 d'une série de 20 illustrations pour mon jeu de musculation, dans un univers d'arts martiaux. Elles sont terminées : ne les refais pas. Elles servent de référence pour le visage, le style, le cadrage et le décor. Tu vas créer les étapes suivantes, une par une.
 
 HISTOIRE : le même homme commence en surpoids et sans force, puis finit très musclé, dans la même cour, en une année.
 
@@ -99,15 +170,7 @@ CE QUI NE CHANGE JAMAIS :
 
 LA KETTLEBELL : une seule, en fonte noire, dans la main droite, celle qui est à gauche de l'image, bras le long du corps, toujours entièrement visible. Elle grossit seulement quand c'est écrit. À l'étape 19, elle est une fois et demie plus grosse qu'à l'étape 4.
 
-LES ÉQUIPEMENTS : ils s'accumulent et ne disparaissent jamais. Chacun garde sa place. La corde à sauter et les anneaux de l'étape 4 restent au portique. Matériaux anciens : bois, corde, cuir, toile, fonte. Rien de moderne.
-
-=== PRINTEMPS ===
-5. Ventre réduit d'un tiers par rapport à l'image 1, double menton disparu, mâchoire qui se dessine. Kimono bleu nuit neuf, ruban rouge dans les cheveux, qu'il garde ensuite. Kettlebell plus grosse. Premiers bourgeons, ciel rosé.
-6. Nouvel équipement : sac de frappe en toile et cuir suspendu à une grosse branche de l'arbre. Petites feuilles vert tendre.
-7. Plus qu'un petit ventre, épaules qui s'élargissent, avant-bras fermes. Arbre en fleurs.
-8. Nouvel équipement : makiwara, planche de frappe entourée de corde et plantée dans le sol, devant le mur de droite. Pétales au vent, coucher de soleil orange.
-9. Ventre plat, bras et épaules qui prennent du volume. Tenue bleu nuit sans manches. Kettlebell plus grosse. Feuillage frais, sol mouillé après la pluie.
-10. Nouvel équipement : barres parallèles en bois au fond à droite. Feuillage vert, herbe.
+LES ÉQUIPEMENTS : ils s'accumulent et ne disparaissent jamais. Chacun garde sa place. Tous ceux de l'étape 10 restent en place. Matériaux anciens : bois, corde, cuir, toile, fonte. Rien de moderne.
 
 === ÉTÉ ===
 11. Taille affinée, bras et épaules musclés, torse large. Tenue rouge sombre sans manches. Kettlebell plus grosse. Lumière claire du matin, feuillage dense.
@@ -123,7 +186,7 @@ LES ÉQUIPEMENTS : ils s'accumulent et ne disparaissent jamais. Chacun garde sa 
 19. Sommet de sa forme, très musclé et dessiné, posture souveraine. Tenue blanche et or sans manches, cheveux et barbe blanchis par l'énergie et non par l'âge, yeux dorés. Kettlebell plus grosse. Dernières feuilles dorées.
 20. Forme légendaire : immense dragon de lumière dans le ciel, qui ne cache aucun équipement. Tourbillon de feuilles d'or. Tous les équipements sont visibles.
 
-MÉTHODE : crée une seule image à la fois. Pour chaque image, garde le visage et le cadrage de l'image 1, et repars de l'image précédente pour le corps et les équipements. Commence par l'étape 5, puis attends que j'écrive « suivante ».
+MÉTHODE : crée une seule image à la fois. Pour chaque image, garde le visage et le cadrage de l'image 1, et repars de l'image précédente pour le corps et les équipements. Commence par l'étape 11, puis attends que j'écrive « suivante ».
 ```
 
 ## Si Gemini dérape

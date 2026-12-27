@@ -327,6 +327,7 @@ Choix de Claude [Interprétation], à corriger si besoin : fleur pour l'état de
 - Deuxième version envoyée dans la foulée, qui remplace la première : les gros tuyaux de droite ont disparu, l'arbre monte en entier jusqu'au soleil. C'est celle de l'appli. Le script Gemini décrit encore le tuyau : il ne vaut plus sur ce point.
 - José a retravaillé l'image 1 du guerrier dans le style du fond : encre, papier crème, un seul rouge, cheveux brun foncé, lanternes et feuilles d'érable. Elle remplace l'ancienne et devient la référence.
 - Images 2, 3 et 4 faites par José dans ce style, le même jour. La 3 a été refaite : dans la première version, le ventre n'avait presque pas bougé après le test.
+- Script du printemps, choix de Claude [Interprétation] : l'arbre de la cour est un érable, dont les fleurs sont minuscules ; les fleurs roses des étapes 7 et 8 passent donc sur des cerisiers, derrière le mur.
 - Le pied de l'arbre doit se voir : le fond finit au-dessus du menu, au lieu de passer dessous.
 
 Choix de Claude [Interprétation] : Héros garde l'image et les panneaux en pleine largeur.
