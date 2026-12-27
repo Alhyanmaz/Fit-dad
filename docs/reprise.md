@@ -34,5 +34,6 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 **À faire par José**
 
 - Fond de page : le dessin de José du 27/12 est posé (`app/src/ui/cite.webp`, 756 × 1344). S'il a une version plus grande, la mettre à la place. Script et schémas : `docs/fond-script-gemini.md`.
-- Images 3 et 4 avec Gemini : la 3 avant le 07/02, la 4 avant le 22/02.
+- **Avant toute fusion** : reconstruire `v2/` (`npm run build`), qui contient encore l'ancienne image 1.
+- Images d'hiver avec Gemini, dans le style de la nouvelle image 1 : la 2 avant le 18/01, la 3 avant le 07/02, la 4 avant le 22/02. En attendant, l'ancienne image 2, bleue, reste. Quand l'image 2 change, revoir ses `vues`.
 - Retenter de passer la branche par défaut du dépôt de `Mainold` à `main` (refus de GitHub le 08/10, cause inconnue).
