@@ -3,6 +3,7 @@ import { ajouterJours } from './dates';
 import { jour, programme, saisie, seance } from './essais';
 import {
   categoriesDuJour,
+  decocher,
   estJourOff,
   etatDe,
   exercicesDe,
@@ -120,5 +121,24 @@ describe('catégories du jour', () => {
     expect(semaineDuProgramme(programme, LUNDI)).toBe(1);
     expect(semaineDuProgramme(programme, DIMANCHE)).toBe(1);
     expect(semaineDuProgramme(programme, '2027-02-08')).toBe(6);
+  });
+});
+
+describe('décocher un exercice', () => {
+  const cibles = { valeurs: [10, 10], tenue_s: null };
+  it('garde les valeurs réglées par José : seule la coche disparaît', () => {
+    expect(decocher(saisie([12, 11]), cibles)).toEqual(saisie([12, 11], { fait: false }));
+    expect(decocher(saisie([12, 10]), cibles)).toEqual(saisie([12, 10], { fait: false }));
+  });
+
+  it('restée aux valeurs proposées, la saisie disparaît : elles se réaffichent en gris', () => {
+    expect(decocher(saisie([10, 10]), cibles)).toBeNull();
+    expect(decocher(saisie([]), { valeurs: [], tenue_s: null })).toBeNull();
+  });
+
+  it('une tenue réglée à la main compte aussi', () => {
+    const avecTenue = { valeurs: [5, null], tenue_s: 2 };
+    expect(decocher(saisie([5, null], { tenue_s: 2 }), avecTenue)).toBeNull();
+    expect(decocher(saisie([5, null], { tenue_s: 4 }), avecTenue)?.tenue_s).toBe(4);
   });
 });

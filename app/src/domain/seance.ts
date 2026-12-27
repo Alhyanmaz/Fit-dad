@@ -35,6 +35,20 @@ export const jourVide = (date: DateIso): Jour => ({ date, off: null, lettre: nul
 export const saisieEntamee = (s: Saisie | undefined): boolean =>
   s !== undefined && (s.fait || s.valeurs.some((v) => v !== null));
 
+/**
+ * Décocher n'efface pas ce que José a réglé lui-même : seule la coche disparaît. Une saisie restée
+ * aux valeurs proposées s'en va ; elles se réaffichent en gris.
+ */
+export function decocher(
+  saisie: Saisie,
+  cibles: Pick<Saisie, 'valeurs' | 'tenue_s'>,
+): Saisie | null {
+  const reglee =
+    saisie.tenue_s !== cibles.tenue_s ||
+    saisie.valeurs.some((v, i) => v !== (cibles.valeurs[i] ?? null));
+  return reglee ? { ...saisie, fait: false } : null;
+}
+
 /** Un jour où José n'a rien noté ni choisi n'a pas à être gardé. */
 export const estVide = (jour: Jour): boolean =>
   jour.off === null && jour.lettre === null && Object.keys(jour.saisies).length === 0;

@@ -10,7 +10,7 @@ import {
   nomDuNiveau,
   type EtatDeNiveau,
 } from '../domain/progression';
-import type { Jour, Qualite, Saisie } from '../domain/seance';
+import { decocher, type Jour, type Qualite, type Saisie } from '../domain/seance';
 import { dateLongue, dosage, etapeTexte, nomsDesEtapes, valeursTexte } from './libelles';
 import { Proposition } from './Proposition';
 
@@ -136,10 +136,10 @@ export function Exercice({
       qualite: auHaut(ex, complete) ? complete.qualite : null,
     });
   };
-  /** Un appui sur la case valide les valeurs affichées ; un second annule la saisie. */
+  /** Un appui sur la case valide les valeurs affichées ; un second retire la coche. */
   const cocher = () =>
-    fait
-      ? surSaisie(null)
+    saisie?.fait
+      ? surSaisie(decocher(saisie, cibles))
       : enregistrer({ valeurs: depart.valeurs.map((v, i) => v ?? cibles.valeurs[i] ?? null) });
 
   const choisirNiveau = (rang: number) => {
