@@ -78,10 +78,25 @@ Commence par l'étape 2, puis attends que j'écrive « suivante ».
 
 Joindre les images 1 et 4, qui montrent le départ et l'état actuel. L'arbre de gauche est un érable : ses fleurs sont minuscules. Les fleurs roses du printemps sont donc sur des cerisiers, derrière le mur.
 
-1. Ouvre une nouvelle conversation Gemini.
-2. Joins l'image 1, puis l'image 4.
-3. Colle le script.
-4. Écris « suivante » après chaque image réussie.
+**L'étape 5 est dans l'appli depuis le 27/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
+
+### Étape 6, à coller avec l'image 5
+
+```
+Cette image est l'étape 5 d'une série d'illustrations. Crée l'étape 6 en partant d'elle. Garde exactement le même corps, la même tenue, la même kettlebell, le même visage, la même coiffure avec son ruban rouge, le même cadrage et le même style à l'encre sur papier crème. Ne change que ceci :
+- Nouvel équipement : un sac de frappe cylindrique, en toile beige et cuir brun, pendu par une corde à une branche de l'érable, tout à gauche de l'image, devant le mur. Le bas du sac arrive à hauteur de ceinture. Il ne cache ni la porte ni ses deux lanternes.
+- Visage : en sueur, regard déterminé.
+- Érable, en haut à gauche : petites feuilles vert tendre.
+- Arbres derrière le mur : toujours nus, avec des bourgeons roses.
+- Sol : herbe courte autour du cercle de corde. La terre reste nue à l'intérieur.
+- Ciel : le rose s'efface, il redevient couleur papier.
+```
+
+### Étapes 7 et 9, où le corps change
+
+Demander d'abord une maquette à Claude. Gemini recopie très fidèlement les contours qu'on lui donne : les mots seuls, puis des lignes rouges, n'ont presque rien changé à l'étape 5. Une copie de l'image, au torse resserré par découpage, puis « redessine-la au propre, garde exactement les contours », a marché du premier coup. La maquette reste un document de travail : ni dans l'appli, ni dans le dépôt.
+
+### Script complet
 
 ```
 Les deux images jointes sont les étapes 1 et 4 d'une série d'illustrations pour mon jeu de musculation. Elles sont terminées : ne les refais pas. L'étape 1 montre le départ, l'étape 4 montre où l'homme en est aujourd'hui. Tu vas créer le printemps, les étapes 5 à 10, une par une. Il s'entraîne depuis l'hiver, dans la même cour d'arts martiaux japonaise : son ventre fond, ses épaules s'élargissent.
@@ -192,6 +207,7 @@ MÉTHODE : crée une seule image à la fois. Pour chaque image, garde le visage 
 ## Si Gemini dérape
 
 - **Le corps ne change pas :** `Le corps est presque identique à celui de l'étape précédente : c'est l'erreur à corriger. Garde le visage, la tenue, le cadrage et la cour. Ventre nettement moins gros, taille plus étroite que les épaules des deux côtés, joues moins pleines. La différence se voit au premier coup d'œil, même sur une petite image.`
+- **Le corps ne change toujours pas :** demander une maquette à Claude, voir le printemps.
 - **Une étape paire a repris l'ancien corps :** `Repars de la dernière étape réussie. Garde exactement le même corps, la même kettlebell, le même visage et le même cadrage. Ne change que ceci : …`
 - **Le visage change :** `Reprends exactement les traits de l'image 1.`
 - **Un équipement manque :** `Remets tous les équipements des images précédentes, à la même place.`

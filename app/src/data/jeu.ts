@@ -126,6 +126,11 @@ export const ETAPES: readonly Etape[] = [
     nom: 'La fonte',
     saison: 'printemps',
     gains: ['Kimono bleu nuit', 'Ruban rouge', 'Kettlebell plus lourde'],
+    vues: [
+      [300, 240, 390],
+      [365, 85, 230],
+      [257, 600, 260],
+    ],
   },
   { nom: 'La fonte', saison: 'printemps', gains: ['Sac de frappe'] },
   { nom: "L'élan", saison: 'printemps', gains: ['Épaules plus larges'] },
