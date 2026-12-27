@@ -1,0 +1,149 @@
+/**
+ * Le jeu (docs/SPEC.md §7) : six quêtes par jour, vingt étapes d'avatar en un an, cinq forces.
+ * Rien ici ne change l'entraînement : les dosages et la progression viennent de programme.json.
+ */
+
+export interface Quete {
+  id: string;
+  nom: string;
+  moment: 'matin' | 'midi' | 'soir';
+  /** Catégories du programme réunies dans cette quête. */
+  categories: readonly string[];
+  /** Expérience quand tout est fait. */
+  xp: number;
+  resume: string;
+}
+
+export const QUETES: readonly Quete[] = [
+  {
+    id: 'reveil',
+    nom: 'Réveil',
+    moment: 'matin',
+    categories: ['reveil'],
+    xp: 10,
+    resume: 'Six mouvements au lit',
+  },
+  {
+    id: 'echauffement',
+    nom: 'Échauffement',
+    moment: 'matin',
+    categories: ['equilibre', 'athletisme', 'mobilite'],
+    xp: 20,
+    resume: 'Équilibre, athlétisme, mobilité',
+  },
+  {
+    id: 'force',
+    nom: 'Force',
+    moment: 'matin',
+    categories: ['force', 'isometrie'],
+    xp: 40,
+    resume: 'Circuit de 2 tours',
+  },
+  {
+    id: 'power',
+    nom: 'Power',
+    moment: 'matin',
+    categories: ['power'],
+    xp: 20,
+    resume: 'Swing, une série par minute',
+  },
+  {
+    id: 'marche',
+    nom: 'Marche',
+    moment: 'midi',
+    categories: ['marche'],
+    xp: 10,
+    resume: 'Dehors',
+  },
+  {
+    id: 'rituel',
+    nom: 'Rituel du soir',
+    moment: 'soir',
+    categories: ['mobilite_soir', 'pied', 'shadow'],
+    xp: 20,
+    resume: 'Mobilité, pied, shadow',
+  },
+];
+
+/** Expérience en plus pour chaque exercice de force où la dernière séance est battue. */
+export const XP_DE_RECORD = 5;
+
+/** Expérience pour passer du niveau `n` au suivant : de plus en plus, jusqu'à un plafond. */
+export const coutDuNiveau = (n: number): number => Math.min(750, 250 + 50 * (n - 1));
+
+/** Les forces, et les exercices dont les niveaux gagnés les remplissent. */
+export const FORCES: readonly { nom: string; exercices: readonly string[] }[] = [
+  { nom: 'Pousser', exercices: ['push_up', 'kb_press'] },
+  { nom: 'Tirer', exercices: ['ring_rows', 'pull_up', 'hang'] },
+  { nom: 'Jambes', exercices: ['goblet_squat', 'cossack_squat', 'deep_squat'] },
+  { nom: 'Gainage', exercices: ['suitcase', 'hang_knee_raise'] },
+  { nom: 'Explosivité', exercices: ['swing'] },
+];
+
+export type Saison = 'hiver' | 'printemps' | 'ete' | 'automne';
+
+export const SAISONS: Record<Saison, { nom: string; arrivee: string }> = {
+  hiver: { nom: 'Hiver', arrivee: "L'hiver est là" },
+  printemps: { nom: 'Printemps', arrivee: 'Le printemps arrive' },
+  ete: { nom: 'Été', arrivee: "L'été arrive" },
+  automne: { nom: 'Automne', arrivee: "L'automne arrive" },
+};
+
+export interface Etape {
+  nom: string;
+  saison: Saison;
+  /** Ce que cette étape apporte, à l'homme ou à la cour. */
+  gains: readonly string[];
+}
+
+/**
+ * Deux étapes par cycle de 5 semaines : la première après le test du cycle d'avant, la seconde au
+ * milieu. La saison change au test le plus proche de la vraie date (27/12/2026). Mêmes étapes que
+ * docs/avatar-script-gemini.md.
+ */
+export const ETAPES: readonly Etape[] = [
+  { nom: 'Le départ', saison: 'hiver', gains: [] },
+  { nom: 'Le déclic', saison: 'hiver', gains: ['Kettlebell', 'Corde à sauter'] },
+  {
+    nom: 'Les premiers effets',
+    saison: 'hiver',
+    gains: ['Kimono neuf', 'Kettlebell plus lourde'],
+  },
+  { nom: 'Les premiers effets', saison: 'hiver', gains: ['Anneaux'] },
+  {
+    nom: 'La fonte',
+    saison: 'printemps',
+    gains: ['Kimono bleu nuit', 'Ruban rouge', 'Kettlebell plus lourde'],
+  },
+  { nom: 'La fonte', saison: 'printemps', gains: ['Sac de frappe'] },
+  { nom: "L'élan", saison: 'printemps', gains: ['Épaules plus larges'] },
+  { nom: "L'élan", saison: 'printemps', gains: ['Makiwara'] },
+  {
+    nom: 'Le solide',
+    saison: 'printemps',
+    gains: ['Tenue sans manches', 'Kettlebell plus lourde'],
+  },
+  { nom: 'Le solide', saison: 'printemps', gains: ['Barres parallèles'] },
+  {
+    nom: "L'athlète",
+    saison: 'ete',
+    gains: ['Tenue rouge sombre', 'Kettlebell plus lourde'],
+  },
+  { nom: "L'athlète", saison: 'ete', gains: ['Mannequin de frappe'] },
+  { nom: 'Le puissant', saison: 'ete', gains: ['Étincelles', 'Kettlebell plus lourde'] },
+  { nom: 'Le puissant', saison: 'ete', gains: ['Gants de frappe'] },
+  { nom: 'Le colosse', saison: 'automne', gains: ['Tenue noire et rouge', 'Flammes'] },
+  { nom: 'Le colosse', saison: 'automne', gains: ['Râtelier de kettlebells'] },
+  {
+    nom: 'Le maître',
+    saison: 'automne',
+    gains: ['Tenue noire et or', 'Aura dorée', 'Kettlebell plus lourde'],
+  },
+  { nom: 'Le maître', saison: 'automne', gains: ["Poutre d'équilibre"] },
+  {
+    nom: 'La légende',
+    saison: 'automne',
+    gains: ['Tenue blanche et or', 'Yeux dorés', 'Kettlebell plus lourde'],
+  },
+  { nom: 'La légende', saison: 'automne', gains: ['Dragon de lumière'] },
+];

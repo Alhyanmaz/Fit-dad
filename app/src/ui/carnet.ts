@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Programme } from '../data/schema';
 import type { DateIso } from '../domain/dates';
+import type { TestDeCycle } from '../domain/jeu';
 import { niveauDeDepart, type EtatDeNiveau } from '../domain/progression';
 import { jourVide, type Jour } from '../domain/seance';
 import {
@@ -23,6 +24,8 @@ import {
  */
 export interface Carnet {
   jours: Jour[];
+  /** Tests de fin de cycle, commencés ou finis. */
+  tests: TestDeCycle[];
   options: Options;
   /** Un import peut encore être annulé. */
   annulable: boolean;
@@ -30,6 +33,7 @@ export interface Carnet {
   niveau: (exercice: string) => EtatDeNiveau;
   modifierJour: (jour: Jour) => void;
   modifierNiveau: (etat: EtatDeNiveau) => void;
+  modifierTest: (test: TestDeCycle) => void;
   modifierOptions: (options: Options) => void;
   /** Tout ce qui est enregistré, octobre compris, pour l'export. */
   lireTout: () => Promise<Donnees>;
@@ -67,12 +71,13 @@ export function useCarnet(programme: Programme | null): ChargeDuCarnet {
   if (erreur) return { etat: 'erreur', message: erreur };
   if (!donnees || !programme) return { etat: 'charge' };
 
-  const { jours, niveaux } = donnees;
+  const { jours, niveaux, tests } = donnees;
   const options = { ...optionsVides(), ...donnees.options };
   return {
     etat: 'pret',
     carnet: {
       jours,
+      tests,
       options,
       annulable,
       jour: (date) => jours.find((j) => j.date === date) ?? jourVide(date),
@@ -93,6 +98,12 @@ export function useCarnet(programme: Programme | null): ChargeDuCarnet {
             },
         );
         base.niveaux.put(etat).catch(signaler);
+      },
+      modifierTest: (test) => {
+        setDonnees(
+          (d) => d && { ...d, tests: [...d.tests.filter((t) => t.cycle !== test.cycle), test] },
+        );
+        base.tests.put(test).catch(signaler);
       },
       modifierOptions: (nouvelles) => {
         setDonnees((d) => d && { ...d, options: nouvelles });

@@ -34,6 +34,12 @@ async function baseRemplie(): Promise<Base> {
     noms: { pied_1: 'Short foot' },
     minuteurs: { corde: { travail_s: 50, repos_s: 10, tours: 5 }, hang: { repos_s: 0, tours: 2 } },
     dernier_export: '2027-01-05',
+    etape_vue: 2,
+  });
+  await b.tests.put({
+    cycle: 1,
+    maxis: { push_up: { valeur: 24, variante: 'Au sol' } },
+    fini_le: '2027-02-06',
   });
   await b.journal.put({ date: '2026-10-26', faits: { 'matin:rings_row': true } });
   return b;
@@ -90,15 +96,41 @@ describe('sauvegarde par fichier (docs/SPEC.md §6.3)', () => {
   it('l’import remplace tout, garde l’état d’avant et s’annule', async () => {
     base = await baseRemplie();
     const avant = await toutLire(base);
-    const autre = { jours: [seance('2027-02-01', 'B')], niveaux: [], options: optionsVides() };
+    const autre = {
+      jours: [seance('2027-02-01', 'B')],
+      niveaux: [],
+      tests: [],
+      options: optionsVides(),
+    };
     await importer(base, { ...autre, octobre: { journal: [], reglages: [] } });
     const apres = await toutLire(base);
     expect(apres.jours.map((j) => j.date)).toEqual(['2027-02-01']);
+    expect(apres.tests).toEqual([]);
     expect(apres.octobre.journal).toHaveLength(1);
     expect(await peutAnnulerLImport(base)).toBe(true);
     await annulerLImport(base);
     expect(await toutLire(base)).toEqual(avant);
     expect(await peutAnnulerLImport(base)).toBe(false);
+  });
+
+  it('lit une sauvegarde faite avant les tests de cycle et les étapes', () => {
+    const lu = lireLeFichier(
+      programme,
+      JSON.stringify({
+        app: 'fit-dad',
+        version_format: 2,
+        exporte_le: EXPORTE_LE,
+        donnees: {
+          jours: [seance('2027-01-04', 'A')],
+          niveaux: [],
+          options: { noms: {}, minuteurs: {}, dernier_export: null },
+          octobre: { journal: [], reglages: [] },
+        },
+      }),
+    );
+    if (!lu.ok) throw new Error(lu.erreur);
+    expect(lu.donnees.tests).toEqual([]);
+    expect(lu.donnees.options).toEqual(optionsVides());
   });
 
   it('refuse un fichier illisible, étranger, de la v1, d’un autre format ou abîmé', () => {

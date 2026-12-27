@@ -48,6 +48,19 @@ const fichier = z.object({
     niveaux: z.array(
       z.object({ exercice: z.string(), niveau: nombre, depuis: date, compte_depuis: date }),
     ),
+    // Absents des sauvegardes faites avant le 27/12/2026.
+    tests: z
+      .array(
+        z.object({
+          cycle: z.number().int().positive(),
+          maxis: z.record(
+            z.string(),
+            z.object({ valeur: nombre, variante: z.string().nullable() }),
+          ),
+          fini_le: date.nullable(),
+        }),
+      )
+      .default([]),
     options: z.object({
       noms: z.record(z.string(), z.string()),
       minuteurs: z.record(
@@ -59,6 +72,7 @@ const fichier = z.object({
         }),
       ),
       dernier_export: date.nullable(),
+      etape_vue: z.number().int().positive().default(1),
     }),
     octobre: z.object({
       journal: z.array(entreeDOctobre.and(z.object({ date: z.string() }))),

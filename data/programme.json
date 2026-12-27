@@ -15,6 +15,7 @@
   "premiere_lettre": "A",
   "seances_par_semaine": 6,
   "jour_off": "dimanche",
+  "cycle": { "semaines": 5, "milieu": 3 },
   "progression": {
     "seances_pour_monter": 3,
     "seances_pour_descendre": 2,

@@ -153,6 +153,12 @@ const programmeBrutSchema = z.strictObject({
   premiere_lettre: z.enum(LETTRES),
   seances_par_semaine: entierPositif.max(7),
   jour_off: z.enum(JOURS),
+  /** Semaines d'un cycle, la dernière étant celle du test ; semaine où l'avatar change à mi-cycle. */
+  cycle: z
+    .strictObject({ semaines: entierPositif, milieu: entierPositif })
+    .refine((c) => c.milieu > 1 && c.milieu < c.semaines, {
+      message: 'le milieu tombe entre la première semaine et celle du test',
+    }),
   progression: z.strictObject({
     seances_pour_monter: entierPositif,
     seances_pour_descendre: entierPositif,
