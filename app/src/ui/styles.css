@@ -1,210 +1,545 @@
-/* Thème de la v2 : fond noir, accent orange (décision du 18/10/2026). Contrastes vérifiés :
-   orange sur noir 8,0:1, orange sur carte 7,1:1, gris discret sur carte 7,3:1.
-   Couches (décisions du 18/10/2026) : minimum vert, principale orange, bonus rouge, en couleur du
-   nom de chaque exercice ; texte noir sur vert 12:1, sur orange 8:1, sur rouge 5,7:1 ; noms sur
-   carte : vert 10,6:1, orange 7,1:1, rouge 5,0:1. Écarts mesurés avec l'outil de contrôle des
-   palettes : ΔE ≥ 9,7 pour un daltonisme rouge-vert ; rouge-orange 14 en vision normale, sous le
-   seuil de 15 : l'ordre des couches (minimum, principale, bonus), l'espace entre elles et la légende
-   servent de second repère. */
+/* « La cour » (docs/SPEC.md §5) : l'image de José est le lieu de l'entraînement ; l'enseigne en
+   bois, les tuiles et la corde en viennent. La couleur de la page suit la saison. Le rouge du
+   ruban se touche, ou dit ce qui est fait. Contrastes calculés le 27/12/2026, au plus bas des
+   quatre saisons : encre 12,8:1, gris-brun 5,4:1, rouge 5,1:1 ; clair sur bois 4,9:1. */
+@font-face {
+  font-family: 'Gowun Batang';
+  font-weight: 700;
+  font-display: block;
+  src: url('./polices/gowun-batang-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Gowun Dodum';
+  font-weight: 400;
+  font-display: block;
+  src: url('./polices/gowun-dodum-latin-400-normal.woff2') format('woff2');
+}
+
 :root {
-  color-scheme: dark;
-  --fond: #000000;
-  --carte: #141414;
-  --carte-2: #1f1f1f;
-  --bordure: #2a2a2a;
-  --texte: #f5f5f5;
-  --discret: #a3a3a3;
-  --orange: #ff7a1a;
-  --orange-piste: #4a2508;
-  --sur-orange: #000000;
-  --vert: #4ade80;
-  --sur-vert: #000000;
-  --rouge: #f43f5e;
-  --sur-rouge: #000000;
-  --erreur: #ff8a80;
-  --rayon: 16px;
-  --hauteur-nav: 64px;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  color-scheme: light;
+  --encre: #2b211b;
+  --doux: #6a5a4f;
+  --rouge: #b3301a;
+  --vert: #2f6b3c;
+  --clair: #fff6e8;
+  --papier: #ffffff;
+  --filet: #2b211b26;
+  --trait: #8a6a47;
+  --bois-sombre: #2b1a10;
+  --bois:
+    repeating-linear-gradient(178deg, #0000 0 9px, #3a21122e 9px 10.5px),
+    linear-gradient(#8f623d, #75492b);
+  --sol: #eff4f7;
+  --titres: 'Gowun Batang', Georgia, serif;
+  --hauteur-nav: 58px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-anchor: none;
+}
+
+[data-saison='printemps'] {
+  --sol: #f9ebe3;
+}
+
+[data-saison='ete'] {
+  --sol: #eef3df;
+}
+
+[data-saison='automne'] {
+  --sol: #f6e6cf;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  font-size: 1rem;
-  line-height: 1.45;
+  background: var(--sol);
+  color: var(--encre);
+  font:
+    400 1.0625rem/1.45 'Gowun Dodum',
+    system-ui,
+    sans-serif;
+}
+
+button,
+input,
+select,
+summary {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-family: var(--titres);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.375rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+small,
+.petit {
+  font-size: 0.9375rem;
+}
+
+small {
+  font-family: 'Gowun Dodum', system-ui, sans-serif;
+  font-weight: 400;
+}
+
+a {
+  color: var(--rouge);
+  touch-action: manipulation;
+}
+
+.discret,
+small {
+  color: var(--doux);
+}
+
+.cour {
+  min-height: 100dvh;
+  background: var(--sol);
 }
 
 .ecran {
   max-width: 40rem;
   margin: 0 auto;
-  padding: max(1.25rem, env(safe-area-inset-top)) 1rem
-    calc(var(--hauteur-nav) + max(1.5rem, env(safe-area-inset-bottom)));
+  padding-bottom: calc(var(--hauteur-nav) + 1.5rem + env(safe-area-inset-bottom));
 }
 
-h1 {
+/* Le minuteur ouvert couvre le bas de l'écran : la page peut défiler au-dessus de lui. */
+.avec-minuteur .ecran {
+  padding-bottom: calc(var(--hauteur-nav) + 19rem);
+}
+
+.corps {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.corps > *,
+.carte > *,
+.exercice > *,
+.exercice-corps > * {
+  min-width: 0;
+}
+
+/* ---------- Décor ---------- */
+
+.extrait {
+  position: relative;
+  overflow: hidden;
+}
+
+.extrait > img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+}
+
+.vue {
+  aspect-ratio: 412 / 270;
+}
+
+.plein {
+  aspect-ratio: 1;
+}
+
+.tuiles {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 30px;
+  margin-top: -15px;
+  fill: #6d7b86;
+  stroke: #1f1814;
+  stroke-width: 2.5;
+}
+
+.tuiles-faitage,
+.tuiles-creux {
+  fill: #4d5963;
+}
+
+.enseigne {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  margin: -58px 1rem 0;
+  padding: 0.25rem 1rem 0.75rem;
+  background: var(--bois);
+  border: 3px solid var(--bois-sombre);
+  border-radius: 5px;
+  box-shadow: 0 5px 0 #2b1a1033;
+  color: var(--clair);
+}
+
+.enseigne::before,
+.enseigne::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bois-sombre);
+}
+
+.enseigne::before {
+  left: 7px;
+}
+
+.enseigne::after {
+  right: 7px;
+}
+
+.enseigne-date {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  text-align: center;
+}
+
+.enseigne-date h1 {
+  font:
+    400 1.0625rem/1.2 'Gowun Dodum',
+    system-ui,
+    sans-serif;
+}
+
+.enseigne-date button {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   font-size: 1.75rem;
+  line-height: 1;
+}
+
+.enseigne-date button:disabled {
+  opacity: 0.4;
+}
+
+.enseigne-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.enseigne-ligne.grande {
+  font-size: 1.5rem;
   line-height: 1.2;
-  margin: 0 0 0.25rem;
 }
 
-h2,
-h3,
-p {
-  margin: 0 0 0.75rem;
+.corde {
+  height: 17px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--bois-sombre);
 }
 
-.entete {
-  margin-bottom: 1.25rem;
+.corde span {
+  display: block;
+  height: 100%;
+  min-width: 11px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(118deg, #e9cb93 0 6px, #c59a5c 6px 11px, #7c5630 11px 13px);
+  transition: width 0.4s ease-out;
+}
+
+.anneau {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--papier);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anneau-fond {
+  fill: var(--papier);
+  stroke: var(--encre);
+  stroke-width: 6.5;
+}
+
+.anneau[data-etat='fait'] .anneau-fond {
+  fill: var(--rouge);
+}
+
+.anneau-corde {
+  stroke: #dcb77a;
+  stroke-width: 3.2;
+  stroke-dasharray: 5 1.8;
+  stroke-linecap: butt;
+}
+
+.anneau-point {
+  fill: var(--rouge);
+  stroke: none;
+}
+
+/* ---------- Boutons et bandeaux ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button,
+.minuteur-de-categorie,
+.mise-a-jour button {
+  min-height: 44px;
+  padding: 0.25rem 1rem;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.actions button.principal,
+.actions button[aria-pressed='true'],
+.mise-a-jour button:first-of-type,
+.continuer {
+  background: var(--rouge);
+  color: var(--papier);
+  font-family: var(--titres);
+  font-weight: 700;
+}
+
+.actions button:disabled {
+  border-color: var(--trait);
+  background: none;
+  color: var(--doux);
+}
+
+.continuer {
+  min-height: 52px;
+  border: 3px solid var(--encre);
+  border-radius: 6px;
+  font-size: 1.1875rem;
+}
+
+.lien {
+  min-height: 44px;
+  margin: -0.75rem 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rouge);
+  text-decoration: underline;
 }
 
 .bandeau {
-  margin-top: 0.75rem;
   padding: 0.625rem 0.875rem;
-  border-left: 3px solid var(--orange);
-  background: var(--carte);
-  border-radius: 0 var(--rayon) var(--rayon) 0;
+  border: 2px solid var(--trait);
+  border-radius: 6px;
+  background: var(--papier);
+}
+
+.bandeau.erreur,
+.bandeau.montee {
+  border-color: var(--rouge);
+  color: var(--rouge);
+}
+
+.bandeau.montee {
+  font-family: var(--titres);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 .carte {
-  background: var(--carte);
-  border-radius: var(--rayon);
-  padding: 1rem 1rem 0.5rem;
-  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 3px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
-.carte-tete {
+.carte.erreur ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Séance : quêtes ---------- */
+
+.moment {
+  margin-top: 0.25rem;
+}
+
+.quete {
+  border-bottom: 2px solid var(--filet);
+}
+
+.quete-ligne {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6875rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.quete-ligne strong,
+.quete-ligne small {
+  display: block;
+}
+
+.quete-ligne strong {
+  font-size: 1.1875rem;
+}
+
+.quete-ligne em {
+  color: var(--rouge);
+  font-style: normal;
+}
+
+.quete-ligne em::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px 3px 0.625rem;
+  border: solid var(--encre);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.quete-ligne[aria-expanded='true'] em::after {
+  margin-bottom: -2px;
+  transform: rotate(225deg);
+}
+
+.categorie {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.25rem 0 0.75rem;
+}
+
+.categorie + .categorie {
+  padding-top: 1rem;
+}
+
+.categorie-nom,
+.titre-ligne {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.titre-carte {
-  font-size: 1.125rem;
-  font-weight: 650;
+.titre-ligne > :last-child {
+  text-align: right;
 }
 
-/* Type de bloc (mobilité, musculation…) : un bandeau sur toute la largeur de la carte, bien visible
-   (José, 18/10/2026). */
-.titre-groupe {
-  font-size: 0.9375rem;
-  font-weight: 750;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--texte);
-  background: var(--carte-2);
-  border-top: 1px solid var(--bordure);
-  border-bottom: 1px solid var(--bordure);
-  margin: 0.75rem -1rem 0.25rem;
-  padding: 0.5rem 1rem;
-}
-
-.discret {
-  color: var(--discret);
-}
-
-.petit {
-  font-size: 0.875rem;
-}
-
-.pastille {
-  font-size: 0.8125rem;
-  padding: 0.125rem 0.625rem;
-  border: 1px solid var(--bordure);
-  border-radius: 999px;
-  color: var(--discret);
-}
-
-/* Résumé : jauge des jours tenus et horaires du niveau */
-.resume {
-  display: flex;
+.minuteur-de-categorie {
+  display: inline-flex;
   align-items: center;
-  gap: 1rem;
-  padding-bottom: 1rem;
-}
-
-.resume-texte p:last-child {
-  margin-bottom: 0;
-}
-
-.horaires strong {
-  font-weight: 650;
-}
-
-.anneau {
-  position: relative;
-  flex: none;
-  width: 128px;
-  height: 128px;
-}
-
-.anneau svg {
-  display: block;
-}
-
-.anneau-centre {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.anneau-valeur {
-  font-size: 3rem;
-  font-weight: 650;
-  line-height: 1;
-}
-
-.anneau-total {
-  font-size: 0.875rem;
-  color: var(--discret);
-}
-
-/* Listes d'exercices */
-.liste {
-  list-style: none;
-  margin: 0 0 0.5rem;
-  padding: 0;
-}
-
-.ligne {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--carte-2);
-}
-
-.ligne-tete {
-  display: flex;
-  align-items: center;
+  justify-self: start;
   gap: 0.5rem;
-  min-height: 44px;
 }
 
-.ligne-tete .nom {
-  flex: 1 1 auto;
-  min-width: 0;
+.minuteur-de-categorie svg,
+.bouton-minuteur svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--rouge);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Case à cocher de chaque mouvement, dans la couleur de sa couche ; zone de toucher de 44 px */
-.case,
-.case-vide {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin: 0 -0.5rem 0 -0.625rem;
+/* ---------- Exercices ---------- */
+
+.exercice {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--filet);
+}
+
+.exercice-tete {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: -5px;
+}
+
+.exercice-corps {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.nom {
+  font-family: var(--titres);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.note-exercice {
+  color: var(--doux);
+  font-size: 0.9375rem;
+}
+
+.battu {
+  color: var(--rouge);
 }
 
 .case {
   position: relative;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -213,484 +548,571 @@ p {
 .case::before {
   content: '';
   position: absolute;
-  inset: 9px;
+  inset: 8px;
+  border: 2.5px solid var(--encre);
   border-radius: 50%;
-  border: 2px solid var(--couleur-couche, var(--orange));
+  background: var(--papier);
 }
 
 .case[aria-pressed='true']::before {
-  background: var(--couleur-couche, var(--orange));
+  background: var(--rouge);
 }
 
 .case[aria-pressed='true']::after {
   content: '';
   position: absolute;
   left: 18px;
-  top: 14px;
+  top: 13px;
   width: 7px;
   height: 13px;
-  border: solid var(--fond);
+  border: solid var(--papier);
   border-width: 0 3px 3px 0;
   transform: rotate(45deg);
 }
 
-.couche-minimum {
-  --couleur-couche: var(--vert);
+.bouton-minuteur {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
-.couche-principale {
-  --couleur-couche: var(--orange);
+select,
+.nom-libre {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 2px solid var(--trait);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
-.couche-bonus {
-  --couleur-couche: var(--rouge);
+select:disabled {
+  color: var(--doux);
+  opacity: 1;
 }
 
-/* Durée réglable en ligne : « − 30 s + » */
-.duree {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.125rem;
+/* Valeurs par série : saisie directe au clavier, ou − et + */
+.valeurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem 0.5rem;
 }
 
-.duree button {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--bordure);
-  background: var(--carte-2);
-  color: var(--orange);
-  font-size: 1.125rem;
+.valeur {
+  flex: 1 1 9rem;
+  max-width: 13rem;
+}
+
+.valeur-nom,
+.reglage-nom {
+  display: block;
+  margin-bottom: 0.125rem;
+  color: var(--doux);
+  font-size: 0.9375rem;
+}
+
+.valeur-champ {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
+  overflow: hidden;
+}
+
+.valeur-champ button,
+.reglage button {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rouge);
+  font-size: 1.5rem;
   line-height: 1;
 }
 
-.duree button:disabled {
-  color: var(--bordure);
+.valeur-champ button:active,
+.reglage button:active {
+  background: var(--rouge);
+  color: var(--papier);
 }
 
-.duree output {
-  min-width: 4.25rem;
+.valeur-champ input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   text-align: center;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--titres);
+  font-size: 1.375rem;
+  font-weight: 700;
 }
 
-/* Compteurs de répétitions, un par série */
-.compteurs {
-  margin-top: 0.25rem;
+.valeur-champ:focus-within {
+  outline: 3px solid var(--rouge);
 }
 
-/* Compteurs et tenue sous le nom, alignés sur lui (après la case à cocher) */
-.compteur {
+.valeur-champ input:focus {
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--doux);
+  font-family: 'Gowun Dodum', system-ui, sans-serif;
+  font-weight: 400;
+  opacity: 1;
+}
+
+.series-repliees {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 48px;
-  padding-left: 1.875rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
+  font-size: 1.125rem;
 }
 
-/* Séries repliées : une ligne, qu'un appui déplie (25/10/2026) */
-.compteur-replie {
+.lien-texte {
+  color: var(--rouge);
+  font-size: 1rem;
+}
+
+.qualite,
+.proposition {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  border: 2px solid var(--rouge);
+  border-radius: 6px;
+  background: var(--papier);
+}
+
+.etapes {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.etapes li,
+.seances li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* ---------- Héros ---------- */
+
+.grand {
+  margin-bottom: 0.5rem;
+  font-size: 2.375rem;
+  line-height: 1.1;
+}
+
+.corps > header > .corde + p {
+  margin-top: 0.375rem;
+}
+
+.corps > section > h2,
+.titre-ligne {
+  margin-bottom: 0.375rem;
+}
+
+.corps > .carte > h2 {
+  margin-bottom: 0;
+}
+
+.jauges li {
+  display: grid;
+  grid-template-columns: 6.25rem 1fr 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0;
+}
+
+.jauges li > :last-child {
+  text-align: right;
+}
+
+.crans {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  background: linear-gradient(#0000 7px, #b98d54 7px 11px, #0000 11px);
+}
+
+.crans i {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.crans i::before {
+  content: '';
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--trait);
+  border-radius: 50%;
+  background: var(--sol);
+}
+
+.crans i[data-gagne='true']::before {
+  border-color: var(--encre);
+  background: var(--rouge);
+}
+
+.semaine {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.semaine li {
+  display: grid;
+  padding: 0.375rem 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+}
+
+.semaine li[data-fait='true'] span:last-child {
+  color: var(--rouge);
+  font-family: var(--titres);
+  font-weight: 700;
+}
+
+.semaine li[data-aujourdhui='true'] {
+  border-color: var(--trait);
+}
+
+.annee {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.annee li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid #2b211b44;
+  border-radius: 6px;
+  color: var(--doux);
+}
+
+.annee li:has(.visage) {
+  border-color: var(--encre);
+}
+
+.visage {
   width: 100%;
-  border: 0;
-  background: none;
-  color: inherit;
+  height: 100%;
+}
+
+.lignes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid var(--filet);
+}
+
+.lignes li > :last-child:not(:first-child) {
+  text-align: right;
+}
+
+.lignes small {
+  display: block;
+}
+
+.ligne-test > span {
+  min-width: 0;
+}
+
+.ligne-test .valeur {
+  flex: 0 0 9.5rem;
+}
+
+.lignes .valeur {
   text-align: left;
 }
 
-.compteur-valeurs {
-  color: var(--orange);
-  font-size: 1.125rem;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-  text-decoration: underline dotted;
-  text-underline-offset: 0.25em;
+.par-exercice summary {
+  min-height: 44px;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid var(--filet);
+  font-family: var(--titres);
+  font-size: 1.375rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.compteur-nom {
-  color: var(--discret);
-  font-size: 0.9375rem;
+.par-exercice h3 {
+  margin: 1rem 0 0.25rem;
 }
 
-.compteur-boutons {
-  display: flex;
-  align-items: center;
+.suivi {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--filet);
+}
+
+.suivi .titre-ligne {
+  margin-bottom: 0;
+}
+
+#sauvegarde {
+  display: grid;
+  gap: 0.75rem;
+}
+
+#sauvegarde > div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* ---------- Nouvelle étape ---------- */
+
+.avant-apres {
+  position: relative;
+}
+
+.avant {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 26%;
+  aspect-ratio: 1;
+  border: 4px solid var(--papier);
+  box-shadow: 0 2px 0 #2b211b55;
+  transform: rotate(-4deg);
+}
+
+.gains {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+
+.gains li {
+  display: grid;
   gap: 0.25rem;
 }
 
-.compteur-boutons button {
+.gain {
+  aspect-ratio: 1.15;
+  border: 3px solid var(--encre);
+  border-radius: 6px;
+}
+
+/* ---------- Minuteur ----------
+   La couleur du fond se lit de loin : rouge, travail ; bois, repos ; vert, terminé. */
+
+.minuteur {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--hauteur-nav) + env(safe-area-inset-bottom));
+  z-index: 2;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 3px solid var(--encre);
+  background: var(--papier);
+}
+
+.minuteur[data-phase='preparation'],
+.minuteur[data-phase='repos'] {
+  background: var(--encre);
+  color: var(--papier);
+}
+
+.minuteur[data-phase='travail'] {
+  background: var(--rouge);
+  color: var(--papier);
+}
+
+.minuteur[data-phase='fini'] {
+  background: var(--vert);
+  color: var(--papier);
+}
+
+.minuteur-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.minuteur-titre {
+  font-family: var(--titres);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.minuteur-fermer {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--bordure);
-  background: var(--carte-2);
-  color: var(--orange);
-  font-size: 1.375rem;
+  margin: -0.25rem -0.75rem -0.25rem 0;
+  border: 0;
+  background: none;
+  font-size: 1.75rem;
   line-height: 1;
 }
 
-.compteur-boutons button:active {
-  background: var(--orange);
-  color: var(--sur-orange);
+.minuteur-nom {
+  font-size: 1.125rem;
+  text-align: center;
 }
 
-.compteur-boutons output {
-  min-width: 2.5rem;
+/* Police du téléphone : ses chiffres ont tous la même largeur, le compte à rebours ne tremble pas. */
+.minuteur-chiffres {
   text-align: center;
-  font-size: 1.25rem;
-  font-weight: 650;
+  font-family: system-ui, sans-serif;
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-.ligne:last-child {
-  border-bottom: 0;
+.minuteur-avance {
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+  overflow: hidden;
 }
 
-.detail {
-  color: var(--discret);
-  text-align: right;
-  flex: none;
-  /* Un détail long (cible du cossack) passe à la ligne au lieu de sortir de la carte. */
-  max-width: 60%;
-}
-
-.groupe {
-  margin-bottom: 0.25rem;
-}
-
-/* Boutons de validation (couche atteinte) et interrupteurs (« Boxe ce soir », passage) */
-.choix {
-  display: flex;
-  gap: 0.5rem;
-  margin: 0.75rem 0;
-}
-
-button {
-  font: inherit;
-  touch-action: manipulation;
-}
-
-.choix button,
-.interrupteur {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1.125rem;
-  border-radius: 999px;
-  border: 1px solid var(--bordure);
-  background: var(--carte-2);
-  color: var(--texte);
-}
-
-.choix {
-  flex-wrap: wrap;
-}
-
-.choix button[aria-pressed='true'],
-.interrupteur[aria-pressed='true'] {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--sur-orange);
-  font-weight: 650;
-}
-
-.choix button[data-couche='minimum'][aria-pressed='true'] {
-  background: var(--vert);
-  border-color: var(--vert);
-  color: var(--sur-vert);
-}
-
-.choix button[data-couche='bonus'][aria-pressed='true'] {
-  background: var(--rouge);
-  border-color: var(--rouge);
-  color: var(--sur-rouge);
-}
-
-/* Couches : couleur du nom de l'exercice, légende, point de couleur sur les boutons */
-.couche-minimum .nom,
-.couche-minimum.legende-item,
-.couche-minimum.en-plus {
-  color: var(--vert);
-}
-
-.couche-principale .nom,
-.couche-principale.legende-item,
-.couche-principale.en-plus {
-  color: var(--orange);
-}
-
-.couche-bonus .nom,
-.couche-bonus.legende-item,
-.couche-bonus.en-plus {
-  color: var(--rouge);
-}
-
-.ligne .nom {
-  font-weight: 600;
-}
-
-/* Un peu d'air quand la couche change, dans un même type */
-.ligne.changement {
-  padding-top: 0.875rem;
-}
-
-.legende {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: 0 0 1rem;
-  font-weight: 600;
-}
-
-.legende-item::before,
-.choix button[data-couche]::before {
-  content: '';
-  display: inline-block;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 50%;
-  margin-right: 0.5rem;
+.minuteur-avance span {
+  display: block;
+  height: 100%;
   background: currentColor;
+  transform-origin: left;
 }
 
-.choix button[data-couche='minimum']::before {
-  background: var(--vert);
-}
-
-.choix button[data-couche='principale']::before {
-  background: var(--orange);
-}
-
-.choix button[data-couche='bonus']::before {
-  background: var(--rouge);
-}
-
-.choix button[aria-pressed='true']::before {
-  background: currentColor;
-}
-
-/* Onglets du moment (matin, midi, soir) : le point donne la couche atteinte, même ouvert */
-.choix.onglets {
-  flex-wrap: nowrap;
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  margin: 0 -1rem 1rem;
-  padding: 0.5rem 1rem;
-  background: var(--fond);
-}
-
-.choix.onglets button {
-  flex: 1;
+.minuteur .actions {
   justify-content: center;
-  padding: 0 0.5rem;
 }
 
-.choix.onglets button[aria-pressed='true'] {
-  background: var(--carte-2);
-  border-color: var(--texte);
-  color: var(--texte);
+.minuteur .actions button {
+  flex: 1;
 }
 
-.choix button[data-etat]::before {
-  content: '';
-  display: inline-block;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 50%;
-  margin-right: 0.5rem;
-  flex: none;
-  background: var(--fond);
-  border: 2px solid var(--discret);
-}
-
-.choix button[data-etat='minimum']::before {
-  background: var(--vert);
-  border-color: var(--vert);
-}
-
-.choix button[data-etat='principale']::before {
-  background: var(--orange);
-  border-color: var(--orange);
-}
-
-.choix button[data-etat='bonus']::before {
-  background: var(--rouge);
-  border-color: var(--rouge);
-}
-
-/* Lien vers « Lever tôt » depuis le résumé du jour */
-.lien {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
+.minuteur:not([data-phase='pret']) .actions button {
+  border-color: var(--papier);
   background: none;
-  color: var(--orange);
-  text-decoration: underline;
+  color: var(--papier);
 }
 
-/* Passage : confirmation avant de changer de niveau */
-.confirmation p {
-  margin: 0.5rem 0 0;
+.minuteur:not([data-phase='pret']) .actions button.principal {
+  background: var(--papier);
+  color: var(--encre);
 }
 
-.choix button.confirmer {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--sur-orange);
-  font-weight: 650;
-}
-
-/* Lever tôt : champs de saisie et verdict */
-.champ-ligne {
+.reglages {
   display: flex;
-  align-items: center;
   gap: 0.5rem;
-  flex-wrap: wrap;
 }
 
-.champ-heure,
-.champ-note {
-  font: inherit;
-  color: var(--texte);
-  background: var(--carte-2);
-  border: 1px solid var(--bordure);
-  border-radius: 12px;
-  padding: 0.5rem 0.75rem;
-  min-height: 44px;
-  color-scheme: dark;
+.reglage {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
 }
 
-.champ-note {
-  width: 100%;
-  box-sizing: border-box;
-  resize: vertical;
+.reglage-boutons {
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  align-items: center;
+  border: 2px solid var(--encre);
+  border-radius: 6px;
 }
 
-.verdict {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
+.reglage button:disabled {
+  color: var(--trait);
+  opacity: 0.5;
 }
 
-.regles {
-  margin: 0 0 0.75rem;
-  padding-left: 1.25rem;
+.reglage output {
+  font-size: 1rem;
+  line-height: 1.1;
 }
 
-.regles li {
-  margin-bottom: 0.5rem;
-}
+/* ---------- Barre du bas et mise à jour ---------- */
 
-.interrupteur {
-  margin: 0.25rem 0 0.5rem;
-}
-
-.note {
-  font-size: 0.875rem;
-}
-
-a {
-  color: var(--orange);
-  touch-action: manipulation;
-}
-
-/* Barre du bas */
 .nav-bas {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  display: flex;
-  justify-content: space-around;
-  height: var(--hauteur-nav);
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: calc(var(--hauteur-nav) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--fond);
-  border-top: 1px solid var(--carte-2);
+  background: var(--bois);
+  border-top: 3px solid var(--bois-sombre);
 }
 
-.nav-item {
-  font: inherit;
-  background: none;
+.nav-bas button {
   border: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  min-width: 72px;
-  font-size: 0.75rem;
-  color: var(--discret);
+  background: none;
+  color: var(--clair);
+  font-size: 1.125rem;
 }
 
-.nav-item svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.nav-bas button[aria-current] {
+  background: #f0d9b4;
+  color: var(--bois-sombre);
+  font-family: var(--titres);
+  font-weight: 700;
 }
 
-.nav-item.actif {
-  color: var(--orange);
+.nav-bas button:focus-visible {
+  outline-color: var(--clair);
+  outline-offset: -5px;
 }
 
-.nav-item[aria-disabled='true'] {
-  opacity: 0.55;
+.nav-bas button[aria-current]:focus-visible {
+  outline-color: var(--bois-sombre);
 }
 
-/* Erreur de programme */
-.erreur .titre-carte {
-  color: var(--erreur);
-}
-
-.erreur ul {
-  margin: 0 0 0.75rem;
-  padding-left: 1.25rem;
-  overflow-wrap: anywhere;
-}
-
-.erreur li {
-  margin-bottom: 0.5rem;
-}
-
-/* Bandeau de mise à jour, au-dessus de la barre du bas */
 .mise-a-jour {
   position: fixed;
   left: 1rem;
   right: 1rem;
-  bottom: calc(var(--hauteur-nav) + 0.75rem);
+  bottom: calc(var(--hauteur-nav) + 0.75rem + env(safe-area-inset-bottom));
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  max-width: 38rem;
+  margin: 0 auto;
   padding: 0.75rem 1rem;
-  border-radius: var(--rayon);
-  background: var(--carte-2);
-  border: 1px solid var(--orange);
-  z-index: 2;
+  border: 3px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
 .mise-a-jour span {
   flex: 1;
 }
 
-.mise-a-jour button {
-  min-height: 44px;
-  padding: 0 1rem;
-  border-radius: 999px;
-  border: 1px solid var(--bordure);
-  background: var(--carte);
-  color: var(--texte);
-}
-
-.mise-a-jour button:first-of-type {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--sur-orange);
+@media (prefers-reduced-motion: reduce) {
+  .corde span {
+    transition: none;
+  }
 }

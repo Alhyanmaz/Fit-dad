@@ -250,3 +250,54 @@ Réponses de José aux captures du soir et à la question 29 de `docs/reprise.md
 - **Hors ligne** : vite-plugin-pwa 2.0.0, service worker limité à `/Fit-dad/v2/`, icône « Fit-dad v2 » (les icônes de la v1, copiées dans `app/public/icons/`) ; bandeau « Recharger » quand une nouvelle version est prête. La v1 et son `sw.js` ne sont pas touchés.
 - **Versions** : choisies parmi celles publiées depuis au moins deux semaines (sauf vite-plugin-pwa 2.0.0, publiée le 03/10/2026, la première qui accepte Vite 8 sans réserve) ; fake-indexeddb 6.2.5 pour les tests. Aucune version déjà figée n'a changé.
 - **À noter** : `npm audit` signale une faille de zod 4.6.5 (mémoire épuisée sur des collections géantes) ; ici, zod ne lit que `data/programme.json`, et plus tard les fichiers importés par José. Montée de version à faire dans une session dédiée, avant l'import (règle du dépôt).
+
+## 26/12/2026 — B1 remplace le programme d'octobre (« Default »)
+
+La [note B1](b1-note-de-cadrage.md) du 25/12 prime sur toutes les décisions d'octobre. Réponses de José aux cinq questions du plan, toutes par défaut :
+
+- **Retrait** de l'ancrage, des paliers de lever et de l'onglet « Lever tôt ». Les saisies d'octobre restent sur le téléphone et entrent dans l'export.
+- **Test du 31/12** : Claude demande l'accord de José le 30/12 pour fusionner dans `main`. Seule l'adresse `/v2/` change.
+- **Jour off** : le dimanche, déplaçable d'un appui ; l'équilibre, la marche et le soir restent ; l'alternance reprend à la dernière séance faite.
+- **« Propre, 2 reps en réserve »** : demandé seulement en haut de la fourchette.
+- **Exercices de pied** : deux lignes que José nomme lui-même.
+
+Écarts entre la note B1 et la séance A/B : la note l'emporte (3 séances pour monter, swing à 10 reps, 10 min d'athlétisme, 3 min de mobilité).
+
+Choix de Claude [Interprétation], à corriger si besoin :
+
+- une séance compte dès qu'un exercice de force est entamé ;
+- équilibre placé en premier le matin ; repos de 30 s entre les deux deep squats ;
+- bandes du pull-up : verte, bleue, noire, puis strict (reprises du Carnet) ;
+- hanging leg raise : même fourchette que le knee raise, 8 à 20 ;
+- deep squat : contrepoids plus léger proposé après 3 séances à 2 × 2 min 30 ;
+- avant le 04/01, tout s'enregistre mais rien ne compte.
+
+Technique : base Dexie en version 2 ; zod 4.6.7 (la faille de la 4.6.5 est corrigée, et `npm audit` ne trouve plus rien dans ce qui part sur le téléphone). Restent des alertes dans les outils de fabrication (vite, eslint, workbox) : à traiter dans une session dédiée.
+
+## 26/12/2026 — routine du réveil dans l'appli (demande de José)
+
+- La note B1 prévoyait un lien vers la page « Routine du réveil » ; José veut la routine dans l'appli, avant la fusion.
+- Contenu repris de sa page : étirement complet 5, dos cambré 5, jambes tendues 12, abdos contractés 10 (contracter 3 s, relâcher 2 s), puis sit-up aux orteils 5 et relevés de jambes fléchies 5. Une seule case, chaque matin, jour off compris.
+- Minuteur muet, par vibration : la routine se fait au lit [Interprétation].
+- L'historique de la page (jours cochés) n'est pas repris.
+
+## 27/12/2026 — refonte « La cour » : jeu, avatar, deux onglets (décisions de José)
+
+Demande du 26/12 : « style art martiaux », avatar qui évolue, barre d'expérience, moins d'onglets.
+
+- **Style** : « La cour », choisi parmi trois maquettes faites à partir des images de José. Il remplace le thème noir et orange du 18/10.
+- **Images** : José les crée avec Gemini, à partir du script `avatar-script-gemini.md`. Claude ne dessine pas l'avatar. José accepte que les images soient publiques dans le dépôt.
+- **Évolution** : un cycle = 4 semaines d'entraînement + 1 de test. L'avatar change au début de la 3e semaine, puis à l'issue du test.
+- **Saisons** : José demandait un changement toutes les 15 semaines « pour coller au rythme réel des saisons ». Quatre fois 15 semaines font 60 semaines, donc un décalage croissant. Accord (« Ok ») : la saison change au test le plus proche de sa vraie date. 20 images au lieu de 24.
+- **Deux onglets**, Séance et Héros, au lieu de 12 boutons. Cela annule « un onglet par catégorie de travail » de la note B1.
+
+Choix de Claude [Interprétation], à corriger si besoin :
+
+- le test : séances normales et répétition max notée sur les huit exercices de force ; le terminer suffit, quel que soit le résultat ;
+- un test en retard fait attendre l'avatar ; la mi-cycle avance à la date, même sans séance ;
+- le barème d'expérience et le coût des niveaux (SPEC §5.4) ; rien ne se perd ;
+- poutre, haltères en pierre et tambour : la poutre seule est gardée dans la version à 20 images.
+
+Technique : base Dexie en version 3 (`tests`, étape vue) ; les sauvegardes faites avant se lisent toujours. Polices Gowun (licence OFL) et images intégrées au build : environ 800 Ko à télécharger, puis tout marche hors ligne. Aucune dépendance ajoutée.
+
+Fusion : José donne son accord le 27/12 (« Oui, fusionne v2 dans main »), au lieu du 30/12 prévu.

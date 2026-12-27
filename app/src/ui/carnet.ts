@@ -1,0 +1,123 @@
+import { useEffect, useState } from 'react';
+import type { Programme } from '../data/schema';
+import type { DateIso } from '../domain/dates';
+import type { TestDeCycle } from '../domain/jeu';
+import { niveauDeDepart, type EtatDeNiveau } from '../domain/progression';
+import { jourVide, type Jour } from '../domain/seance';
+import {
+  annulerLImport,
+  Base,
+  demanderLaPersistance,
+  ecrireJour,
+  ecrireOptions,
+  importer,
+  optionsVides,
+  peutAnnulerLImport,
+  toutLire,
+  type Donnees,
+  type Options,
+} from '../storage/base';
+
+/**
+ * Le carnet en mémoire, copie de la base du téléphone : tout est lu à l'ouverture, et chaque
+ * changement est écrit aussitôt.
+ */
+export interface Carnet {
+  jours: Jour[];
+  /** Tests de fin de cycle, commencés ou finis. */
+  tests: TestDeCycle[];
+  options: Options;
+  /** Un import peut encore être annulé. */
+  annulable: boolean;
+  jour: (date: DateIso) => Jour;
+  niveau: (exercice: string) => EtatDeNiveau;
+  modifierJour: (jour: Jour) => void;
+  modifierNiveau: (etat: EtatDeNiveau) => void;
+  modifierTest: (test: TestDeCycle) => void;
+  modifierOptions: (options: Options) => void;
+  /** Tout ce qui est enregistré, octobre compris, pour l'export. */
+  lireTout: () => Promise<Donnees>;
+  importer: (donnees: Donnees) => Promise<void>;
+  annulerLImport: () => Promise<void>;
+}
+
+const base = new Base();
+
+export type ChargeDuCarnet =
+  { etat: 'charge' } | { etat: 'erreur'; message: string } | { etat: 'pret'; carnet: Carnet };
+
+export function useCarnet(programme: Programme | null): ChargeDuCarnet {
+  const [donnees, setDonnees] = useState<Omit<Donnees, 'octobre'> | null>(null);
+  const [annulable, setAnnulable] = useState(false);
+  const [erreur, setErreur] = useState<string | null>(null);
+
+  const signaler = (e: unknown) => setErreur(e instanceof Error ? e.message : String(e));
+  const relire = async () => {
+    setDonnees(await toutLire(base));
+    setAnnulable(await peutAnnulerLImport(base));
+  };
+
+  useEffect(() => {
+    void demanderLaPersistance();
+    Promise.all([toutLire(base), peutAnnulerLImport(base)]).then(
+      ([lu, peut]) => {
+        setDonnees(lu);
+        setAnnulable(peut);
+      },
+      (e: unknown) => setErreur(e instanceof Error ? e.message : String(e)),
+    );
+  }, []);
+
+  if (erreur) return { etat: 'erreur', message: erreur };
+  if (!donnees || !programme) return { etat: 'charge' };
+
+  const { jours, niveaux, tests } = donnees;
+  const options = { ...optionsVides(), ...donnees.options };
+  return {
+    etat: 'pret',
+    carnet: {
+      jours,
+      tests,
+      options,
+      annulable,
+      jour: (date) => jours.find((j) => j.date === date) ?? jourVide(date),
+      niveau: (exercice) =>
+        niveaux.find((n) => n.exercice === exercice) ?? niveauDeDepart(programme, exercice),
+      modifierJour: (jour) => {
+        setDonnees(
+          (d) => d && { ...d, jours: [...d.jours.filter((j) => j.date !== jour.date), jour] },
+        );
+        ecrireJour(base, jour).catch(signaler);
+      },
+      modifierNiveau: (etat) => {
+        setDonnees(
+          (d) =>
+            d && {
+              ...d,
+              niveaux: [...d.niveaux.filter((n) => n.exercice !== etat.exercice), etat],
+            },
+        );
+        base.niveaux.put(etat).catch(signaler);
+      },
+      modifierTest: (test) => {
+        setDonnees(
+          (d) => d && { ...d, tests: [...d.tests.filter((t) => t.cycle !== test.cycle), test] },
+        );
+        base.tests.put(test).catch(signaler);
+      },
+      modifierOptions: (nouvelles) => {
+        setDonnees((d) => d && { ...d, options: nouvelles });
+        ecrireOptions(base, nouvelles).catch(signaler);
+      },
+      lireTout: () => toutLire(base),
+      importer: async (recues) => {
+        await importer(base, recues);
+        await relire();
+      },
+      annulerLImport: async () => {
+        await annulerLImport(base);
+        await relire();
+      },
+    },
+  };
+}

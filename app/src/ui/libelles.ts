@@ -1,92 +1,84 @@
-import type { Programme } from '../data/schema';
+import type { Exercice, ReglageDeMinuteur } from '../data/schema';
 import { versUtc, type DateIso } from '../domain/dates';
-import type { Etirement, ExerciceDeSeance, Mouvement } from '../domain/matin';
+import type { Saisie } from '../domain/seance';
 
-/** Libellés affichés à l'écran, tirés du programme (sans règle métier). */
+/** Libellés affichés à l'écran (sans règle métier). */
 
-export const nomExercice = (programme: Programme, id: string): string =>
-  programme.exercices[id]?.nom ?? id;
+const enTexte = (date: DateIso, format: Intl.DateTimeFormatOptions): string =>
+  new Intl.DateTimeFormat('fr-FR', { ...format, timeZone: 'UTC' })
+    .format(new Date(versUtc(date)))
+    .replace(/(?<!\d)1 /, '1er ');
 
-/** « 10 à 16 rép. », « 50 à 80 s », « 20 rép. », ou rien si l'exercice n'a pas de fourchette. */
-export function fourchetteTexte(programme: Programme, id: string): string | null {
-  const ex = programme.exercices[id];
-  if (ex?.fourchette) {
-    const [bas, haut] = ex.fourchette;
-    return bas === haut ? `${bas} rép.` : `${bas} à ${haut} rép.`;
-  }
-  if (ex?.fourchette_s) return `${ex.fourchette_s[0]} à ${ex.fourchette_s[1]} s`;
-  return null;
-}
+const majuscule = (texte: string): string => texte.charAt(0).toUpperCase() + texte.slice(1);
 
-const COTES: Record<string, string> = {
-  'chaque côté': 'side',
-  'chaque bras': 'arm',
-  'chaque jambe': 'leg',
-};
+/** « Lundi 4 janvier ». */
+export const dateLongue = (date: DateIso): string =>
+  majuscule(enTexte(date, { weekday: 'long', day: 'numeric', month: 'long' }));
 
-/**
- * Cible d'un mouvement de mobilité, sans compteur, au format demandé par José le 18/10/2026 :
- * « 8-14 rep / side » ; la tenue du reverse table top suit (« 5-10 rep + tenue 10-30 s »).
- */
-export function legendeALaCible(programme: Programme, id: string): string {
-  const ex = programme.exercices[id];
-  if (!ex?.fourchette) return 'à ta cible';
-  // Trait d'union et espaces insécables : la légende ne se coupe qu'autour du « + ».
-  const plage = ([bas, haut]: readonly [number, number]) => `${bas}\u2011${haut}`;
-  const cote = ex.cote ? `\u00a0/\u00a0${COTES[ex.cote] ?? ex.cote}` : '';
-  const tenue = ex.fourchette_tenue_s ? ` + tenue\u00a0${plage(ex.fourchette_tenue_s)}\u00a0s` : '';
-  return `${plage(ex.fourchette)}\u00a0rep${cote}${tenue}`;
-}
+/** « 4 janvier ». */
+export const dateCourte = (date: DateIso): string =>
+  enTexte(date, { day: 'numeric', month: 'long' });
 
-export function detailMouvement(programme: Programme, mouvement: Mouvement): string {
-  if (mouvement.a_la_cible) return legendeALaCible(programme, mouvement.exercice);
-  return mouvement.duree_s === undefined ? '' : `${mouvement.duree_s} s`;
-}
+/** « 1 séance », « 3 séances ». */
+export const pluriel = (n: number, mot: string): string => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
-/** « 2 min », « 1 min 30 s », « 45 s ». */
+/** « 2 min 30 », « 5 min », « 45 s ». */
 export function dureeTexte(secondes: number): string {
   const min = Math.floor(secondes / 60);
   const s = secondes % 60;
   if (min === 0) return `${s} s`;
-  return s === 0 ? `${min} min` : `${min} min ${s} s`;
+  return s === 0 ? `${min} min` : `${min} min ${String(s).padStart(2, '0')}`;
 }
 
-const seriesTexte = (n: number) => (n === 1 ? '1 série' : `${n} séries`);
+/** Affichage du minuteur : « 0:45 », « 4:05 ». */
+export const chrono = (secondes: number): string =>
+  `${Math.floor(secondes / 60)}:${String(secondes % 60).padStart(2, '0')}`;
 
-/** `en_plus` : séries ajoutées à celles d'une couche précédente (« +1 série »). */
-export function detailExercice(
-  programme: Programme,
-  e: ExerciceDeSeance & { en_plus?: true },
-): string {
-  if (e.en_plus) return `+${seriesTexte(e.series)}`;
-  if (e.reps !== undefined) return `${e.series} × ${e.reps}`;
-  const fourchette = fourchetteTexte(programme, e.exercice);
-  return fourchette ? `${seriesTexte(e.series)} · ${fourchette}` : seriesTexte(e.series);
+export interface Intervalle {
+  travail_s: number;
+  repos_s: number;
+  tours: number;
 }
 
-export const detailEtirement = (programme: Programme, e: Etirement & { en_plus?: true }): string =>
-  `${e.en_plus ? '+' : ''}${e.series} × ${programme.regles_generales.etirements.tenue_s} s`;
-
-/** « Lundi 19 octobre », lu en UTC comme le reste du domaine. */
-export function dateLongue(date: DateIso): string {
-  const texte = new Intl.DateTimeFormat('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    timeZone: 'UTC',
-  }).format(new Date(versUtc(date)));
-  return texte.charAt(0).toUpperCase() + texte.slice(1);
+/** « 5 × 45 s, repos 15 s », « 2 min 30 ». */
+export function intervalleTexte({ travail_s, repos_s, tours }: Intervalle): string {
+  const travail = tours > 1 ? `${tours} × ${dureeTexte(travail_s)}` : dureeTexte(travail_s);
+  return repos_s > 0 && tours > 1 ? `${travail}, repos ${dureeTexte(repos_s)}` : travail;
 }
 
-/** « 6h50 » à partir de « 06:50 ». */
-export const heureCourte = (heure: string): string =>
-  `${Number(heure.slice(0, 2))}h${heure.slice(3, 5)}`;
-
-/** Dernière heure de lever tenue : « 06:50 » + 5 min → « 6h55 ». */
-export function heureLimite(cible: string, tolerance: number): string {
-  const total = Number(cible.slice(0, 2)) * 60 + Number(cible.slice(3, 5)) + tolerance;
-  return `${Math.floor(total / 60)}h${String(total % 60).padStart(2, '0')}`;
+/** Ce que demande un exercice à un niveau : « 10 à 20 reps par jambe », « 2 min 30 », « 1 min ». */
+export function dosage(ex: Exercice, niveau: number): string {
+  const n = ex.niveaux?.[niveau];
+  if (!n) return ex.detail ?? '';
+  if (ex.saisie === 'secondes')
+    return n.min === n.max ? dureeTexte(n.max) : `${n.min} à ${n.max} s`;
+  if (ex.serie === 'Minute') return `${ex.series ?? 1} × ${n.max} reps, une série par minute`;
+  const reps = n.min === n.max ? `${n.max} reps` : `${n.min} à ${n.max} reps`;
+  return ex.cote ? `${reps} ${ex.cote}` : reps;
 }
 
-/** « chaque côté » → « par côté », « chaque bras » → « par bras ». */
-export const parCote = (cote: string): string => cote.replace(/^chaque /, 'par ');
+/** « 12 · 11 », « 10 · 10, tenue 15 s ». */
+export function valeursTexte(ex: Exercice, s: Pick<Saisie, 'valeurs' | 'tenue_s'>): string {
+  const valeurs = s.valeurs.filter((v) => v !== null).join(' · ');
+  const unite = ex.saisie === 'secondes' ? ' s' : '';
+  return `${valeurs}${unite}${s.tenue_s !== null ? `, tenue ${s.tenue_s} s` : ''}`;
+}
+
+type Etapes = NonNullable<Exercice['etapes']>;
+
+/** « 5 × (3 s / 2 s) », ou « 5 reps » pour un mouvement libre. */
+export const etapeTexte = (e: Etapes[number], m: ReglageDeMinuteur | undefined): string =>
+  e.libre || !m ? `${e.fois} reps` : `${e.fois} × (${m.travail_s} s / ${m.repos_s} s)`;
+
+/** Un nom par contraction : « Dos cambré, 2 sur 5 ». */
+export const nomsDesEtapes = (etapes: Etapes): string[] =>
+  etapes
+    .filter((e) => !e.libre)
+    .flatMap((e) => Array.from({ length: e.fois }, (_, i) => `${e.nom}, ${i + 1} sur ${e.fois}`));
+
+/** Réglage de départ d'un minuteur : celui du programme, avec la tenue visée s'il la suit. */
+export const reglageDOrigine = (m: ReglageDeMinuteur, cible_s: number): Intervalle => ({
+  travail_s: m.travail_s === 'cible' ? cible_s : m.travail_s,
+  repos_s: m.repos_s,
+  tours: m.tours,
+});

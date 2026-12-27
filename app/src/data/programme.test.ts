@@ -1,244 +1,106 @@
 import { describe, expect, it } from 'vitest';
-import { dateFrancaise, lireProgramme, programmeBrut, resumerProgramme } from './programme';
+import { lireProgramme, programmeBrut } from './programme';
 
-/** Copie modifiable du vrai programme, pour fabriquer des fichiers fautifs. */
-function copie(): Record<string, any> {
-  return structuredClone(programmeBrut) as Record<string, any>;
-}
-
-function erreursDe(donnees: unknown): string[] {
+const copie = (): any => structuredClone(programmeBrut);
+const erreursDe = (donnees: unknown): string => {
   const lecture = lireProgramme(donnees);
-  if (lecture.ok) throw new Error('lecture réussie alors qu’un échec était attendu');
-  return lecture.erreurs;
-}
+  return lecture.ok ? '' : lecture.erreurs.join('\n');
+};
 
-describe('lecture du programme', () => {
-  it('valide data/programme.json : 44 exercices, version du 25/10/2026', () => {
-    const lecture = lireProgramme(programmeBrut);
-    if (!lecture.ok) throw new Error(lecture.erreurs.join('\n'));
-    expect(resumerProgramme(lecture.programme)).toEqual({
-      version: '2026-10-25',
-      nombreExercices: 44,
-    });
+describe('programme B1 (docs/b1-note-de-cadrage.md)', () => {
+  const lecture = lireProgramme(programmeBrut);
+  if (!lecture.ok) throw new Error(lecture.erreurs.join('\n'));
+  const p = lecture.programme;
+  const matin = p.moments[0]?.categories ?? [];
+  const force = matin.find((c) => c.seance);
+
+  it('débute le lundi 04/01/2027 par un jour A, six séances par semaine', () => {
+    expect([p.debut, p.premiere_lettre, p.seances_par_semaine]).toEqual(['2027-01-04', 'A', 6]);
   });
 
-  it('écrit les dates à la française', () => {
-    expect(dateFrancaise('2026-10-07')).toBe('07/10/2026');
+  it('matin : environ 30 min avec l’équilibre, avant l’isométrie, sans la routine au lit', () => {
+    const minutes = matin
+      .filter((c) => !c.des && c.id !== 'reveil')
+      .reduce((n, c) => n + c.duree_min, 0);
+    expect(minutes).toBe(30);
+  });
+
+  it('routine du réveil : six mouvements au lit, 32 contractions de 3 s', () => {
+    const { etapes, minuteur } = p.exercices.reveil ?? {};
+    expect(etapes?.map((e) => e.fois)).toEqual([5, 5, 12, 10, 5, 5]);
+    expect(minuteur).toMatchObject({ travail_s: 3, repos_s: 2, tours: 32, muet: true });
+    const faux = copie();
+    faux.exercices.reveil.minuteur.tours = 30;
+    expect(erreursDe(faux)).toMatch(/reveil › minuteur : 30 tours pour 32 contractions/);
+  });
+
+  it('force : fourchettes et charges de la note', () => {
+    const dosage = (id: string) => {
+      const n = p.exercices[id]?.niveaux?.[0];
+      return [p.exercices[id]?.series, n?.min, n?.max, n?.charge_kg ?? null];
+    };
+    expect(force?.exercices).toEqual({
+      A: ['ring_rows', 'push_up', 'goblet_squat', 'suitcase'],
+      B: ['pull_up', 'kb_press', 'cossack_squat', 'hang_knee_raise'],
+    });
+    expect(dosage('ring_rows')).toEqual([2, 10, 20, null]);
+    expect(dosage('push_up')).toEqual([2, 10, 20, null]);
+    expect(dosage('goblet_squat')).toEqual([2, 15, 25, 20]);
+    expect(dosage('suitcase')).toEqual([2, 10, 20, 24]);
+    expect(dosage('pull_up')).toEqual([2, 4, 10, null]);
+    expect(dosage('kb_press')).toEqual([2, 6, 12, 16]);
+    expect(dosage('cossack_squat')).toEqual([2, 8, 15, 5]);
+    expect(dosage('hang_knee_raise')).toEqual([2, 8, 20, null]);
+  });
+
+  it('isométrie à partir du 08/02/2027 : L-sit le jour A, horse stance le jour B', () => {
+    const iso = matin.find((c) => c.id === 'isometrie');
+    expect(iso?.des).toBe('2027-02-08');
+    expect(iso?.exercices).toEqual({ A: ['l_sit'], B: ['horse_stance'] });
+  });
+
+  it('swing : 5 × 10, une série de plus au kettlebell du dessus à chaque niveau', () => {
+    const niveaux = p.exercices.swing?.niveaux ?? [];
+    const totaux = niveaux.map((n) => (n.charges_kg ?? []).reduce((a, b) => a + b, 0));
+    expect(niveaux.every((n) => n.min === 10 && n.max === 10)).toBe(true);
+    expect(totaux.slice(1).every((t, i) => [4, 8].includes(t - (totaux[i] ?? 0)))).toBe(true);
+    expect(p.exercices.swing?.semaines_min).toBe(4);
   });
 });
 
 describe('le schéma refuse un programme fautif, avec un message en français', () => {
-  it('fichier qui n’est pas un objet', () => {
-    expect(erreursDe([]).join()).toMatch(/objet/i);
+  it('fichier qui n’est pas un objet, clé inconnue', () => {
+    expect(erreursDe([])).toMatch(/objet/i);
+    expect(erreursDe({ ...copie(), inconnu: 1 })).toMatch(/inconnu/);
   });
 
-  it('clé inconnue (faute de frappe)', () => {
+  it('exercice inconnu, en double, ou cité nulle part', () => {
     const p = copie();
-    p.exercices.kt_press.fourchete = [6, 14];
-    expect(erreursDe(p).join('\n')).toMatch(/exercices › kt_press.*fourchete/);
+    p.moments[1].categories[0].exercices = ['course'];
+    p.moments[2].categories[2].exercices = ['shadow', 'hang'];
+    const erreurs = erreursDe(p);
+    expect(erreurs).toMatch(/exercice inconnu : « course »/);
+    expect(erreurs).toMatch(/« hang » apparaît deux fois le jour A/);
+    expect(erreurs).toMatch(/exercices › marche : exercice cité dans aucune catégorie/);
   });
 
-  it('fourchette inversée', () => {
+  it('fourchette inversée, niveaux absents, charges du swing', () => {
     const p = copie();
-    p.exercices.pompes.fourchette = [16, 10];
-    expect(erreursDe(p).join('\n')).toMatch(
-      /exercices › pompes › fourchette : fourchette inversée/,
-    );
+    p.exercices.kb_press.niveaux[0].min = 20;
+    delete p.exercices.push_up.niveaux;
+    p.exercices.swing.niveaux[1].charges_kg = [20, 24];
+    const erreurs = erreursDe(p);
+    expect(erreurs).toMatch(/kb_press › niveaux › 0 : fourchette inversée/);
+    expect(erreurs).toMatch(/push_up › niveaux : champ « niveaux » obligatoire/);
+    expect(erreurs).toMatch(/swing › niveaux › 1 › charges_kg : 2 charges pour 5 séries/);
   });
 
-  it('heure de lever mal écrite', () => {
+  it('minuteur « cible » hors d’un exercice en secondes ; catégorie datée d’avant le début', () => {
     const p = copie();
-    p.lever_tot.paliers[0].lever = '7h00';
-    expect(erreursDe(p).join('\n')).toMatch(
-      /lever_tot › paliers › 0 › lever : heure attendue au format HH:MM/,
-    );
-  });
-
-  it('tenue sans pas de progression', () => {
-    const p = copie();
-    delete p.exercices.horse_stance.pas_s;
-    expect(erreursDe(p).join('\n')).toMatch(
-      /horse_stance › pas_s : champ « pas_s » obligatoire pour une tenue/,
-    );
-  });
-
-  it('séance qui cite un exercice inconnu', () => {
-    const p = copie();
-    p.seances.A.binomes[0][1].exercice = 'pistol_complet';
-    expect(erreursDe(p).join('\n')).toMatch(
-      /seances › A › binomes › 0 › 1 › exercice : exercice inconnu : « pistol_complet »/,
-    );
-  });
-
-  it('exercice rangé dans le mauvais bloc', () => {
-    const p = copie();
-    p.mobilite.routines.B[0] = 'kt_press';
-    expect(erreursDe(p).join('\n')).toMatch(
-      /mobilite › routines › B › 0 : « kt_press » est du bloc « musculation »/,
-    );
-  });
-
-  it('étirement de la mauvaise zone dans la routine pied', () => {
-    const p = copie();
-    p.etirements.routine_pied.liste[0] = 'pigeon';
-    expect(erreursDe(p).join('\n')).toMatch(
-      /« pigeon » est de la zone « hanches », attendu : « pied_mollet »/,
-    );
-  });
-
-  it('paliers dans le désordre', () => {
-    const p = copie();
-    [p.lever_tot.paliers[0], p.lever_tot.paliers[1]] = [
-      p.lever_tot.paliers[1],
-      p.lever_tot.paliers[0],
-    ];
-    expect(erreursDe(p).join('\n')).toMatch(
-      /lever_tot › paliers › 0 › num : paliers attendus dans l'ordre 1 à 4/,
-    );
-  });
-
-  it('palier du matin qui mélange « contenu » et « exercices »', () => {
-    const p = copie();
-    p.matin.paliers[0].musculation.exercices = {
-      A: [{ exercice: 'kt_press', series: 1 }],
-      B: [{ exercice: 'rings_row', series: 1 }],
-    };
-    expect(erreursDe(p).join('\n')).toMatch(
-      /matin › paliers › 0 › musculation : indiquer soit « contenu »/,
-    );
-  });
-
-  it('minutes de travail qui ne tombent pas juste', () => {
-    const p = copie();
-    p.matin.paliers[0].travail_min = 25;
-    expect(erreursDe(p).join('\n')).toMatch(
-      /matin › paliers › 0 › travail_min : 20 min de blocs pour 25 min de travail/,
-    );
-  });
-
-  it('élément « bas de jambe » sans exercice correspondant', () => {
-    const p = copie();
-    delete p.exercices.tibialis_posterior.bas_de_jambe;
-    delete p.exercices.tibialis_raise.bas_de_jambe;
-    expect(erreursDe(p).join('\n')).toMatch(/aucun exercice ne porte l'élément « tibialis »/);
-  });
-
-  it('type de valeur faux : message de zod en français', () => {
-    const p = copie();
-    p.exercices.kt_press.fourchette = ['six', 14];
-    expect(erreursDe(p).join('\n')).toMatch(
-      /exercices › kt_press › fourchette › 0 : Entrée invalide : nombre attendu/,
-    );
-  });
-});
-
-describe('le schéma vérifie les cycles d’ancrage', () => {
-  it('niveau qui commence à la mauvaise semaine', () => {
-    const p = copie();
-    p.ancrage.niveaux[1].des_semaine = 5;
-    expect(erreursDe(p).join('\n')).toMatch(
-      /ancrage › niveaux › 1 › des_semaine : N2 attendu à partir de la semaine 6 \(cycles de 5 semaines\)/,
-    );
-  });
-
-  it('passage au palier 1 à la mauvaise semaine', () => {
-    const p = copie();
-    p.ancrage.passage.vers_palier_1_des_semaine = 10;
-    expect(erreursDe(p).join('\n')).toMatch(
-      /ancrage › passage › vers_palier_1_des_semaine : passage au palier 1 attendu à partir de la semaine 11/,
-    );
-  });
-
-  it('exercice de l’ancrage rangé dans le mauvais bloc', () => {
-    const p = copie();
-    p.ancrage.niveaux[0].matin.seances.A.mobilite[0] = 'kt_press';
-    expect(erreursDe(p).join('\n')).toMatch(
-      /ancrage › niveaux › 0 › matin › seances › A › mobilite › 0 : « kt_press » est du bloc « musculation »/,
-    );
-  });
-
-  it('lever qui ne recule pas d’un niveau à l’autre', () => {
-    const p = copie();
-    p.ancrage.niveaux[1].lever = '06:55';
-    expect(erreursDe(p).join('\n')).toMatch(
-      /ancrage › niveaux › 1 › lever : lever de N2 \(06:55\) pas plus tôt que celui de N1 \(06:45\)/,
-    );
-  });
-
-  it('étirement du matin qui n’est pas un étirement', () => {
-    const p = copie();
-    p.ancrage.niveaux[1].matin.etirements.rotation[0][1] = 'rings_row';
-    expect(erreursDe(p).join('\n')).toMatch(
-      /ancrage › niveaux › 1 › matin › etirements › rotation › 0 › 1 : « rings_row » est du bloc « musculation », attendu : « etirement »/,
-    );
-  });
-
-  it('week-end : minimum hors des paires du jour, étirement du minimum hors de ceux du jour', () => {
-    const p = copie();
-    p.ancrage.week_end.base.seances.A.minimum[0] = 'pompes';
-    p.ancrage.week_end.base.seances.B.etirements_minimum[0] = 'seiza';
-    const erreurs = erreursDe(p).join('\n');
-    expect(erreurs).toMatch(
-      /ancrage › week_end › base › seances › A › minimum › 0 : « pompes » n'est pas un exercice des paires du jour/,
-    );
-    expect(erreurs).toMatch(
-      /ancrage › week_end › base › seances › B › etirements_minimum › 0 : « seiza » n'est pas un des étirements du jour/,
-    );
-  });
-
-  it('round de boxe inexistant', () => {
-    const p = copie();
-    p.ancrage.week_end.au_mieux.boxe_rounds = [1, 3, 6];
-    expect(erreursDe(p).join('\n')).toMatch(
-      /ancrage › week_end › au_mieux › boxe_rounds › 2 : round 6 inexistant \(le bloc boxe en compte 5\)/,
-    );
-  });
-
-  it('passages : plus de jours de week-end exigés que la fenêtre n’en compte', () => {
-    const p = copie();
-    p.passages.dont_jours_de_week_end = 5;
-    expect(erreursDe(p).join('\n')).toMatch(
-      /passages › dont_jours_de_week_end : plus de jours de week-end exigés que la fenêtre n'en compte \(4\)/,
-    );
-  });
-
-  it('passages : plus de jours tenus exigés que de jours dans la fenêtre', () => {
-    const p = copie();
-    p.passages.jours_tenus = 15;
-    expect(erreursDe(p).join('\n')).toMatch(
-      /passages › jours_tenus : plus de jours tenus exigés que de jours dans la fenêtre/,
-    );
-  });
-
-  it('tenue du minimum du matin : un exercice du bloc clé', () => {
-    const p = copie();
-    p.ancrage.matin.version_minimum.tenue.exercice = 'bear_walk';
-    expect(erreursDe(p).join('\n')).toMatch(
-      /ancrage › matin › version_minimum › tenue › exercice : « bear_walk » est du bloc « mobilite », attendu : « bloc_cle »/,
-    );
-  });
-
-  it('mouvement « à la cible » absent des routines Mob. matin', () => {
-    const p = copie();
-    p.mobilite.a_la_cible.push('neck_cars');
-    expect(erreursDe(p).join('\n')).toMatch(
-      /mobilite › a_la_cible › 2 : « neck_cars » n'est dans aucune routine Mob\. matin/,
-    );
-  });
-
-  it('swing de la version courte plus long que l’EMOM', () => {
-    const p = copie();
-    p.matin.version_courte.swing_minutes = 8;
-    expect(erreursDe(p).join('\n')).toMatch(
-      /matin › version_courte › swing_minutes : plus long que l'EMOM de « swing_emom » \(6 min\)/,
-    );
-  });
-
-  it('rounds du week-end d’un palier dans le désordre', () => {
-    const p = copie();
-    p.semaine.week_end[1].structure.boxe_rounds = [1, 5, 3];
-    expect(erreursDe(p).join('\n')).toMatch(
-      /semaine › week_end › 1 › structure › boxe_rounds › 2 : rounds attendus dans l'ordre, sans doublon/,
-    );
+    p.exercices.corde.minuteur.travail_s = 'cible';
+    p.moments[0].categories[5].des = '2026-12-01';
+    const erreurs = erreursDe(p);
+    expect(erreurs).toMatch(/corde › minuteur : « cible » ne vaut que pour/);
+    expect(erreurs).toMatch(/des : date avant le début du programme/);
   });
 });
