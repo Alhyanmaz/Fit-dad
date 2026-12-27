@@ -199,13 +199,19 @@ small {
   aspect-ratio: 1;
 }
 
-/* L'enseigne, en haut de la colonne : écrite directement sur le dessin, dans sa partie claire.
-   Le halo couleur papier garde les lettres lisibles quand un trait passe dessous. */
+/* L'enseigne, en haut de la colonne : écrite directement sur le dessin, devant les
+   montagnes. Le halo couleur papier, répété pour être dense, garde les lettres lisibles. */
 .enseigne {
   text-shadow:
+    0 0 1px var(--fond),
     0 0 2px var(--fond),
-    0 0 5px var(--fond),
-    0 0 9px var(--fond);
+    0 0 2px var(--fond),
+    0 0 4px var(--fond),
+    0 0 4px var(--fond),
+    0 0 8px var(--fond),
+    0 0 8px var(--fond),
+    0 0 14px var(--fond),
+    0 0 14px var(--fond);
 }
 
 .enseigne-date {

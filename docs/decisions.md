@@ -323,6 +323,7 @@ Choix de Claude [Interprétation], à corriger si besoin : fleur pour l'état de
 - La quête ouverte garde la largeur des autres. En conséquence, il y a une série par ligne et les quêtes ouvertes sont plus hautes.
 - Le bandeau dessiné, posé le même jour, est retiré. La date, la séance et le niveau s'écrivent directement sur le fond, sans panneau.
 - José retouche le fond avec Gemini, à partir d'un schéma coté sur l'appli (`docs/fond-script-gemini.md`) : soleil en haut à droite, derrière le tuyau ; chaîne de montagnes derrière des nuages, à gauche ; plus de crayonnage derrière le tuyau ; grand portique japonais devant l'arbre, large de 65 % de l'écran, avec une inscription noire gravée sur le seul pilier droit (七転八起, « tomber sept fois, se relever huit ») : pilier gauche sous les étiquettes, pilier droit et pointe droite de la poutre visibles ; samouraï punk endormi au pied de l'arbre, son drapeau de guerre planté à côté de lui ; sol prolongé vers la gauche. Le bas du tronc glisse vers la gauche, comme le pilier droit ; les branches, les fleurs et le tuyau ne bougent pas.
+- Nouveau fond reçu de José le même jour et posé dans l'appli, sans retouche. Par rapport au script : érables au lieu de cerisiers, portique en bois brun au lieu de rouge, montagnes plus marquées. Les six signes japonais sont justes (comparés au schéma).
 - Le pied de l'arbre doit se voir : le fond finit au-dessus du menu, au lieu de passer dessous.
 
 Choix de Claude [Interprétation] : Héros garde l'image et les panneaux en pleine largeur.
