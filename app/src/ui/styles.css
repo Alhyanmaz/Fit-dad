@@ -72,13 +72,14 @@ html {
   background: var(--fond);
 }
 
-/* La cité reste en place pendant que la page défile. À droite : c'est là qu'est le dessin. */
+/* La cité reste en place pendant que la page défile. À droite : c'est là qu'est le dessin. Elle
+   finit au-dessus du menu : le pied de l'arbre se voit. */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
-  height: 100lvh;
+  height: calc(100lvh - var(--hauteur-nav) - env(safe-area-inset-bottom));
   background: url('./cite.webp') right top / cover no-repeat;
 }
 

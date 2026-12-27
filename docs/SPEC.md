@@ -107,7 +107,7 @@ Pousser, Tirer, Jambes, Gainage, Explosivité : un point par niveau gagné dans 
 
 ### 5.6 Style « japonais moderne »
 
-- Le fond est un dessin de José, fait avec Gemini : la cité en fleurs (`cite.webp`), qui reste en place quand on défile. Script et schéma : `docs/fond-script-gemini.md`. La cour reste l'image du guerrier.
+- Le fond est un dessin de José, fait avec Gemini : la cité en fleurs (`cite.webp`), qui reste en place quand on défile et finit juste au-dessus du menu. Script et schéma : `docs/fond-script-gemini.md`. La cour reste l'image du guerrier.
 - Papier crème, encre bleu nuit, un seul rouge : il se touche, ou dit ce qui est fait. Rien ne s'écrit sur le dessin, sauf la date, la séance et le niveau, tout en haut, dans sa partie claire.
 - Panneaux opaques à double filet, comme un cartouche de plan.
 - Sceaux 朝, 昼 et 夜 devant Matin, Midi et Soir.
