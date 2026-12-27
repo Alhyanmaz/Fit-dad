@@ -1,5 +1,7 @@
 # Script Gemini : retoucher le fond, en deux étapes
 
+**Fait le 27/12/2026.** Le fond de l'appli est la deuxième version de José, sans les gros tuyaux de droite : pour une nouvelle retouche, partir de `app/src/ui/cite.webp` et retirer du script ce qui parle du tuyau.
+
 Le fond est dessiné par José avec Gemini. On garde le dessin actuel et on le retouche en deux fois : le haut, puis le bas. À chaque étape, joindre deux images, puis coller le texte.
 
 | Étape | Image 1, à modifier | Image 2, le schéma |
