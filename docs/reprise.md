@@ -3,10 +3,10 @@
 ## État
 
 - **B1 et la refonte « La cour » sont fusionnés dans `main`** le 27/12, avec l'accord de José : programme A/B, progression à valider, minuteur, routine du réveil, sauvegarde, et maintenant six quêtes, avatar, expérience, forces et test de cycle, en deux onglets. Voir `docs/SPEC.md`.
-- **Sur la branche `v2`, pas encore en ligne** : enseigne en haut, cour entière, style « japonais moderne » avec les deux dessins de José, et correction de la case qui effaçait les répétitions.
+- **Sur la branche `v2`, pas encore en ligne** : style « japonais moderne » avec le fond de José, Séance en une colonne à gauche pour voir ce fond, et correction de la case qui effaçait les répétitions.
 - **Images** : étapes 1 et 2 dans l'appli. Les suivantes viennent de José, avec `docs/avatar-script-gemini.md`.
 - **En ligne** (`main`) : la version « La cour » sous `/v2/`, et la v1 à la racine, intacte.
-- **Vérifié** : 80 tests ; dans le navigateur, parcours complet du 31/12 au 08/02, jeu, minuteur, réveil, écran de 360 px, hors ligne, et remplacement de la version d'octobre et de la version en ligne, déjà installées, sans perte de leurs saisies.
+- **Vérifié** : 81 tests ; dans le navigateur, parcours complet du 31/12 au 08/02, jeu, minuteur, réveil, écran de 360 px, hors ligne, et remplacement de la version d'octobre et de la version en ligne, déjà installées, sans perte de leurs saisies.
 - **Pas vérifié** : rien n'a encore tourné sur le Pixel (son du minuteur écran éteint, téléchargement du fichier, lisibilité en plein soleil).
 
 ## Prochaine étape
@@ -33,5 +33,6 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 
 **À faire par José**
 
+- Nouveau fond avec Gemini : `docs/fond-script-gemini.md`. L'image remplace `app/src/ui/cite.webp`.
 - Images 3 et 4 avec Gemini : la 3 avant le 07/02, la 4 avant le 22/02.
 - Retenter de passer la branche par défaut du dépôt de `Mainold` à `main` (refus de GitHub le 08/10, cause inconnue).

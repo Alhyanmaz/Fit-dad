@@ -82,3 +82,6 @@ export const reglageDOrigine = (m: ReglageDeMinuteur, cible_s: number): Interval
   repos_s: m.repos_s,
   tours: m.tours,
 });
+
+/** Un « ; » ou un « : » ne passe jamais seul à la ligne. */
+export const insecable = (texte: string): string => texte.replace(/ (?=[;:!?])/g, '\u00a0');

@@ -11,8 +11,6 @@ export interface Quete {
   categories: readonly string[];
   /** Expérience quand tout est fait. */
   xp: number;
-  /** Ce qui attend José ; par défaut, le nom des catégories du jour. */
-  resume?: string;
 }
 
 export const QUETES: readonly Quete[] = [
@@ -22,7 +20,6 @@ export const QUETES: readonly Quete[] = [
     moment: 'matin',
     categories: ['reveil'],
     xp: 10,
-    resume: 'Six mouvements au lit',
   },
   {
     id: 'echauffement',
@@ -37,7 +34,6 @@ export const QUETES: readonly Quete[] = [
     moment: 'matin',
     categories: ['force', 'isometrie'],
     xp: 40,
-    resume: 'Circuit de 2 tours',
   },
   {
     id: 'power',
@@ -45,7 +41,6 @@ export const QUETES: readonly Quete[] = [
     moment: 'matin',
     categories: ['power'],
     xp: 20,
-    resume: 'Swing, une série par minute',
   },
   {
     id: 'marche',
@@ -53,7 +48,6 @@ export const QUETES: readonly Quete[] = [
     moment: 'midi',
     categories: ['marche'],
     xp: 10,
-    resume: 'Dehors',
   },
   {
     id: 'rituel',

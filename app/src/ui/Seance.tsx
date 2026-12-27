@@ -2,13 +2,7 @@ import { useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { Categorie, Programme, ReglageDeMinuteur } from '../data/schema';
 import { ajouterJours, joursEntre, type DateIso } from '../domain/dates';
-import {
-  bilanDXp,
-  niveauDuTotal,
-  quetesDuJour,
-  type Position,
-  type QueteDuJour,
-} from '../domain/jeu';
+import { bilanDXp, niveauDuTotal, quetesDuJour, type Position } from '../domain/jeu';
 import {
   estJourOff,
   etatDe,
@@ -23,7 +17,7 @@ import type { Carnet } from './carnet';
 import { Barre, Extrait, Fleur } from './decor';
 import { Exercice, IconeMinuteur } from './Exercice';
 import type { Ancre } from './Heros';
-import { dateCourte, dateLongue, intervalleTexte, reglageDOrigine } from './libelles';
+import { dateCourte, dateLongue, insecable, intervalleTexte, reglageDOrigine } from './libelles';
 import type { DemandeDeMinuteur } from './Minuteur';
 
 type IdDeMoment = Programme['moments'][number]['id'];
@@ -146,7 +140,7 @@ export function Seance({
   const records = bilan.records[date] ?? [];
 
   return (
-    <main className="ecran">
+    <main className="ecran seance">
       <header>
         <div className="enseigne">
           <div className="enseigne-date">
@@ -171,13 +165,13 @@ export function Seance({
           </div>
           <p className="enseigne-niveau">
             <strong>Niveau {niveau.niveau}</strong>
-            <Barre part={niveau.acquis / niveau.cout} libelle="Expérience" />
             <span>
               {niveau.acquis} / {niveau.cout} XP
             </span>
+            <Barre part={niveau.acquis / niveau.cout} libelle="Expérience" />
           </p>
         </div>
-        <Extrait etape={etape} classe="plein" alt="Ton guerrier dans la cour" />
+        <Extrait etape={etape} classe="tableau" alt="Ton guerrier dans la cour" />
       </header>
 
       <div className="corps">
@@ -255,9 +249,11 @@ export function Seance({
                       <Fleur etat={q.etat} />
                       <span>
                         <strong>{q.nom}</strong>
-                        <small>{resume(q)}</small>
+                        <small>
+                          {q.categories.reduce((n, c) => n + c.duree_min, 0)}&nbsp;min ·{' '}
+                          <em>+{q.xp}&nbsp;XP</em>
+                        </small>
                       </span>
-                      <em>+{q.xp}</em>
                     </button>
                   </h3>
                   {ouverte === q.id &&
@@ -265,7 +261,7 @@ export function Seance({
                       <section key={c.id} className="categorie" aria-label={c.nom}>
                         <EnTeteDeCategorie
                           categorie={c}
-                          seule={q.categories.length === 1}
+                          seule={q.categories.length === 1 && c.nom === q.nom}
                           surMinuteur={(minuteur) =>
                             demander(`cat:${c.id}`, titreDuMinuteur(c), minuteur, 0, null)
                           }
@@ -309,12 +305,6 @@ export function Seance({
   );
 }
 
-/** « Équilibre, athlétisme, mobilité, 15 min ». */
-function resume(q: QueteDuJour): string {
-  const noms = q.categories.map((c, i) => (i === 0 ? c.nom : c.nom.toLowerCase())).join(', ');
-  return `${q.resume ?? noms}, ${q.categories.reduce((n, c) => n + c.duree_min, 0)}\u00a0min`;
-}
-
 const titreDuMinuteur = (c: Categorie): string =>
   c.minuteur?.tours === 1 && c.minuteur.noms?.[0] ? c.minuteur.noms[0] : c.nom;
 
@@ -324,7 +314,7 @@ function EnTeteDeCategorie({
   surMinuteur,
 }: {
   categorie: Categorie;
-  /** Seule dans sa quête : son nom est déjà au-dessus. */
+  /** Seule dans sa quête, et du même nom : il est déjà au-dessus. */
   seule: boolean;
   surMinuteur: (minuteur: ReglageDeMinuteur) => void;
 }) {
@@ -337,7 +327,7 @@ function EnTeteDeCategorie({
           <span className="discret">{categorie.duree_min} min</span>
         </p>
       )}
-      {categorie.consigne && <p className="discret">{categorie.consigne}</p>}
+      {categorie.consigne && <p className="discret">{insecable(categorie.consigne)}</p>}
       {m && (
         <button type="button" className="minuteur-de-categorie" onClick={() => surMinuteur(m)}>
           <IconeMinuteur />

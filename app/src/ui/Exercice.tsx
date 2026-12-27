@@ -11,7 +11,7 @@ import {
   type EtatDeNiveau,
 } from '../domain/progression';
 import { decocher, type Jour, type Qualite, type Saisie } from '../domain/seance';
-import { dateLongue, dosage, etapeTexte, nomsDesEtapes, valeursTexte } from './libelles';
+import { dateLongue, dosage, etapeTexte, insecable, nomsDesEtapes, valeursTexte } from './libelles';
 import { Proposition } from './Proposition';
 
 /** Valeur saisie directement, ou réglée avec − et + ; grisée tant qu'elle n'est que proposée. */
@@ -301,7 +301,7 @@ export function Exercice({
             <div className="qualite" role="group" aria-label={`${nom}, qualité`}>
               <p>
                 Technique propre, avec environ {programme.progression.reps_en_reserve} reps en
-                réserve ?
+                réserve&nbsp;?
               </p>
               <div className="actions">
                 {QUALITES.map((q) => (
@@ -334,7 +334,7 @@ export function Exercice({
           )}
         </div>
       )}
-      {ex.note && <p className="note-exercice">{ex.note}</p>}
+      {ex.note && <p className="note-exercice">{insecable(ex.note)}</p>}
     </li>
   );
 }

@@ -46,7 +46,7 @@ export function Proposition({
             className="principal"
             onClick={() => surNiveau(changerDeNiveau(etat, proposition.vers, date))}
           >
-            {monter ? 'Passer à' : 'Revenir à'} : {vise}
+            {monter ? 'Passer à' : 'Revenir à'}&nbsp;: {vise}
           </button>
           <button type="button" onClick={() => surNiveau(garderLeNiveau(etat, date))}>
             Garder {actuel}

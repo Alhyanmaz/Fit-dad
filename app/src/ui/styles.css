@@ -1,6 +1,6 @@
 /* « Japonais moderne » (docs/SPEC.md §5) : la cité dessinée de José est derrière la page ; papier,
    encre bleu nuit, un seul rouge. Le rouge se touche, ou dit ce qui est fait. Rien ne s'écrit
-   directement sur le dessin, sauf la date, posée dans la partie vide du bandeau. */
+   directement sur le dessin. */
 @font-face {
   font-family: 'Zen Antique';
   font-display: block;
@@ -51,6 +51,8 @@
   --texte: 'Zen Kaku Gothic New', system-ui, sans-serif;
   --titres: 'Zen Antique', Georgia, serif;
   --hauteur-nav: 58px;
+  /* Séance : tout tient dans cette colonne, à gauche ; la cité se voit à droite. */
+  --colonne: min(15.5rem, 100%);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overflow-anchor: none;
@@ -196,23 +198,24 @@ small {
   aspect-ratio: 1;
 }
 
-/* L'enseigne, en haut : la date tient sur deux lignes dans le calme du bandeau, entre les fleurs
-   et le soleil. */
+/* L'enseigne, en haut de la colonne : la date et la séance, puis le niveau. */
 .enseigne {
-  padding: 0 0.5rem 0.5rem;
-  background: url('./bandeau.webp') center top / max(500px, 100%) auto no-repeat;
+  overflow: hidden;
+  border: 1.5px solid var(--encre);
+  border-radius: 6px;
+  background: var(--papier);
 }
 
 .enseigne-date {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
   align-items: center;
-  height: 62px;
+  padding: 0.375rem 0;
   text-align: center;
 }
 
 .enseigne-date h1 {
-  font: 700 1rem/1.3 var(--texte);
+  font: 700 0.9375rem/1.3 var(--texte);
 }
 
 .enseigne-date h1 strong {
@@ -253,17 +256,17 @@ small {
 
 .enseigne-niveau {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.75rem;
-  height: 38px;
-  padding: 0 0.875rem;
-  border-radius: 5px;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.375rem 0.75rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+  border-top: 2px solid var(--orange);
   background: var(--nuit);
-  box-shadow:
-    inset 0 0 0 3px #14212e,
-    inset 0 0 0 4px var(--orange);
   color: var(--papier);
+}
+
+.enseigne-niveau .barre {
+  grid-column: 1 / -1;
 }
 
 .enseigne-niveau strong {
@@ -273,6 +276,17 @@ small {
 .plein {
   border-block: 3px solid var(--encre);
   box-shadow: 0 2px 0 var(--orange);
+}
+
+/* La cour entière, encadrée. L'ombre dessine le passe-partout : la marge lui laisse sa place. */
+.tableau {
+  width: calc(var(--colonne) - 9px);
+  aspect-ratio: 1;
+  margin: 4.5px;
+  border: 3px solid var(--encre);
+  box-shadow:
+    0 0 0 3px var(--papier),
+    0 0 0 4.5px var(--orange);
 }
 
 .barre {
@@ -416,9 +430,19 @@ small {
 
 /* ---------- Séance : quêtes ---------- */
 
-/* L'espace au-dessus de Midi et de Soir laisse voir la cité. */
+.seance > header {
+  display: grid;
+  grid-template-columns: var(--colonne);
+  gap: 0.75rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0;
+}
+
+.seance .corps {
+  grid-template-columns: var(--colonne);
+}
+
 section + section > .moment {
-  margin-top: 5rem;
+  margin-top: 2.75rem;
 }
 
 .moment {
@@ -444,7 +468,7 @@ section + section > .moment {
 }
 
 .quete {
-  padding: 0 0.75rem;
+  padding: 0 0.625rem;
 }
 
 .quete + .quete {
@@ -457,7 +481,7 @@ section + section > .moment {
   align-items: center;
   gap: 0.625rem;
   width: 100%;
-  padding: 0.6875rem 0;
+  padding: 0.5rem 0;
   border: 0;
   background: none;
   text-align: left;
@@ -478,24 +502,23 @@ section + section > .moment {
 
 .quete-ligne em {
   color: var(--rouge);
-  font-family: var(--texte);
   font-weight: 700;
   font-style: normal;
 }
 
-.quete-ligne em::after {
+.quete-ligne::after {
   content: '';
   display: inline-block;
   width: 9px;
   height: 9px;
-  margin: 0 3px 3px 0.625rem;
+  margin: 0 3px 5px 0;
   border: solid var(--encre);
   border-width: 0 2.5px 2.5px 0;
   transform: rotate(45deg);
 }
 
-.quete-ligne[aria-expanded='true'] em::after {
-  margin-bottom: -2px;
+.quete-ligne[aria-expanded='true']::after {
+  margin-bottom: -5px;
   transform: rotate(225deg);
 }
 
@@ -636,16 +659,17 @@ select:disabled {
   opacity: 1;
 }
 
-/* Valeurs par série : saisie directe au clavier, ou − et + */
+/* Valeurs par série : saisie directe au clavier, ou − et +. Une série par ligne. */
 .valeurs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem 0.5rem;
+  display: grid;
+  gap: 0.375rem;
 }
 
-.valeur {
-  flex: 1 1 9rem;
-  max-width: 13rem;
+.valeurs .valeur {
+  display: grid;
+  grid-template-columns: 1fr 9.25rem;
+  align-items: center;
+  gap: 0.375rem;
 }
 
 .valeur-nom,
@@ -709,12 +733,10 @@ input::placeholder {
 }
 
 .series-repliees {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  display: grid;
+  justify-items: start;
   min-height: 44px;
-  padding: 0 0.75rem;
+  padding: 0.375rem 0.75rem;
   border: 1.5px solid var(--encre);
   border-radius: 6px;
   background: var(--papier);
@@ -746,6 +768,11 @@ input::placeholder {
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+/* « 5 × (3 s / 2 s) » ne se coupe pas : c'est le nom qui passe à la ligne. */
+.etapes li > :last-child {
+  white-space: nowrap;
 }
 
 /* ---------- Héros ---------- */

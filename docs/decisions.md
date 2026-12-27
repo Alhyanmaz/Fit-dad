@@ -316,3 +316,12 @@ Fusion : José donne son accord le 27/12 (« Oui, fusionne v2 dans main »), au 
 - **Correction** : décocher un exercice effaçait les répétitions saisies. Désormais, seule la coche disparaît.
 
 Choix de Claude [Interprétation], à corriger si besoin : fleur pour l'état des quêtes, sceaux en kanji, polices, espaces au-dessus de Midi et Soir.
+
+## 27/12/2026 — voir le fond le plus possible (décisions de José)
+
+- Séance passe en une colonne à gauche ; la cour devient un tableau encadré, toujours entière mais plus petite. Choisi sur essai, contre une version qui gardait la cour en pleine largeur.
+- La quête ouverte garde la largeur des autres. En conséquence, il y a une série par ligne et les quêtes ouvertes sont plus hautes.
+- Le bandeau dessiné, posé le même jour, est retiré : la date et le niveau sont en haut de la colonne.
+- José refait le fond avec Gemini, à partir d'un schéma coté sur l'appli (`docs/fond-schema.png`).
+
+Choix de Claude [Interprétation] : Héros garde l'image et les panneaux en pleine largeur.
