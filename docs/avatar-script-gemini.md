@@ -19,7 +19,7 @@ L'hiver revient le 20/12/2027.
 
 ## Hiver : images 2, 3 et 4
 
-José a retravaillé l'image 1 le 27/12/2026, dans le style du fond : encre et papier crème, un seul rouge. Elle est la référence de toute la série. L'ancienne image 2, bleue, reste dans l'appli tant que la nouvelle n'est pas là : ne pas la joindre, elle ramènerait l'ancien style.
+José a retravaillé l'image 1 le 27/12/2026, dans le style du fond : encre et papier crème, un seul rouge. Elle est la référence de toute la série. **Les quatre images sont dans l'appli depuis le 27/12/2026** ; ce script reste pour mémoire.
 
 1. Ouvre une nouvelle conversation Gemini.
 2. Joins l'image 1 retravaillée, seule.
@@ -128,7 +128,8 @@ MÉTHODE : crée une seule image à la fois. Pour chaque image, garde le visage 
 
 ## Si Gemini dérape
 
-- **Le corps ne change pas :** `Le contour du ventre est identique à l'image précédente. Recommence avec une silhouette visiblement plus fine.`
+- **Le corps ne change pas :** `Le corps est presque identique à celui de l'étape précédente : c'est l'erreur à corriger. Garde le visage, la tenue, le cadrage et la cour. Ventre nettement moins gros, taille plus étroite que les épaules des deux côtés, joues moins pleines. La différence se voit au premier coup d'œil, même sur une petite image.`
+- **Une étape paire a repris l'ancien corps :** `Repars de la dernière étape réussie. Garde exactement le même corps, la même kettlebell, le même visage et le même cadrage. Ne change que ceci : …`
 - **Le visage change :** `Reprends exactement les traits de l'image 1.`
 - **Un équipement manque :** `Remets tous les équipements des images précédentes, à la même place.`
 - **Le cadrage bouge :** `Reprends exactement le cadrage de l'image 1 : homme entier, même taille, même position.`

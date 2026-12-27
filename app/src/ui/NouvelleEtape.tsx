@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { ETAPES, SAISONS } from '../data/jeu';
 import { etapeIllustree } from './avatars';
 import { Extrait } from './decor';
@@ -13,6 +14,11 @@ export function NouvelleEtape({
   vue: number;
   surContinuer: () => void;
 }) {
+  // À la fin du test, cet écran remplace une page déjà défilée : sans cela, la tête est coupée.
+  // Accolades obligatoires : scrollTo renvoie une promesse, que React prendrait pour un nettoyage.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const nouvelle = ETAPES[etape - 1];
   const avant = etapeIllustree(vue);
   if (!nouvelle) return null;
