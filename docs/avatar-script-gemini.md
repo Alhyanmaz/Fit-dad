@@ -78,7 +78,7 @@ Commence par l'étape 2, puis attends que j'écrive « suivante ».
 
 Joindre les images 1 et 4, qui montrent le départ et l'état actuel. L'arbre de gauche est un érable : ses fleurs sont minuscules. Les fleurs roses du printemps sont donc sur des cerisiers, derrière le mur.
 
-**L'étape 5 est dans l'appli depuis le 27/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
+**Les étapes 5 et 6 sont faites, posées sur la branche `v2` le 27/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
 
 ### Étape 6, à coller avec l'image 5
 
@@ -95,6 +95,31 @@ Cette image est l'étape 5 d'une série d'illustrations. Crée l'étape 6 en par
 ### Étapes 7 et 9, où le corps change
 
 Demander d'abord une maquette à Claude. Gemini recopie très fidèlement les contours qu'on lui donne : les mots seuls, puis des lignes rouges, n'ont presque rien changé à l'étape 5. Une copie de l'image, au torse resserré par découpage, puis « redessine-la au propre, garde exactement les contours », a marché du premier coup. La maquette reste un document de travail : ni dans l'appli, ni dans le dépôt.
+
+### Étape 7
+
+**1. Avec la maquette seule** (image 6, épaules élargies et taille resserrée) :
+
+```
+Cette image est une maquette grossière : l'homme a été redessiné par découpage, avec des épaules plus larges et une taille plus fine. Redessine-la au propre, dans exactement le même style : trait à l'encre noire, hachures fines, lavis légers, papier crème.
+
+- Garde exactement les contours de la maquette : mêmes épaules larges, même taille étroite, mêmes espaces vides entre le corps et chaque bras. Ne le fais pas regrossir.
+- Le ventre est presque plat : adoucis les ombres rondes du kimono à cet endroit. Les avant-bras sont fermes.
+- Répare les raccords : dans les espaces vides, continue le mur, les pierres et le sol. Le contour du kimono, du pantalon et des bras est un trait d'encre net.
+
+Tout le reste est identique : visage, coiffure, ruban, tenue, kettlebell, sac de frappe, cour, équipements, cadrage.
+```
+
+**2. Quand le corps est bon :**
+
+```
+Parfait, garde exactement ce corps, cette tenue et cette kettlebell. Ne change que trois choses :
+- Visage : calme et sûr, sans aucune goutte de sueur, ni sur le visage ni sur le cou.
+- Les arbres derrière le mur sont des cerisiers en pleine fleur, rose très pâle, avec de grosses masses de fleurs.
+- Les feuilles vert tendre de l'érable, en haut à gauche, sont plus nombreuses.
+
+Tout le reste est identique : style, cadrage, cour, équipements, couleur du ciel.
+```
 
 ### Script complet
 
