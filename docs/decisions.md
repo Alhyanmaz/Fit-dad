@@ -301,3 +301,33 @@ Choix de Claude [Interprétation], à corriger si besoin :
 Technique : base Dexie en version 3 (`tests`, étape vue) ; les sauvegardes faites avant se lisent toujours. Polices Gowun (licence OFL) et images intégrées au build : environ 800 Ko à télécharger, puis tout marche hors ligne. Aucune dépendance ajoutée.
 
 Fusion : José donne son accord le 27/12 (« Oui, fusionne v2 dans main »), au lieu du 30/12 prévu.
+
+## 27/12/2026 — enseigne en haut de la Séance (décision de José)
+
+- L'enseigne passe au-dessus de l'image, en version compacte sur deux lignes, et la cour se voit en entier. Choisi sur essai visuel, contre l'enseigne complète : les quêtes restent plus proches.
+- « Semaine 1, 0 séance sur 6 » quitte la Séance ; l'information reste dans Héros.
+
+## 27/12/2026 — style « japonais moderne » (décision de José)
+
+- José voulait remplacer le marron par du rouge, « plus proche d'une esthétique japonisante ». Essais montrés : Torii, Laque et or, Vagues, deux versions « dark japan » d'après une référence, puis « japonais moderne ». José a fourni une référence, puis les deux dessins faits avec Gemini : le fond et le bandeau.
+- Ce style remplace « La cour » : bois, tuiles et corde disparaissent. L'image du guerrier dans la cour ne change pas.
+- La couleur de page par saison est abandonnée : le dessin couvre la page. Possible plus tard : un fond par saison.
+- Les références (image de banque, dessin mural d'une artiste) ne sont pas dans le dépôt, qui est public. Seuls les dessins de José y sont.
+- **Correction** : décocher un exercice effaçait les répétitions saisies. Désormais, seule la coche disparaît.
+
+Choix de Claude [Interprétation], à corriger si besoin : fleur pour l'état des quêtes, sceaux en kanji, polices, espaces au-dessus de Midi et Soir.
+
+## 27/12/2026 — voir le fond le plus possible (décisions de José)
+
+- Séance passe en une colonne à gauche ; la cour devient un tableau encadré, toujours entière mais plus petite. Choisi sur essai, contre une version qui gardait la cour en pleine largeur.
+- La quête ouverte garde la largeur des autres. En conséquence, il y a une série par ligne et les quêtes ouvertes sont plus hautes.
+- Le bandeau dessiné, posé le même jour, est retiré. La date, la séance et le niveau s'écrivent directement sur le fond, sans panneau.
+- José retouche le fond avec Gemini, à partir d'un schéma coté sur l'appli (`docs/fond-script-gemini.md`) : soleil en haut à droite, derrière le tuyau ; chaîne de montagnes derrière des nuages, à gauche ; plus de crayonnage derrière le tuyau ; grand portique japonais devant l'arbre, large de 65 % de l'écran, avec une inscription noire gravée sur le seul pilier droit (七転八起, « tomber sept fois, se relever huit ») : pilier gauche sous les étiquettes, pilier droit et pointe droite de la poutre visibles ; samouraï punk endormi au pied de l'arbre, son drapeau de guerre planté à côté de lui ; sol prolongé vers la gauche. Le bas du tronc glisse vers la gauche, comme le pilier droit ; les branches, les fleurs et le tuyau ne bougent pas.
+- Nouveau fond reçu de José le même jour et posé dans l'appli, sans retouche. Par rapport au script : érables au lieu de cerisiers, portique en bois brun au lieu de rouge, montagnes plus marquées. Les six signes japonais sont justes (comparés au schéma).
+- Deuxième version envoyée dans la foulée, qui remplace la première : les gros tuyaux de droite ont disparu, l'arbre monte en entier jusqu'au soleil. C'est celle de l'appli. Le script Gemini décrit encore le tuyau : il ne vaut plus sur ce point.
+- José a retravaillé l'image 1 du guerrier dans le style du fond : encre, papier crème, un seul rouge, cheveux brun foncé, lanternes et feuilles d'érable. Elle remplace l'ancienne et devient la référence.
+- Images 2, 3 et 4 faites par José dans ce style, le même jour. La 3 a été refaite : dans la première version, le ventre n'avait presque pas bougé après le test.
+- Script du printemps, choix de Claude [Interprétation] : l'arbre de la cour est un érable, dont les fleurs sont minuscules ; les fleurs roses des étapes 7 et 8 passent donc sur des cerisiers, derrière le mur.
+- Le pied de l'arbre doit se voir : le fond finit au-dessus du menu, au lieu de passer dessous.
+
+Choix de Claude [Interprétation] : Héros garde l'image et les panneaux en pleine largeur.

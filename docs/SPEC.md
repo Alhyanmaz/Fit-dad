@@ -31,9 +31,9 @@ Carnet d'entraînement personnel de José : une appli installée sur son Pixel, 
 
 ### 3.3 Saisie
 
-- Six quêtes pliables sur une page, sous Matin, Midi et Soir ; une seule ouverte à la fois. Au départ s'ouvre la quête entamée, sinon la première à faire du moment (matin avant 12h, midi jusqu'à 17h) ; ensuite, rien ne bouge tout seul. L'anneau de corde dit où en est chaque quête : vide, point rouge, coché.
+- Six quêtes pliables sur une page, sous Matin, Midi et Soir ; une seule ouverte à la fois. Au départ s'ouvre la quête entamée, sinon la première à faire du moment (matin avant 12h, midi jusqu'à 17h) ; ensuite, rien ne bouge tout seul. Une fleur dit où en est chaque quête : cercle vide, petite fleur dans le cercle, fleur ouverte et cochée. Fermée, une quête montre son nom, sa durée et son expérience ; ouverte, elle garde la même largeur.
 - Une valeur par série, tapée au clavier ou réglée avec − et +. En gris : la valeur proposée, celle de la dernière séance au même niveau, sinon le bas de la fourchette. Une valeur grise n'est pas enregistrée.
-- La case valide les valeurs affichées ; un second appui annule la saisie. Un exercice est fait quand toutes ses séries obligatoires ont une valeur.
+- La case valide les valeurs affichées. Un second appui retire la coche : les valeurs réglées par José restent, celles qui étaient proposées redeviennent grises. Un exercice est fait quand toutes ses séries obligatoires ont une valeur.
 - Le niveau (charge ou variante) se change à la main à tout moment.
 - « ‹ » et « › » : compléter un jour passé.
 - Les deux exercices de pied portent le nom que José leur donne.
@@ -70,7 +70,7 @@ Le jeu se calcule à partir de ce que José note. Il ne change jamais l'entraîn
 
 ### 5.1 Écrans
 
-- **Séance** : l'image du guerrier, l'enseigne (date, séance, niveau, expérience), puis six quêtes sur une seule page, du matin au soir (§3).
+- **Séance** : tout tient dans une colonne à gauche, large de 60 % de l'écran environ ; le fond se voit à droite. De haut en bas : l'enseigne, sans panneau (date et séance, niveau et expérience), la cour entière dans un cadre, puis six quêtes, du matin au soir (§3). Le compte des séances de la semaine est dans Héros.
 - **Héros** : le guerrier en pied, le test de cycle quand il est à faire, « À décider », les forces, la semaine, l'année, les exploits, les tests, le détail par exercice, la sauvegarde (§6.3) et un lien vers la v1. Les courbes viendront après le 04/01.
 - **Nouvelle étape** : la nouvelle image, l'ancienne en petit, ce qui est nouveau dans la cour. José appuie sur « Continuer ».
 
@@ -103,13 +103,17 @@ Le jeu se calcule à partir de ce que José note. Il ne change jamais l'entraîn
 
 ### 5.5 Forces
 
-Pousser, Tirer, Jambes, Gainage, Explosivité : un nœud par niveau gagné dans le programme, 25 au total.
+Pousser, Tirer, Jambes, Gainage, Explosivité : un point par niveau gagné dans le programme, 25 au total.
 
-### 5.6 Style « La cour »
+### 5.6 Style « japonais moderne »
 
-- L'image est le lieu de l'entraînement. Bois de l'enseigne, tuiles et corde viennent du décor. La couleur de la page suit la saison.
-- Le rouge se touche, ou dit ce qui est fait. Minuteur : rouge au travail, noir au repos, vert à la fin.
-- Polices Gowun Batang et Gowun Dodum, licence libre OFL, intégrées à l'appli.
+- Le fond est un dessin de José, fait avec Gemini : la cité aux érables, avec le portique et le samouraï endormi (`cite.webp`), qui reste en place quand on défile et finit juste au-dessus du menu. Script et schéma : `docs/fond-script-gemini.md`. La cour reste l'image du guerrier.
+- Papier crème, encre bleu nuit, un seul rouge : il se touche, ou dit ce qui est fait. Rien ne s'écrit sur le dessin, sauf la date, la séance et le niveau, tout en haut, devant les montagnes, avec un halo couleur papier.
+- Panneaux opaques à double filet, comme un cartouche de plan.
+- Sceaux 朝, 昼 et 夜 devant Matin, Midi et Soir.
+- La couleur de la page ne suit plus la saison ; l'image du guerrier la montre.
+- Minuteur : rouge au travail, bleu nuit au repos, vert à la fin.
+- Polices Zen Antique, Zen Kaku Gothic New et Yuji Boku (trois kanji), licence libre OFL, intégrées à l'appli.
 - Téléphone d'abord, de 360 à 430 px ; textes de saisie à 16 px au moins, zones à toucher de 44 px (34 px de large pour les réglages du minuteur). Contraste de 4,5:1 au moins.
 
 ## 6. Données

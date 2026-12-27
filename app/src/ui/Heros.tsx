@@ -4,7 +4,7 @@ import type { DateIso } from '../domain/dates';
 import { exploits, forces, type Position } from '../domain/jeu';
 import { nomDuNiveau } from '../domain/progression';
 import type { Carnet } from './carnet';
-import { Corde, Extrait, Tuiles } from './decor';
+import { Barre, Extrait } from './decor';
 import { dateCourte, dateLongue } from './libelles';
 import { ADecider, CetteSemaine, ParExercice } from './Progres';
 import { Sauvegarde } from './Sauvegarde';
@@ -39,11 +39,10 @@ export function Heros({
   return (
     <main className="ecran">
       <Extrait etape={etape} classe="plein" alt="Ton guerrier en pied, dans la cour" />
-      <Tuiles />
       <div className="corps">
-        <header>
+        <header className="panneau">
           <h1 className="grand">{ETAPES[etape - 1]?.nom}</h1>
-          <Corde part={position.etape / ETAPES.length} libelle="Étapes de l'année" />
+          <Barre part={position.etape / ETAPES.length} libelle="Étapes de l'année" />
           <p className="discret">
             Étape {position.etape} sur {ETAPES.length}. {suite(position)}
           </p>
@@ -65,7 +64,7 @@ export function Heros({
         )}
         <ADecider programme={programme} carnet={carnet} aujourdhui={aujourdhui} />
 
-        <section aria-labelledby="forces">
+        <section className="panneau" aria-labelledby="forces">
           <h2 id="forces">Tes forces</h2>
           <ul className="jauges">
             {forces(programme, carnet.niveau).map((f) => (
@@ -82,12 +81,12 @@ export function Heros({
               </li>
             ))}
           </ul>
-          <p className="discret petit">Un nœud par niveau gagné dans le programme.</p>
+          <p className="discret petit">Un point par niveau gagné dans le programme.</p>
         </section>
 
         <CetteSemaine programme={programme} carnet={carnet} aujourdhui={aujourdhui} />
 
-        <section aria-labelledby="annee">
+        <section className="panneau" aria-labelledby="annee">
           <h2 id="annee">Ton année</h2>
           <ol className="annee">
             {ETAPES.map((e, i) => (
@@ -99,7 +98,7 @@ export function Heros({
         </section>
 
         {hautsFaits.length > 0 && (
-          <section aria-labelledby="exploits">
+          <section className="panneau" aria-labelledby="exploits">
             <h2 id="exploits">Tes exploits</h2>
             <ul className="lignes">
               {hautsFaits.map((f) => {

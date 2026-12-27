@@ -3,16 +3,17 @@
 ## État
 
 - **B1 et la refonte « La cour » sont fusionnés dans `main`** le 27/12, avec l'accord de José : programme A/B, progression à valider, minuteur, routine du réveil, sauvegarde, et maintenant six quêtes, avatar, expérience, forces et test de cycle, en deux onglets. Voir `docs/SPEC.md`.
-- **Images** : étapes 1 et 2 dans l'appli. Les suivantes viennent de José, avec `docs/avatar-script-gemini.md`.
-- **En ligne** (`main`) : cette version sous `/v2/`, et la v1 à la racine, intacte.
-- **Vérifié** : 77 tests ; dans le navigateur, parcours complet du 31/12 au 08/02, jeu, minuteur, réveil, écran de 360 px, hors ligne, et remplacement de la version d'octobre déjà installée sans perte de ses saisies.
+- **Deuxième fusion le 27/12**, avec l'accord de José : style « japonais moderne » avec le fond de José, Séance en une colonne à gauche pour voir ce fond, les quatre images d'hiver, et deux corrections (la case qui effaçait les répétitions ; la tête coupée sur l'écran « Nouvelle étape » après un test).
+- **Images** : l'hiver est complet, étapes 1 à 4, dans le style du fond. Les suivantes viennent de José, avec `docs/avatar-script-gemini.md`.
+- **En ligne** (`main`) : cette version sous `/v2/`, et la v1 à la racine, intacte. La branche `v2` et `main` ont le même contenu.
+- **Vérifié** : 81 tests ; dans le navigateur, parcours complet du 31/12 au 08/02, jeu, minuteur, réveil, écran de 360 px, hors ligne, et remplacement de la version d'octobre et de la version en ligne, déjà installées, sans perte de leurs saisies.
 - **Pas vérifié** : rien n'a encore tourné sur le Pixel (son du minuteur écran éteint, téléchargement du fichier, lisibilité en plein soleil).
 
 ## Prochaine étape
 
-1. **Du 27/12 au 03/01** : essai sur le Pixel, corrections.
+1. **Du 27/12 au 03/01** : essai sur le Pixel, corrections. José voit le bandeau « Nouvelle version prête » et touche « Recharger ».
 2. **04/01/2027** : première séance, un jour A.
-3. **18/01** : l'avatar passe à l'étape 2. **01/02** : premier test. **Avant le 07/02** : ajouter l'image 3.
+3. **18/01** : l'avatar passe à l'étape 2. **01/02** : premier test. **Avant le 15/03** : ajouter l'image 5, la première du printemps.
 4. Ensuite : courbes par exercice, mesure hebdomadaire.
 
 ```
@@ -22,7 +23,7 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 ## Ajouter une image
 
 1. Vérifier l'image : 1024 × 1024, même cadrage que l'image 1, corps différent de l'étape d'avant.
-2. La convertir en webp (qualité 80), la nommer `app/src/ui/avatar/etape-03.webp`.
+2. La convertir en webp (qualité 80), la nommer `app/src/ui/avatar/etape-05.webp`.
 3. Repérer ses nouveautés : champ `vues` de l'étape dans `app/src/data/jeu.ts`.
 4. Contrôles, build, accord de José.
 
@@ -32,5 +33,6 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 
 **À faire par José**
 
-- Images 3 et 4 avec Gemini : la 3 avant le 07/02, la 4 avant le 22/02.
+- Fond de page : le dessin de José du 27/12 est posé (`app/src/ui/cite.webp`, 756 × 1344). S'il a une version plus grande, la mettre à la place. Script et schémas : `docs/fond-script-gemini.md`.
+- Images du printemps avec Gemini, 5 à 10 (script prêt dans `docs/avatar-script-gemini.md`) : la 5 avant le 15/03, la 6 avant le 29/03. L'été et l'automne restent à détailler. L'image 5 doit montrer un visage aminci : il a peu changé à l'étape 3.
 - Retenter de passer la branche par défaut du dépôt de `Mainold` à `main` (refus de GitHub le 08/10, cause inconnue).

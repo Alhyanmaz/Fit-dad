@@ -38,7 +38,7 @@ export function TestDeCycleCarte({
     carnet.modifierTest({ ...test, maxis });
   };
   return (
-    <section id="test" className="carte" aria-labelledby="titre-test">
+    <section id="test" className="panneau important" aria-labelledby="titre-test">
       <h2 id="titre-test">Test du cycle {cycle}</h2>
       <p className="discret">
         Pendant tes séances de la semaine, note ta répétition max, technique propre.
@@ -98,7 +98,7 @@ export function TestsPasses({
   const finis = tests.filter((t) => t.fini_le !== null).sort((a, b) => a.cycle - b.cycle);
   if (finis.length === 0) return null;
   return (
-    <section aria-labelledby="tests">
+    <section className="panneau" aria-labelledby="tests">
       <h2 id="tests">Tes tests</h2>
       <ul className="lignes">
         {exercicesTestes(programme)

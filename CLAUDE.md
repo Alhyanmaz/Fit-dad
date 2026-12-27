@@ -46,7 +46,7 @@ Détail et raisons dans `docs/decisions.md`.
 - Règles métier en fonctions pures dans `app/src/domain`, couvertes par des tests. Écrire le test avant ou avec la règle.
 - Valeurs du programme lues dans `data/programme.json`, validé au chargement.
 - Aucune requête réseau à l'exécution (pas de police en ligne, pas de statistiques).
-- Images de l'avatar : faites par José avec Gemini (`docs/avatar-script-gemini.md`). Ne pas les dessiner ni les retoucher ; pour en ajouter une, voir `docs/reprise.md`.
+- Images de l'avatar et fond de page : faits par José avec Gemini (`docs/avatar-script-gemini.md`, `docs/fond-script-gemini.md`). Ne pas les dessiner ni les retoucher ; pour en ajouter une, voir `docs/reprise.md`.
 - **Publication sans GitHub Actions** : les sessions cloud ne peuvent pas pousser de fichiers sous `.github/workflows/` (ticket ouvert anthropics/claude-code#61189). Pages reste en « Deploy from a branch », `main`, racine. Vite : `base: '/Fit-dad/v2/'`, `outDir: '../v2'`. Avant chaque PR : tests, puis build, puis commit du dossier `v2/` à part (« build v2 »).
 - Navigation interne sans dépendre du chemin de l'URL (pas de repli pour les applis à une page sur Pages).
 
@@ -65,7 +65,7 @@ Toutes dans `app/` (`cd app`), avec Node 22.12 ou plus récent.
 
 ```
 /                     v1 en ligne (ne pas modifier)
-app/                  code de la v2 : src/data (programme, son schéma zod, et le jeu), src/domain (règles métier, fonctions pures), src/storage (base Dexie), src/ui (écrans, images de l'avatar, polices) ; config/ (sécurité du build)
+app/                  code de la v2 : src/data (programme, son schéma zod, et le jeu), src/domain (règles métier, fonctions pures), src/storage (base Dexie), src/ui (écrans, dessins de José, polices) ; config/ (sécurité du build)
 v2/                   build de la v2, servi sous /Fit-dad/v2/ (généré, ne pas éditer à la main)
 data/programme.json   programme structuré
 docs/                 b1-* (programme B1), SPEC, decisions, reprise ; octobre/ (documents et programme d'octobre, archivés)

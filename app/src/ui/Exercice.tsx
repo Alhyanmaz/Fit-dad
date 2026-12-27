@@ -10,8 +10,8 @@ import {
   nomDuNiveau,
   type EtatDeNiveau,
 } from '../domain/progression';
-import type { Jour, Qualite, Saisie } from '../domain/seance';
-import { dateLongue, dosage, etapeTexte, nomsDesEtapes, valeursTexte } from './libelles';
+import { decocher, type Jour, type Qualite, type Saisie } from '../domain/seance';
+import { dateLongue, dosage, etapeTexte, insecable, nomsDesEtapes, valeursTexte } from './libelles';
 import { Proposition } from './Proposition';
 
 /** Valeur saisie directement, ou réglée avec − et + ; grisée tant qu'elle n'est que proposée. */
@@ -136,10 +136,10 @@ export function Exercice({
       qualite: auHaut(ex, complete) ? complete.qualite : null,
     });
   };
-  /** Un appui sur la case valide les valeurs affichées ; un second annule la saisie. */
+  /** Un appui sur la case valide les valeurs affichées ; un second retire la coche. */
   const cocher = () =>
-    fait
-      ? surSaisie(null)
+    saisie?.fait
+      ? surSaisie(decocher(saisie, cibles))
       : enregistrer({ valeurs: depart.valeurs.map((v, i) => v ?? cibles.valeurs[i] ?? null) });
 
   const choisirNiveau = (rang: number) => {
@@ -301,7 +301,7 @@ export function Exercice({
             <div className="qualite" role="group" aria-label={`${nom}, qualité`}>
               <p>
                 Technique propre, avec environ {programme.progression.reps_en_reserve} reps en
-                réserve ?
+                réserve&nbsp;?
               </p>
               <div className="actions">
                 {QUALITES.map((q) => (
@@ -334,7 +334,7 @@ export function Exercice({
           )}
         </div>
       )}
-      {ex.note && <p className="note-exercice">{ex.note}</p>}
+      {ex.note && <p className="note-exercice">{insecable(ex.note)}</p>}
     </li>
   );
 }

@@ -1,6 +1,7 @@
+import { useLayoutEffect } from 'react';
 import { ETAPES, SAISONS } from '../data/jeu';
 import { etapeIllustree } from './avatars';
-import { Extrait, Tuiles } from './decor';
+import { Extrait } from './decor';
 
 /** L'avatar vient d'évoluer : la nouvelle image, l'ancienne en petit, et ce qui est nouveau. */
 export function NouvelleEtape({
@@ -13,6 +14,11 @@ export function NouvelleEtape({
   vue: number;
   surContinuer: () => void;
 }) {
+  // À la fin du test, cet écran remplace une page déjà défilée : sans cela, la tête est coupée.
+  // Accolades obligatoires : scrollTo renvoie une promesse, que React prendrait pour un nettoyage.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const nouvelle = ETAPES[etape - 1];
   const avant = etapeIllustree(vue);
   if (!nouvelle) return null;
@@ -32,16 +38,15 @@ export function NouvelleEtape({
         <Extrait etape={etape} classe="plein" alt="Ton guerrier, nouvelle étape" />
         <Extrait etape={avant} x={330} y={80} largeur={420} classe="avant" alt="Avant" />
       </div>
-      <Tuiles />
       <div className="corps">
-        <header>
+        <header className="panneau">
           <p className="discret">
             Étape {etape} sur {ETAPES.length}
             {saison && `. ${saison.arrivee}.`}
           </p>
           <h1 className="grand">{nouvelle.nom}</h1>
         </header>
-        <section aria-labelledby="nouveau">
+        <section className="panneau" aria-labelledby="nouveau">
           <h2 id="nouveau">Nouveau dans la cour</h2>
           {illustres.length > 0 && (
             <ul className="gains">

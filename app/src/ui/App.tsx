@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { ETAPES } from '../data/jeu';
 import { lireProgramme, programmeBrut } from '../data/programme';
 import type { DateIso } from '../domain/dates';
 import { position } from '../domain/jeu';
@@ -57,7 +56,7 @@ export function App() {
   if (charge.etat === 'charge')
     return (
       <main className="ecran">
-        <p className="corps discret">Chargement…</p>
+        <p className="corps">Chargement…</p>
       </main>
     );
 
@@ -66,10 +65,9 @@ export function App() {
   const ou = position(programme, carnet.tests, aujourdhui);
   const etape = etapeIllustree(ou.etape);
   const vue = carnet.options.etape_vue;
-  const saison = ETAPES[etape - 1]?.saison;
   if (etape > vue)
     return (
-      <div className="cour" data-saison={saison}>
+      <div className="cour">
         <NouvelleEtape
           etape={etape}
           vue={vue}
@@ -99,7 +97,7 @@ export function App() {
   };
 
   return (
-    <div className={`cour${minuteur ? ' avec-minuteur' : ''}`} data-saison={saison}>
+    <div className={`cour${minuteur ? ' avec-minuteur' : ''}`}>
       {ecran === 'seance' ? (
         <Seance
           key={date}
@@ -140,7 +138,7 @@ function Message({ titre, lignes }: { titre: string; lignes: string[] }) {
   return (
     <main className="ecran corps">
       <h1>Fit-dad</h1>
-      <section className="carte erreur" role="alert">
+      <section className="panneau erreur" role="alert">
         <h2>{titre}</h2>
         <ul>
           {lignes.slice(0, ERREURS_AFFICHEES).map((ligne) => (
