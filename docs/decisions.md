@@ -321,7 +321,7 @@ Choix de Claude [Interprétation], à corriger si besoin : fleur pour l'état de
 
 - Séance passe en une colonne à gauche ; la cour devient un tableau encadré, toujours entière mais plus petite. Choisi sur essai, contre une version qui gardait la cour en pleine largeur.
 - La quête ouverte garde la largeur des autres. En conséquence, il y a une série par ligne et les quêtes ouvertes sont plus hautes.
-- Le bandeau dessiné, posé le même jour, est retiré : la date et le niveau sont en haut de la colonne.
-- José refait le fond avec Gemini, à partir d'un schéma coté sur l'appli (`docs/fond-schema.png`).
+- Le bandeau dessiné, posé le même jour, est retiré. La date, la séance et le niveau s'écrivent directement sur le fond, sans panneau.
+- José retouche le fond avec Gemini, à partir d'un schéma coté sur l'appli (`docs/fond-schema.png`) : soleil en haut à droite, nuages étirés vers la gauche, dessin prolongé sous la colonne. L'arbre et ses branches ne changent pas.
 
 Choix de Claude [Interprétation] : Héros garde l'image et les panneaux en pleine largeur.

@@ -70,7 +70,7 @@ Le jeu se calcule à partir de ce que José note. Il ne change jamais l'entraîn
 
 ### 5.1 Écrans
 
-- **Séance** : tout tient dans une colonne à gauche, large de 60 % de l'écran environ ; le fond se voit à droite. De haut en bas : l'enseigne (date et séance, niveau et expérience), la cour entière dans un cadre, puis six quêtes, du matin au soir (§3). Le compte des séances de la semaine est dans Héros.
+- **Séance** : tout tient dans une colonne à gauche, large de 60 % de l'écran environ ; le fond se voit à droite. De haut en bas : l'enseigne, sans panneau (date et séance, niveau et expérience), la cour entière dans un cadre, puis six quêtes, du matin au soir (§3). Le compte des séances de la semaine est dans Héros.
 - **Héros** : le guerrier en pied, le test de cycle quand il est à faire, « À décider », les forces, la semaine, l'année, les exploits, les tests, le détail par exercice, la sauvegarde (§6.3) et un lien vers la v1. Les courbes viendront après le 04/01.
 - **Nouvelle étape** : la nouvelle image, l'ancienne en petit, ce qui est nouveau dans la cour. José appuie sur « Continuer ».
 
@@ -108,7 +108,7 @@ Pousser, Tirer, Jambes, Gainage, Explosivité : un point par niveau gagné dans 
 ### 5.6 Style « japonais moderne »
 
 - Le fond est un dessin de José, fait avec Gemini : la cité en fleurs (`cite.webp`), qui reste en place quand on défile. Script et schéma : `docs/fond-script-gemini.md`. La cour reste l'image du guerrier.
-- Papier crème, encre bleu nuit, un seul rouge : il se touche, ou dit ce qui est fait. Rien ne s'écrit sur le dessin.
+- Papier crème, encre bleu nuit, un seul rouge : il se touche, ou dit ce qui est fait. Rien ne s'écrit sur le dessin, sauf la date, la séance et le niveau, tout en haut, dans sa partie claire.
 - Panneaux opaques à double filet, comme un cartouche de plan.
 - Sceaux 朝, 昼 et 夜 devant Matin, Midi et Soir.
 - La couleur de la page ne suit plus la saison ; l'image du guerrier la montre.
