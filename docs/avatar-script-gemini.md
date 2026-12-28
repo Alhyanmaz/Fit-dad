@@ -197,12 +197,15 @@ Cette image est l'étape 9 d'une série d'illustrations. Crée l'étape 10 en pa
 - Lumière : claire, de fin de printemps. Les feuillages restent verts et denses, le ciel reste couleur papier.
 ```
 
-**Deuxième version, demandée par José le 28/12.** Les barres sont hautes, à droite du portique, et le râtelier passe sous les anneaux. À coller avec le croquis préparé par Claude, seul :
+**Deuxième version, demandée par José le 28/12.** Les barres sont hautes et prolongent le portique, dans son alignement : son poteau droit porte un bout de la barre avant. Le râtelier passe sous les anneaux. À coller avec le deuxième croquis préparé par Claude, seul :
 
 ```
 Cette image est presque finie. Deux éléments ont été posés grossièrement, à droite de l'homme. Redessine-les au propre, exactement à la même place et à la même taille, dans le style du reste : trait à l'encre noire, hachures fines, lavis légers, papier crème.
 
-- Barres parallèles hautes, à droite du portique : deux barres rondes en bois, côte à côte, chacune portée par deux poteaux plantés dans le sol. Même bois sombre et veiné que le portique. Les quatre poteaux sont plantés dans la terre, avec un peu d'herbe au pied, derrière la corde du cercle.
+- Barres parallèles hautes : deux barres rondes en bois, parallèles entre elles, qui prolongent le portique vers la droite, dans le même alignement que sa poutre. Même bois sombre et veiné que le portique.
+  - Barre avant : son bout gauche est fixé dans le poteau droit du portique, par un assemblage en bois. Son bout droit est porté par un seul poteau, planté devant la corde du cercle.
+  - Barre du fond : juste derrière la première, portée par deux poteaux, plantés derrière la corde du cercle.
+  - Trois nouveaux poteaux en tout, pas un de plus, avec un peu d'herbe au pied.
 - Râtelier de kettlebells, sous les anneaux, entre les deux poteaux du portique : il garde sa forme et ses trois kettlebells. Ajoute son ombre au sol.
 - Le mur, les pierres et l'herbe sont continus derrière ces deux éléments, sans trace de collage.
 
@@ -261,7 +264,7 @@ DEUX SORTES D'ÉTAPES
 - Cour : les cerisiers n'ont plus de fleurs, tous les feuillages sont verts et denses. Il vient de pleuvoir : sol mouillé, quelques flaques.
 
 ÉTAPE 10
-- Nouvel équipement : deux barres parallèles hautes, en bois, sur quatre poteaux plantés dans le sol, à droite du portique. Le râtelier de kettlebells passe sous les anneaux, entre les deux poteaux du portique, et y reste ensuite.
+- Nouvel équipement : deux barres parallèles hautes, en bois, qui prolongent le portique vers la droite, dans son alignement. Le poteau droit du portique porte un bout de la barre avant ; trois nouveaux poteaux portent le reste. Le râtelier de kettlebells passe sous les anneaux, entre les deux poteaux du portique, et y reste ensuite.
 - Cour : sol sec, herbe verte autour du cercle, lumière claire de fin de printemps.
 
 INTERDIT
