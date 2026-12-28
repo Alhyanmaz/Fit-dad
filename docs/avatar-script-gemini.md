@@ -154,7 +154,20 @@ Cette image est presque finie. L'homme ne porte plus de manches : ses épaules e
 Tout le reste est identique : visage, coiffure, ruban, bandages, kettlebell, sac de frappe, râtelier, cour, équipements, cadrage.
 ```
 
-**2. Quand le corps est bon :**
+**2. Avec la deuxième maquette seule.** La première passe a réussi les épaules et les bras (9 à 13 % plus épais), mais la taille s'est élargie de 0 à 7 % au lieu de se resserrer. Quand la maquette demande deux choses, Gemini en réussit une : traiter la taille à part, comme à l'étape 7.
+
+```
+Cette image est presque finie. Redessine-la au propre, dans exactement le même style : trait à l'encre noire, hachures fines, lavis légers, papier crème.
+
+- Ne déplace aucun contour. La taille est volontairement étroite, et le mur doit rester visible entre le corps et chaque bras. N'élargis ni le kimono, ni la ceinture, ni le pantalon.
+- Repasse d'un trait d'encre net le bord du kimono, de la ceinture et du pantalon, des aisselles jusqu'aux genoux.
+- Le ventre est plat : aucun pli ne le fait paraître rond.
+- Redessine proprement les pierres du mur et le sol, de chaque côté de la taille.
+
+Tout le reste est identique : visage, coiffure, ruban, épaules et bras nus, bandages, tenue, kettlebell, sac de frappe, râtelier, cour, équipements, cadrage.
+```
+
+**3. Quand le corps est bon :**
 
 ```
 Parfait, garde exactement ce corps, ce visage et cette tenue sans manches. Ne change que ceci :
