@@ -129,8 +129,8 @@ Tout le reste est identique : style, cadrage, cour, équipements, couleur du cie
 ### Étape 8, à coller avec l'image 7
 
 ```
-Cette image est l'étape 7 d'une série d'illustrations. Crée l'étape 8 en partant d'elle. Garde exactement le même corps, la même tenue, la même kettlebell, le même visage, la même coiffure avec son ruban rouge, le même cadrage et le même style à l'encre sur papier crème. Ne change que ceci :
-- Nouvel équipement : un makiwara, une planche de frappe japonaise en bois, étroite et verticale, plantée dans le sol. Le haut est entouré de corde de paille. Il est tout à droite de l'image, entre le poteau droit du portique et le bord de l'image, devant le mur, derrière le cercle de corde. Son sommet arrive à la hauteur de la corde à sauter accrochée au poteau. On le voit en entier et il ne cache rien du portique.
+Cette image est l'étape 7 d'une série d'illustrations. Crée l'étape 8 en partant d'elle. Garde exactement le même corps, la même tenue, la même kettlebell dans sa main, le même visage, la même coiffure avec son ruban rouge, le même cadrage et le même style à l'encre sur papier crème. Ne change que ceci :
+- Nouvel équipement : un petit râtelier en bois ancien, à deux étagères, posé au sol au pied du mur, tout à droite de l'image, entre le poteau droit du portique et le bord de l'image. Il est loin derrière l'homme, donc petit : son sommet arrive juste au-dessus des pierres du mur. Il porte trois kettlebells en fonte noire de tailles différentes : deux grosses en bas, une petite en haut. À côté de la petite, une place reste vide. On voit le râtelier en entier et il ne cache rien du portique.
 - Visage : en sueur, regard déterminé.
 - Cerisiers derrière le mur : toujours en fleur. Quelques pétales roses volent au vent et sont tombés sur le sol. Aucun pétale devant le visage.
 - Ciel : fin de journée, un léger lavis orangé en bas, derrière les arbres. Le haut reste couleur papier.
@@ -154,7 +154,7 @@ CE QUI NE CHANGE JAMAIS
 
 LES ÉQUIPEMENTS
 - Ils s'accumulent, ne disparaissent jamais et gardent leur place. La corde à sauter reste au poteau droit du portique, les deux anneaux restent à la poutre. Matériaux anciens : bois, corde, cuir, toile, fonte. Rien de moderne.
-- Une seule kettlebell, en fonte noire, dans sa main droite, celle qui est à gauche de l'image, bras le long du corps. Toujours entièrement visible. Elle grossit seulement aux étapes 5 et 9.
+- Il tient une seule kettlebell, en fonte noire, dans sa main droite, celle qui est à gauche de l'image, bras le long du corps. Toujours entièrement visible. Elle grossit seulement aux étapes 5 et 9.
 - Les bandages de toile beige restent aux poignets et aux mains.
 
 DEUX SORTES D'ÉTAPES
@@ -178,7 +178,7 @@ DEUX SORTES D'ÉTAPES
 - Cour : les arbres derrière le mur sont des cerisiers en pleine fleur, rose très pâle. L'érable reste vert tendre, plus fourni.
 
 ÉTAPE 8
-- Nouvel équipement : un makiwara, planche de frappe en bois plantée dans le sol, à hauteur de poitrine, le haut entouré de corde de paille. Il est tout à droite, entre le poteau du portique et le bord de l'image, devant le mur.
+- Nouvel équipement : un petit râtelier en bois ancien, à deux étagères, au pied du mur, tout à droite, entre le poteau du portique et le bord de l'image. Il porte trois kettlebells en fonte noire de tailles différentes, et une place vide : celle de la kettlebell qu'il tient en main.
 - Cour : pétales de cerisier au vent et sur le sol. Fin de journée, léger lavis orangé au bas du ciel.
 
 ÉTAPE 9, LE SOLIDE
@@ -235,7 +235,7 @@ LES ÉQUIPEMENTS : ils s'accumulent et ne disparaissent jamais. Chacun garde sa 
 
 === AUTOMNE ===
 15. Très musclé et sec, épaules massives. Tenue noire et rouge sans manches, flammes autour des épaules. Premières feuilles orange, ciel rouge.
-16. Nouvel équipement : râtelier en bois avec des kettlebells de plusieurs tailles, au pied du mur. Arbre entièrement orange.
+16. Nouvel équipement : sandbag, gros sac de sable en toile épaisse avec deux poignées de corde, couché au sol à droite, dans le cercle de corde, derrière l'homme. Trapu et affaissé, il ne ressemble pas au sac de frappe. Arbre entièrement orange.
 17. Plus imposant encore, physique complet et équilibré, yeux à la lueur orange. Tenue noire et or sans manches, aura dorée, ombre d'un dragon dans le ciel. Kettlebell plus grosse. Feuilles rouges qui tombent.
 18. Nouvel équipement : poutre d'équilibre basse en bois, au sol à gauche. Tapis de feuilles rouges, brume dorée.
 19. Sommet de sa forme, très musclé et dessiné, posture souveraine. Tenue blanche et or sans manches, cheveux et barbe blanchis par l'énergie et non par l'âge, yeux dorés. Kettlebell plus grosse. Dernières feuilles dorées.

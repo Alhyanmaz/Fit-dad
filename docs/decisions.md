@@ -332,3 +332,10 @@ Choix de Claude [Interprétation], à corriger si besoin : fleur pour l'état de
 - Le pied de l'arbre doit se voir : le fond finit au-dessus du menu, au lieu de passer dessous.
 
 Choix de Claude [Interprétation] : Héros garde l'image et les panneaux en pleine largeur.
+
+## 28/12/2026 — équipements des étapes 8 et 16 (décisions de José)
+
+- **Étape 8** : râtelier de kettlebells, au lieu du makiwara. Le programme B1 utilise quatre poids (16, 20, 24 et 32 kg) et ne contient aucune frappe sur cible. Le râtelier, prévu à l'étape 16, est avancé.
+- **Étape 16** : sandbag. Il n'est dans aucun exercice du programme B1 : c'est un objet du décor, le programme ne change pas.
+
+Choix de Claude [Interprétation] : trois kettlebells sur le râtelier et une place vide, celle de la kettlebell que l'homme tient en main ; le sandbag est couché au sol, à droite dans le cercle.

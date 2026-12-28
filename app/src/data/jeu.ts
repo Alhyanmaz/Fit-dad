@@ -144,7 +144,7 @@ export const ETAPES: readonly Etape[] = [
     gains: ['Épaules plus larges'],
     vues: [[293, 235, 402]],
   },
-  { nom: "L'élan", saison: 'printemps', gains: ['Makiwara'] },
+  { nom: "L'élan", saison: 'printemps', gains: ['Râtelier de kettlebells'] },
   {
     nom: 'Le solide',
     saison: 'printemps',
@@ -160,7 +160,7 @@ export const ETAPES: readonly Etape[] = [
   { nom: 'Le puissant', saison: 'ete', gains: ['Étincelles', 'Kettlebell plus lourde'] },
   { nom: 'Le puissant', saison: 'ete', gains: ['Gants de frappe'] },
   { nom: 'Le colosse', saison: 'automne', gains: ['Tenue noire et rouge', 'Flammes'] },
-  { nom: 'Le colosse', saison: 'automne', gains: ['Râtelier de kettlebells'] },
+  { nom: 'Le colosse', saison: 'automne', gains: ['Sandbag'] },
   {
     nom: 'Le maître',
     saison: 'automne',
