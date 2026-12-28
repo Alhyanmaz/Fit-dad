@@ -80,7 +80,7 @@ Commence par l'étape 2, puis attends que j'écrive « suivante ».
 
 Joindre les images 1 et 4, qui montrent le départ et l'état actuel. L'arbre de gauche est un érable : ses fleurs sont minuscules. Les fleurs roses du printemps sont donc sur des cerisiers, derrière le mur.
 
-**Étapes 5 à 10 posées sur la branche `v2` les 27 et 28/12/2026. La 10 est à remplacer : José veut des barres hautes.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
+**Étapes 5 à 10 posées sur la branche `v2` les 27 et 28/12/2026. Reste à remettre, sur la 10, la corde du cercle à droite du portique.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
 
 ### Étape 6, à coller avec l'image 5
 
@@ -208,6 +208,12 @@ Cette image est presque finie. Des barres parallèles ont été posées à droit
 - Deux nouveaux poteaux, pas un de plus. Ils sont de même nature que les poteaux du portique : poutres carrées et massives, même bois sombre et veiné, une face dans l'ombre et une face éclairée. Ajoute l'herbe à leur pied et leur ombre au sol, vers la gauche, comme celle du portique.
 
 Tout le reste est identique : homme, visage, tenue, kettlebell dans sa main, portique, anneaux, corde à sauter, râtelier et ses trois kettlebells, sac de frappe, cour, cadrage.
+```
+
+**Rattrapage de la corde.** Gemini a réussi les barres, mais effacé la corde du cercle à droite du portique. À coller avec le cinquième croquis, seul :
+
+```
+Cette image est presque finie. Seule la corde du cercle, à droite du portique, a été remise par collage. Fonds-la dans le dessin : même trait, même couleur que le reste de la corde. Elle passe devant le poteau du fond et derrière le poteau de droite. Tout le reste est identique, au trait près.
 ```
 
 ### Script complet

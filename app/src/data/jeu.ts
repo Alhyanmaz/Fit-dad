@@ -163,7 +163,7 @@ export const ETAPES: readonly Etape[] = [
     nom: 'Le solide',
     saison: 'printemps',
     gains: ['Barres parallèles'],
-    vues: [[700, 556, 150]],
+    vues: [[864, 430, 160]],
   },
   {
     nom: "L'athlète",
