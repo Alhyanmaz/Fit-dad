@@ -80,7 +80,7 @@ Commence par l'étape 2, puis attends que j'écrive « suivante ».
 
 Joindre les images 1 et 4, qui montrent le départ et l'état actuel. L'arbre de gauche est un érable : ses fleurs sont minuscules. Les fleurs roses du printemps sont donc sur des cerisiers, derrière le mur.
 
-**Les étapes 5 à 8 sont faites, posées sur la branche `v2` les 27 et 28/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
+**Les étapes 5 à 9 sont faites, posées sur la branche `v2` les 27 et 28/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
 
 ### Étape 6, à coller avec l'image 5
 
@@ -154,7 +154,7 @@ Cette image est presque finie. L'homme ne porte plus de manches : ses épaules e
 Tout le reste est identique : visage, coiffure, ruban, bandages, kettlebell, sac de frappe, râtelier, cour, équipements, cadrage.
 ```
 
-**2. Avec la deuxième maquette seule.** La première passe a réussi les épaules et les bras (9 à 13 % plus épais), mais la taille s'est élargie de 0 à 7 % au lieu de se resserrer. Quand la maquette demande deux choses, Gemini en réussit une : traiter la taille à part, comme à l'étape 7.
+**2. Avec la deuxième maquette seule.** La première passe a réussi les épaules et les bras (9 à 13 % plus épais), mais la taille s'est élargie de 0 à 7 % au lieu de se resserrer. Quand la maquette demande deux choses, Gemini en réussit une [Interprétation] : traiter la taille à part, comme à l'étape 7. Résultat de cette deuxième passe : taille revenue à celle de l'étape 8, sans plus. Gardé tel quel, pour laisser de la marge à l'été.
 
 ```
 Cette image est presque finie. Redessine-la au propre, dans exactement le même style : trait à l'encre noire, hachures fines, lavis légers, papier crème.
@@ -177,6 +177,22 @@ Parfait, garde exactement ce corps, ce visage et cette tenue sans manches. Ne ch
 - Sol : il vient de pleuvoir. La terre est mouillée, plus foncée, avec quelques petites flaques. Il ne pleut plus.
 
 Tout le reste est identique : style, cadrage, cour, équipements, ciel couleur papier.
+```
+
+**4. Rattrapage de la kettlebell.** Elle n'a grossi que de 5 % (11 % à l'étape 5). Dans la même conversation :
+
+```
+La kettlebell dans sa main est encore trop petite. Agrandis seulement sa boule, nettement : elle déborde davantage vers la gauche de l'image, et son bas descend à mi-chemin entre sa position actuelle et le bas du pantalon. La main, le bras et la poignée ne bougent pas. Tout le reste est identique.
+```
+
+### Étape 10, à coller avec l'image 9
+
+```
+Cette image est l'étape 9 d'une série d'illustrations. Crée l'étape 10 en partant d'elle. Garde exactement le même corps, la même tenue sans manches, la même kettlebell dans sa main, le même visage, la même coiffure avec son ruban rouge, le même cadrage et le même style à l'encre sur papier crème. Ne change que ceci :
+- Nouvel équipement : des barres parallèles basses, en bois ancien. Ce sont deux barres horizontales côte à côte, chacune portée par deux pieds. Elles sont posées au sol, au fond, devant le mur, entre les deux poteaux du portique, sous les anneaux. Elles sont loin derrière l'homme, donc petites : leur sommet ne dépasse pas les pierres du mur. On les voit en entier, et elles ne cachent ni les anneaux, ni la corde à sauter, ni le râtelier.
+- Visage : en sueur, regard déterminé.
+- Sol : sec, plus aucune flaque. Herbe verte et fournie autour du cercle de corde. La terre reste nue à l'intérieur.
+- Lumière : claire, de fin de printemps. Les feuillages restent verts et denses, le ciel reste couleur papier.
 ```
 
 ### Script complet
