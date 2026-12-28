@@ -197,14 +197,14 @@ Cette image est l'étape 9 d'une série d'illustrations. Crée l'étape 10 en pa
 - Lumière : claire, de fin de printemps. Les feuillages restent verts et denses, le ciel reste couleur papier.
 ```
 
-**Version demandée par José le 28/12.** Deux barres en fer, hautes, au même niveau, dans l'alignement du portique : son poteau droit porte un bout de la barre avant. Les nouveaux poteaux sont en bois massif, comme ceux du portique. Le râtelier passe sous les anneaux. Un premier essai a échoué parce que le croquis trichait sur la perspective : poteaux maigres, tout en bois, barre du fond trop haute. À coller avec le troisième croquis préparé par Claude, seul :
+**Version demandée par José le 28/12.** Deux barres en fer, à hauteur de poitrine, au même niveau, dans l'alignement du portique : son poteau droit porte un bout de la barre avant. Les nouveaux poteaux sont en bois massif, comme ceux du portique. Le râtelier passe sous les anneaux. Un premier essai a échoué parce que le croquis trichait sur la perspective : poteaux maigres, tout en bois, barre du fond trop haute. À coller avec le quatrième croquis préparé par Claude, seul :
 
 ```
 Cette image est presque finie. Des barres parallèles ont été posées à droite du portique, à titre de croquis. Redessine-les au propre, dans le style du reste : trait à l'encre noire, hachures fines, lavis légers, papier crème. La perspective du croquis est exacte : ne déplace, n'incline et n'amincis rien.
 
-- Deux barres en fer sombre, rondes et lisses, à la même hauteur et parallèles entre elles. Elles suivent la même ligne de fuite que la poutre du portique.
+- Deux barres en fer sombre, rondes et lisses, à la même hauteur (celle de la poitrine de l'homme) et parallèles entre elles. Elles suivent la même ligne de fuite que la poutre du portique.
 - Barre avant : elle part du poteau droit du portique, où elle est fixée par une platine en fer, et finit dans un poteau en bois. Elle ne dépasse pas de l'autre côté du poteau du portique.
-- Barre du fond : elle part d'un poteau en bois et continue hors du cadre, à droite.
+- Barre du fond : elle part d'un poteau en bois et disparaît derrière le poteau de droite. Elle apparaît juste sous la barre avant, parce qu'elle est plus loin : garde un trait distinct pour chaque barre, avec un reflet clair sur chacune.
 - Deux nouveaux poteaux, pas un de plus. Ils sont de même nature que les poteaux du portique : poutres carrées et massives, même bois sombre et veiné, une face dans l'ombre et une face éclairée. Ajoute l'herbe à leur pied et leur ombre au sol, vers la gauche, comme celle du portique.
 
 Tout le reste est identique : homme, visage, tenue, kettlebell dans sa main, portique, anneaux, corde à sauter, râtelier et ses trois kettlebells, sac de frappe, cour, cadrage.
@@ -262,7 +262,7 @@ DEUX SORTES D'ÉTAPES
 - Cour : les cerisiers n'ont plus de fleurs, tous les feuillages sont verts et denses. Il vient de pleuvoir : sol mouillé, quelques flaques.
 
 ÉTAPE 10
-- Nouvel équipement : deux barres parallèles hautes, en fer sombre, au même niveau, qui prolongent le portique vers la droite, dans son alignement. Le poteau droit du portique porte un bout de la barre avant. Les nouveaux poteaux sont des poutres carrées, du même bois que le portique. La barre du fond sort du cadre à droite. Le râtelier de kettlebells passe sous les anneaux, entre les deux poteaux du portique, et y reste ensuite.
+- Nouvel équipement : deux barres parallèles en fer sombre, à hauteur de poitrine, au même niveau, qui prolongent le portique vers la droite, dans son alignement. Le poteau droit du portique porte un bout de la barre avant. Les nouveaux poteaux sont des poutres carrées, du même bois que le portique. La barre du fond disparaît derrière le poteau de droite. Le râtelier de kettlebells passe sous les anneaux, entre les deux poteaux du portique, et y reste ensuite.
 - Cour : sol sec, herbe verte autour du cercle, lumière claire de fin de printemps.
 
 INTERDIT
