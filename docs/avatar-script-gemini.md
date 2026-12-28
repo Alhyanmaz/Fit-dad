@@ -185,7 +185,7 @@ Tout le reste est identique : style, cadrage, cour, équipements, ciel couleur p
 La kettlebell dans sa main est encore trop petite. Agrandis seulement sa boule, nettement : elle déborde davantage vers la gauche de l'image, et son bas descend à mi-chemin entre sa position actuelle et le bas du pantalon. La main, le bras et la poignée ne bougent pas. Tout le reste est identique.
 ```
 
-Résultat : boule 23 % plus grosse qu'à l'étape 8, bien visible. C'est plus que prévu : elle doit encore grossir aux étapes 11, 13, 17 et 19, donc par petites touches.
+Résultat : boule 23 % plus grosse qu'à l'étape 8, bien visible. C'est plus que prévu : elle doit encore grossir aux étapes 13, 17 et 19, donc par petites touches. L'étape 11 ajoute une deuxième kettlebell de la même taille.
 
 ### Étape 10, à coller avec l'image 9
 
@@ -284,22 +284,22 @@ CE QUI NE CHANGE JAMAIS :
 - Le décor : même cour, même point de vue. L'érable à gauche, la porte au toit de tuiles et ses deux lanternes rouges, le mur, le portique en bois à droite et le cercle de corde au sol restent au même endroit.
 - Aucun texte, aucun chiffre, aucun logo, aucun cadre, aucune signature.
 
-LA KETTLEBELL : une seule, en fonte noire, dans la main droite, celle qui est à gauche de l'image, bras le long du corps, toujours entièrement visible. Elle grossit seulement quand c'est écrit. À l'étape 19, elle est une fois et demie plus grosse qu'à l'étape 4.
+LES KETTLEBELLS : à partir de l'étape 11, deux kettlebells identiques en fonte noire, une dans chaque main, bras le long du corps, toujours entièrement visibles. Elles ont toujours la même taille l'une que l'autre. À l'étape 11, elles ont la taille de celle de l'étape 10. Elles grossissent seulement quand c'est écrit, et un peu à chaque fois. Celles du râtelier ne changent pas.
 
 LES ÉQUIPEMENTS : ils s'accumulent et ne disparaissent jamais. Chacun garde sa place. Tous ceux de l'étape 10 restent en place. Matériaux anciens : bois, corde, cuir, toile, fonte. Rien de moderne.
 
 === ÉTÉ ===
-11. Taille affinée, bras et épaules musclés, torse large. Tenue rouge sombre sans manches. Kettlebell plus grosse. Lumière claire du matin, feuillage dense.
+11. Taille affinée, bras et épaules musclés, torse large. Tenue rouge sombre sans manches. Deuxième kettlebell, identique à la première, dans son autre main, fermée sur la poignée. Lumière claire du matin, feuillage dense.
 12. Nouvel équipement : mannequin de frappe en bois à gauche, près de la porte. Grand soleil, ombres nettes.
-13. Musculature marquée, silhouette en V, avant-bras veinés, cou épais. Kettlebell plus grosse. Herbe jaunie, quelques étincelles autour de lui.
+13. Musculature marquée, silhouette en V, avant-bras veinés, cou épais. Les deux kettlebells sont un peu plus grosses. Herbe jaunie, quelques étincelles autour de lui.
 14. Nouvel équipement : gants de frappe en cuir suspendus au poteau du portique. Soir doré de fin d'été, légère aura orange.
 
 === AUTOMNE ===
 15. Très musclé et sec, épaules massives. Tenue noire et rouge sans manches, flammes autour des épaules. Premières feuilles orange, ciel rouge.
-16. Nouvel équipement : sandbag, gros sac de sable en toile épaisse avec deux poignées de corde, couché au sol à droite, dans le cercle de corde, derrière l'homme. Trapu et affaissé, il ne ressemble pas au sac de frappe. Arbre entièrement orange.
-17. Plus imposant encore, physique complet et équilibré, yeux à la lueur orange. Tenue noire et or sans manches, aura dorée, ombre d'un dragon dans le ciel. Kettlebell plus grosse. Feuilles rouges qui tombent.
+16. Nouvel équipement : sandbag, gros sac de sable en toile épaisse avec deux poignées de corde, couché au sol à droite, dans le cercle de corde, derrière l'homme et à l'écart de la deuxième kettlebell. Trapu et affaissé, il ne ressemble pas au sac de frappe. Arbre entièrement orange.
+17. Plus imposant encore, physique complet et équilibré, yeux à la lueur orange. Tenue noire et or sans manches, aura dorée, ombre d'un dragon dans le ciel. Les deux kettlebells sont un peu plus grosses. Feuilles rouges qui tombent.
 18. Nouvel équipement : poutre d'équilibre basse en bois, au sol à gauche. Tapis de feuilles rouges, brume dorée.
-19. Sommet de sa forme, très musclé et dessiné, posture souveraine. Tenue blanche et or sans manches, cheveux et barbe blanchis par l'énergie et non par l'âge, yeux dorés. Kettlebell plus grosse. Dernières feuilles dorées.
+19. Sommet de sa forme, très musclé et dessiné, posture souveraine. Tenue blanche et or sans manches, cheveux et barbe blanchis par l'énergie et non par l'âge, yeux dorés. Les deux kettlebells sont un peu plus grosses. Dernières feuilles dorées.
 20. Forme légendaire : immense dragon de lumière dans le ciel, qui ne cache aucun équipement. Tourbillon de feuilles d'or. Tous les équipements sont visibles.
 
 MÉTHODE : crée une seule image à la fois. Pour chaque image, garde le visage et le cadrage de l'image 1, et repars de l'image précédente pour le corps et les équipements. Commence par l'étape 11, puis attends que j'écrive « suivante ».

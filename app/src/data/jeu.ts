@@ -163,23 +163,23 @@ export const ETAPES: readonly Etape[] = [
   {
     nom: "L'athlète",
     saison: 'ete',
-    gains: ['Tenue rouge sombre', 'Kettlebell plus lourde'],
+    gains: ['Tenue rouge sombre', 'Deuxième kettlebell'],
   },
   { nom: "L'athlète", saison: 'ete', gains: ['Mannequin de frappe'] },
-  { nom: 'Le puissant', saison: 'ete', gains: ['Étincelles', 'Kettlebell plus lourde'] },
+  { nom: 'Le puissant', saison: 'ete', gains: ['Étincelles', 'Kettlebells plus lourdes'] },
   { nom: 'Le puissant', saison: 'ete', gains: ['Gants de frappe'] },
   { nom: 'Le colosse', saison: 'automne', gains: ['Tenue noire et rouge', 'Flammes'] },
   { nom: 'Le colosse', saison: 'automne', gains: ['Sandbag'] },
   {
     nom: 'Le maître',
     saison: 'automne',
-    gains: ['Tenue noire et or', 'Aura dorée', 'Kettlebell plus lourde'],
+    gains: ['Tenue noire et or', 'Aura dorée', 'Kettlebells plus lourdes'],
   },
   { nom: 'Le maître', saison: 'automne', gains: ["Poutre d'équilibre"] },
   {
     nom: 'La légende',
     saison: 'automne',
-    gains: ['Tenue blanche et or', 'Yeux dorés', 'Kettlebell plus lourde'],
+    gains: ['Tenue blanche et or', 'Yeux dorés', 'Kettlebells plus lourdes'],
   },
   { nom: 'La légende', saison: 'automne', gains: ['Dragon de lumière'] },
 ];
