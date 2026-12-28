@@ -185,6 +185,8 @@ Tout le reste est identique : style, cadrage, cour, équipements, ciel couleur p
 La kettlebell dans sa main est encore trop petite. Agrandis seulement sa boule, nettement : elle déborde davantage vers la gauche de l'image, et son bas descend à mi-chemin entre sa position actuelle et le bas du pantalon. La main, le bras et la poignée ne bougent pas. Tout le reste est identique.
 ```
 
+Résultat : boule 23 % plus grosse qu'à l'étape 8, bien visible. C'est plus que prévu : elle doit encore grossir aux étapes 11, 13, 17 et 19, donc par petites touches.
+
 ### Étape 10, à coller avec l'image 9
 
 ```

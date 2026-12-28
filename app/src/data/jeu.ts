@@ -156,7 +156,7 @@ export const ETAPES: readonly Etape[] = [
     gains: ['Tenue sans manches', 'Kettlebell plus lourde'],
     vues: [
       [300, 270, 400],
-      [250, 612, 270],
+      [238, 608, 290],
     ],
   },
   { nom: 'Le solide', saison: 'printemps', gains: ['Barres parallèles'] },
