@@ -34,6 +34,6 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 **À faire par José**
 
 - Fond de page : le dessin de José du 27/12 est posé (`app/src/ui/cite.webp`, 756 × 1344). S'il a une version plus grande, la mettre à la place. Script et schémas : `docs/fond-script-gemini.md`.
-- Image 10 : les barres en fer sont posées sur `v2` le 28/12. Il manque la corde du cercle à droite du portique : cinquième croquis envoyé, message dans `docs/avatar-script-gemini.md`.
+- Cour élargie pour l'été : croquis envoyé le 28/12, message dans `docs/avatar-script-gemini.md`. L'image obtenue sert de départ à l'étape 11. **À l'intégration de l'image 11**, deux cadrages fixes de l'appli sont à adapter à partir de cette étape : le visage (`VISAGE` dans `Heros.tsx`, environ x 396, y 122, largeur 188) et la photo « avant » (`NouvelleEtape.tsx`, environ x 344, y 115, largeur 336).
 - Images de l'été avec Gemini, 11 à 14 : la 11 avant le 21/06 (semaine du cinquième test). Claude détaille d'abord le script étape par étape, comme pour le printemps, et prépare la maquette de la 11 : deuxième kettlebell dans l'autre main, taille plus fine.
 - Retenter de passer la branche par défaut du dépôt de `Mainold` à `main` (refus de GitHub le 08/10, cause inconnue).

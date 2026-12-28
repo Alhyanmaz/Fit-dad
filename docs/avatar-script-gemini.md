@@ -80,7 +80,7 @@ Commence par l'étape 2, puis attends que j'écrive « suivante ».
 
 Joindre les images 1 et 4, qui montrent le départ et l'état actuel. L'arbre de gauche est un érable : ses fleurs sont minuscules. Les fleurs roses du printemps sont donc sur des cerisiers, derrière le mur.
 
-**Étapes 5 à 10 posées sur la branche `v2` les 27 et 28/12/2026. Reste à remettre, sur la 10, la corde du cercle à droite du portique.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
+**Le printemps est complet : étapes 5 à 10 posées sur la branche `v2` les 27 et 28/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
 
 ### Étape 6, à coller avec l'image 5
 
@@ -210,7 +210,7 @@ Cette image est presque finie. Des barres parallèles ont été posées à droit
 Tout le reste est identique : homme, visage, tenue, kettlebell dans sa main, portique, anneaux, corde à sauter, râtelier et ses trois kettlebells, sac de frappe, cour, cadrage.
 ```
 
-**Rattrapage de la corde.** Gemini a réussi les barres, mais effacé la corde du cercle à droite du portique. À coller avec le cinquième croquis, seul :
+**Rattrapage de la corde.** Gemini avait réussi les barres, mais effacé la corde du cercle à droite du portique. Message collé avec le cinquième croquis, seul ; réussi du premier coup, sans rien changer d'autre :
 
 ```
 Cette image est presque finie. Seule la corde du cercle, à droite du portique, a été remise par collage. Fonds-la dans le dessin : même trait, même couleur que le reste de la corde. Elle passe devant le poteau du fond et derrière le poteau de droite. Tout le reste est identique, au trait près.
@@ -282,13 +282,30 @@ Crée une seule image à la fois, dans la plus haute résolution possible. Garde
 
 À détailler étape par étape avant l'été, comme pour l'hiver et le printemps.
 
+### D'abord, élargir la cour
+
+Demandé par José le 28/12 : à partir de l'été, le cadre s'agrandit d'un quart tout autour. Même point de vue, même perspective ; l'homme et ses équipements sont dessinés à 80 % de leur taille. Le cercle de corde et les barres parallèles sont visibles en entier. Cette passe donne une image de départ pour l'étape 11 ; elle n'est pas une étape. À coller avec le croquis préparé par Claude, seul :
+
+```
+Ce croquis agrandit le cadre d'une illustration. Le dessin du centre est terminé. Tout autour, les bords ont été ébauchés grossièrement, par collage. Redessine ces bords au propre pour obtenir une seule image carrée, sans aucune couture : trait à l'encre noire, hachures fines, lavis légers, papier crème.
+
+- À gauche : le tronc de l'érable descend jusqu'au sol et se raccorde à ses branches. Derrière lui, le mur de pierre et son toit de tuiles continuent.
+- En haut : le ciel couleur papier et les branches de l'érable se prolongent naturellement.
+- À droite : le mur, son toit de tuiles et les arbres continuent. La barre du fond des barres parallèles finit dans son dernier poteau, du même bois que les autres.
+- Au sol : le cercle de corde est complet, fermé à gauche et à droite, avec la même corde partout. Devant, l'herbe et la terre continuent jusqu'au bord, sans répétition.
+
+Le dessin du centre est identique, au trait près : homme, visage, tenue, kettlebell, portique, anneaux, corde à sauter, râtelier, sac de frappe, porte. Même taille, même place : ne recadre pas, n'agrandis pas l'homme. N'ajoute aucun objet.
+```
+
+### Script de la saison
+
 1. Ouvre une nouvelle conversation Gemini à chaque saison.
-2. Joins l'image 1 et la dernière image réussie. En été, c'est l'image 10.
+2. Joins l'image 1 et la dernière image réussie. En été, c'est l'image 10 à la cour élargie.
 3. Colle le script. En automne, change le deuxième numéro de la première phrase et celui de la dernière ligne : 14 et 15.
 4. Écris « suivante » après chaque image réussie.
 
 ```
-Les deux images jointes sont les étapes 1 et 10 d'une série de 20 illustrations pour mon jeu de musculation, dans un univers d'arts martiaux. Elles sont terminées : ne les refais pas. Elles servent de référence pour le visage, le style, le cadrage et le décor. Tu vas créer les étapes suivantes, une par une.
+Les deux images jointes sont les étapes 1 et 10 d'une série de 20 illustrations pour mon jeu de musculation, dans un univers d'arts martiaux. Elles sont terminées : ne les refais pas. L'étape 1 sert de référence pour le visage. L'étape 10 sert de référence pour le style, le cadrage et le décor. Tu vas créer les étapes suivantes, une par une.
 
 HISTOIRE : le même homme commence en surpoids et sans force, puis finit très musclé, dans la même cour, en une année.
 
@@ -321,7 +338,7 @@ LES ÉQUIPEMENTS : ils s'accumulent et ne disparaissent jamais. Chacun garde sa 
 19. Sommet de sa forme, très musclé et dessiné, posture souveraine. Tenue blanche et or sans manches, cheveux et barbe blanchis par l'énergie et non par l'âge, yeux dorés. Les deux kettlebells sont un peu plus grosses. Dernières feuilles dorées.
 20. Forme légendaire : immense dragon de lumière dans le ciel, qui ne cache aucun équipement. Tourbillon de feuilles d'or. Tous les équipements sont visibles.
 
-MÉTHODE : crée une seule image à la fois. Pour chaque image, garde le visage et le cadrage de l'image 1, et repars de l'image précédente pour le corps et les équipements. Commence par l'étape 11, puis attends que j'écrive « suivante ».
+MÉTHODE : crée une seule image à la fois. Pour chaque image, garde le visage de l'image 1, et repars de l'image précédente pour le cadrage, le corps et les équipements. Commence par l'étape 11, puis attends que j'écrive « suivante ».
 ```
 
 ## Si Gemini dérape
@@ -331,5 +348,5 @@ MÉTHODE : crée une seule image à la fois. Pour chaque image, garde le visage 
 - **Une étape paire a repris l'ancien corps :** `Repars de la dernière étape réussie. Garde exactement le même corps, la même kettlebell, le même visage et le même cadrage. Ne change que ceci : …`
 - **Le visage change :** `Reprends exactement les traits de l'image 1.`
 - **Un équipement manque :** `Remets tous les équipements des images précédentes, à la même place.`
-- **Le cadrage bouge :** `Reprends exactement le cadrage de l'image 1 : homme entier, même taille, même position.`
+- **Le cadrage bouge :** `Reprends exactement le cadrage de l'image 1 : homme entier, même taille, même position.` À partir de l'été, écrire « de l'image 10 » : la cour y est élargie.
 - **La cour redevient bleue :** `La cour doit être à l'encre et au lavis gris sur papier crème, comme l'image 1. Aucun bleu.`

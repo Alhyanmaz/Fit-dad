@@ -337,6 +337,7 @@ Choix de Claude [Interprétation] : Héros garde l'image et les panneaux en plei
 
 - **Étape 8** : râtelier de kettlebells, au lieu du makiwara. Le programme B1 utilise quatre poids (16, 20, 24 et 32 kg) et ne contient aucune frappe sur cible. Le râtelier, prévu à l'étape 16, est avancé.
 - **Étape 10** : barres parallèles à hauteur de poitrine (environ 1,20 m), à la place des petites barres posées au sol. Elles prolongent le portique, dans son alignement, et son poteau droit porte un bout de la barre avant. Barres en fer, au même niveau ; poteaux du même bois que ceux du portique. Le râtelier change de place pour leur laisser le mur de droite : il passe sous les anneaux. Seule exception à la règle « un équipement garde sa place ».
+- **Cour élargie à partir de l'été** : le cadre s'agrandit d'un quart, l'homme est dessiné à 80 % de sa taille, même perspective. Les barres et le cercle de corde sont visibles en entier, et il y a de la place pour la deuxième kettlebell et le sandbag.
 - **Étape 11, début de l'été** : deux kettlebells, une dans chaque main, au lieu d'une plus grosse. Aucun exercice du programme B1 ne se fait à deux kettlebells : cela ne concerne que l'avatar.
 - **Étape 16** : sandbag. Il n'est dans aucun exercice du programme B1 : c'est un objet du décor, le programme ne change pas.
 
