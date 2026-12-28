@@ -333,9 +333,10 @@ Choix de Claude [Interprétation], à corriger si besoin : fleur pour l'état de
 
 Choix de Claude [Interprétation] : Héros garde l'image et les panneaux en pleine largeur.
 
-## 28/12/2026 — équipements des étapes 8, 11 et 16 (décisions de José)
+## 28/12/2026 — équipements des étapes 8, 10, 11 et 16 (décisions de José)
 
 - **Étape 8** : râtelier de kettlebells, au lieu du makiwara. Le programme B1 utilise quatre poids (16, 20, 24 et 32 kg) et ne contient aucune frappe sur cible. Le râtelier, prévu à l'étape 16, est avancé.
+- **Étape 10** : barres parallèles hautes, à côté du portique, à la place des barres basses. Le râtelier change de place pour leur laisser le mur de droite : il passe sous les anneaux. Seule exception à la règle « un équipement garde sa place ».
 - **Étape 11, début de l'été** : deux kettlebells, une dans chaque main, au lieu d'une plus grosse. Aucun exercice du programme B1 ne se fait à deux kettlebells : cela ne concerne que l'avatar.
 - **Étape 16** : sandbag. Il n'est dans aucun exercice du programme B1 : c'est un objet du décor, le programme ne change pas.
 

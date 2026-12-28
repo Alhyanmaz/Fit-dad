@@ -4,7 +4,7 @@
 
 - **B1 et la refonte « La cour » sont fusionnés dans `main`** le 27/12, avec l'accord de José : programme A/B, progression à valider, minuteur, routine du réveil, sauvegarde, et maintenant six quêtes, avatar, expérience, forces et test de cycle, en deux onglets. Voir `docs/SPEC.md`.
 - **Deuxième fusion le 27/12**, avec l'accord de José : style « japonais moderne » avec le fond de José, Séance en une colonne à gauche pour voir ce fond, les quatre images d'hiver, et deux corrections (la case qui effaçait les répétitions ; la tête coupée sur l'écran « Nouvelle étape » après un test).
-- **Images** : étapes 1 à 4 en ligne. **Étapes 5 à 10, tout le printemps, sur la branche `v2`, pas encore en ligne** : la 5 sert dès la fin du deuxième test, donc à partir du 08/03/2027 ; `v2/` n'est pas reconstruit. Les suivantes viennent de José, avec `docs/avatar-script-gemini.md`.
+- **Images** : étapes 1 à 4 en ligne. **Étapes 5 à 10, tout le printemps, sur la branche `v2`, pas encore en ligne** (José a dit non le 28/12 : l'image 10 est d'abord à refaire, avec des barres parallèles hautes) : la 5 sert dès la fin du deuxième test, donc à partir du 08/03/2027 ; `v2/` n'est pas reconstruit. Les suivantes viennent de José, avec `docs/avatar-script-gemini.md`.
 - **En ligne** (`main`) : cette version sous `/v2/`, et la v1 à la racine, intacte. La branche `v2` a en plus les images 5 à 10, et le fond jusqu'en bas sur l'écran « Nouvelle étape ».
 - **Vérifié** : 81 tests ; dans le navigateur, parcours complet du 31/12 au 08/02, jeu, minuteur, réveil, écran de 360 px, hors ligne, et remplacement de la version d'octobre et de la version en ligne, déjà installées, sans perte de leurs saisies.
 - **Pas vérifié** : rien n'a encore tourné sur le Pixel (son du minuteur écran éteint, téléchargement du fichier, lisibilité en plein soleil).
@@ -34,5 +34,6 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 **À faire par José**
 
 - Fond de page : le dessin de José du 27/12 est posé (`app/src/ui/cite.webp`, 756 × 1344). S'il a une version plus grande, la mettre à la place. Script et schémas : `docs/fond-script-gemini.md`.
+- Image 10, deuxième version : croquis envoyé le 28/12, message dans `docs/avatar-script-gemini.md`. Revoir ensuite le gros plan dans `jeu.ts`.
 - Images de l'été avec Gemini, 11 à 14 : la 11 avant le 21/06 (semaine du cinquième test). Claude détaille d'abord le script étape par étape, comme pour le printemps, et prépare la maquette de la 11 : deuxième kettlebell dans l'autre main, taille plus fine.
 - Retenter de passer la branche par défaut du dépôt de `Mainold` à `main` (refus de GitHub le 08/10, cause inconnue).
