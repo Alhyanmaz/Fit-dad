@@ -138,7 +138,12 @@ export const ETAPES: readonly Etape[] = [
     gains: ['Sac de frappe'],
     vues: [[0, 262, 385]],
   },
-  { nom: "L'élan", saison: 'printemps', gains: ['Épaules plus larges'] },
+  {
+    nom: "L'élan",
+    saison: 'printemps',
+    gains: ['Épaules plus larges'],
+    vues: [[293, 235, 402]],
+  },
   { nom: "L'élan", saison: 'printemps', gains: ['Makiwara'] },
   {
     nom: 'Le solide',

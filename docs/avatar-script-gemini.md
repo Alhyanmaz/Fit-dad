@@ -15,6 +15,8 @@ Version du 27/12/2026. Un cycle dure 5 semaines : 4 d'entraînement, 1 de test. 
 | 9 | Automne | image 17, 11/10 | image 18, 25/10 |
 | 10 | Automne | image 19, 15/11 | image 20, 29/11 |
 
+Les images impaires, à partir de la 3, s'affichent en fait dès la fin du test, dans la semaine qui précède la date du tableau : prévoir chaque image une semaine plus tôt.
+
 L'hiver revient le 20/12/2027.
 
 ## Hiver : images 2, 3 et 4
@@ -78,7 +80,7 @@ Commence par l'étape 2, puis attends que j'écrive « suivante ».
 
 Joindre les images 1 et 4, qui montrent le départ et l'état actuel. L'arbre de gauche est un érable : ses fleurs sont minuscules. Les fleurs roses du printemps sont donc sur des cerisiers, derrière le mur.
 
-**Les étapes 5 et 6 sont faites, posées sur la branche `v2` le 27/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
+**Les étapes 5, 6 et 7 sont faites, posées sur la branche `v2` les 27 et 28/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
 
 ### Étape 6, à coller avec l'image 5
 
@@ -98,7 +100,7 @@ Demander d'abord une maquette à Claude. Gemini recopie très fidèlement les co
 
 ### Étape 7
 
-La première maquette (épaules élargies et taille resserrée, vides remplis d'aplats) a donné les bonnes épaules, mais Gemini a rempli les vides en élargissant la taille. La deuxième part de cette image : taille resserrée de 12 à 13 %, et vrai mur prolongé dans les vides.
+La première maquette (épaules élargies et taille resserrée, vides remplis d'aplats) a donné les bonnes épaules, mais Gemini a rempli les vides en élargissant la taille. La deuxième part de cette image : taille resserrée de 12 à 13 %, et vrai mur prolongé dans les vides. Gemini en a gardé la moitié environ (taille 5 à 7 % plus fine que sur l'image 6) : pour l'étape 9, exagérer la maquette d'autant.
 
 **1. Avec la deuxième maquette seule** :
 
@@ -117,11 +119,21 @@ Tout le reste est identique : visage, coiffure, ruban, épaules, bras, tenue, ke
 
 ```
 Parfait, garde exactement ce corps, cette tenue et cette kettlebell. Ne change que trois choses :
-- Visage : calme et sûr, sans aucune goutte de sueur, ni sur le visage ni sur le cou.
+- Visage : calme et sûr, sans aucune goutte de sueur, ni sur le visage, ni sur le cou, ni sur la poitrine.
 - Les arbres derrière le mur sont des cerisiers en pleine fleur, rose très pâle, avec de grosses masses de fleurs.
 - Les feuilles vert tendre de l'érable, en haut à gauche, sont plus nombreuses.
 
 Tout le reste est identique : style, cadrage, cour, équipements, couleur du ciel.
+```
+
+### Étape 8, à coller avec l'image 7
+
+```
+Cette image est l'étape 7 d'une série d'illustrations. Crée l'étape 8 en partant d'elle. Garde exactement le même corps, la même tenue, la même kettlebell, le même visage, la même coiffure avec son ruban rouge, le même cadrage et le même style à l'encre sur papier crème. Ne change que ceci :
+- Nouvel équipement : un makiwara, une planche de frappe japonaise en bois, étroite et verticale, plantée dans le sol. Le haut est entouré de corde de paille. Il est tout à droite de l'image, entre le poteau droit du portique et le bord de l'image, devant le mur, derrière le cercle de corde. Son sommet arrive à la hauteur de la corde à sauter accrochée au poteau. On le voit en entier et il ne cache rien du portique.
+- Visage : en sueur, regard déterminé.
+- Cerisiers derrière le mur : toujours en fleur. Quelques pétales roses volent au vent et sont tombés sur le sol. Aucun pétale devant le visage.
+- Ciel : fin de journée, un léger lavis orangé en bas, derrière les arbres. Le haut reste couleur papier.
 ```
 
 ### Script complet
