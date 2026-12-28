@@ -197,19 +197,17 @@ Cette image est l'étape 9 d'une série d'illustrations. Crée l'étape 10 en pa
 - Lumière : claire, de fin de printemps. Les feuillages restent verts et denses, le ciel reste couleur papier.
 ```
 
-**Deuxième version, demandée par José le 28/12.** Les barres sont hautes et prolongent le portique, dans son alignement : son poteau droit porte un bout de la barre avant. Le râtelier passe sous les anneaux. À coller avec le deuxième croquis préparé par Claude, seul :
+**Version demandée par José le 28/12.** Deux barres en fer, hautes, au même niveau, dans l'alignement du portique : son poteau droit porte un bout de la barre avant. Les nouveaux poteaux sont en bois massif, comme ceux du portique. Le râtelier passe sous les anneaux. Un premier essai a échoué parce que le croquis trichait sur la perspective : poteaux maigres, tout en bois, barre du fond trop haute. À coller avec le troisième croquis préparé par Claude, seul :
 
 ```
-Cette image est presque finie. Deux éléments ont été posés grossièrement, à droite de l'homme. Redessine-les au propre, exactement à la même place et à la même taille, dans le style du reste : trait à l'encre noire, hachures fines, lavis légers, papier crème.
+Cette image est presque finie. Des barres parallèles ont été posées à droite du portique, à titre de croquis. Redessine-les au propre, dans le style du reste : trait à l'encre noire, hachures fines, lavis légers, papier crème. La perspective du croquis est exacte : ne déplace, n'incline et n'amincis rien.
 
-- Barres parallèles hautes : deux barres rondes en bois, parallèles entre elles, qui prolongent le portique vers la droite, dans le même alignement que sa poutre. Même bois sombre et veiné que le portique.
-  - Barre avant : son bout gauche est fixé dans le poteau droit du portique, par un assemblage en bois. Son bout droit est porté par un seul poteau, planté devant la corde du cercle.
-  - Barre du fond : juste derrière la première, portée par deux poteaux, plantés derrière la corde du cercle.
-  - Trois nouveaux poteaux en tout, pas un de plus, avec un peu d'herbe au pied.
-- Râtelier de kettlebells, sous les anneaux, entre les deux poteaux du portique : il garde sa forme et ses trois kettlebells. Ajoute son ombre au sol.
-- Le mur, les pierres et l'herbe sont continus derrière ces deux éléments, sans trace de collage.
+- Deux barres en fer sombre, rondes et lisses, à la même hauteur et parallèles entre elles. Elles suivent la même ligne de fuite que la poutre du portique.
+- Barre avant : elle part du poteau droit du portique, où elle est fixée par une platine en fer, et finit dans un poteau en bois. Elle ne dépasse pas de l'autre côté du poteau du portique.
+- Barre du fond : elle part d'un poteau en bois et continue hors du cadre, à droite.
+- Deux nouveaux poteaux, pas un de plus. Ils sont de même nature que les poteaux du portique : poutres carrées et massives, même bois sombre et veiné, une face dans l'ombre et une face éclairée. Ajoute l'herbe à leur pied et leur ombre au sol, vers la gauche, comme celle du portique.
 
-Tout le reste est identique : homme, visage, tenue, kettlebell dans sa main, portique, anneaux, corde à sauter, sac de frappe, cour, cadrage.
+Tout le reste est identique : homme, visage, tenue, kettlebell dans sa main, portique, anneaux, corde à sauter, râtelier et ses trois kettlebells, sac de frappe, cour, cadrage.
 ```
 
 ### Script complet
@@ -264,7 +262,7 @@ DEUX SORTES D'ÉTAPES
 - Cour : les cerisiers n'ont plus de fleurs, tous les feuillages sont verts et denses. Il vient de pleuvoir : sol mouillé, quelques flaques.
 
 ÉTAPE 10
-- Nouvel équipement : deux barres parallèles hautes, en bois, qui prolongent le portique vers la droite, dans son alignement. Le poteau droit du portique porte un bout de la barre avant ; trois nouveaux poteaux portent le reste. Le râtelier de kettlebells passe sous les anneaux, entre les deux poteaux du portique, et y reste ensuite.
+- Nouvel équipement : deux barres parallèles hautes, en fer sombre, au même niveau, qui prolongent le portique vers la droite, dans son alignement. Le poteau droit du portique porte un bout de la barre avant. Les nouveaux poteaux sont des poutres carrées, du même bois que le portique. La barre du fond sort du cadre à droite. Le râtelier de kettlebells passe sous les anneaux, entre les deux poteaux du portique, et y reste ensuite.
 - Cour : sol sec, herbe verte autour du cercle, lumière claire de fin de printemps.
 
 INTERDIT
