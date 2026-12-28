@@ -4,8 +4,8 @@
 
 - **B1 et la refonte « La cour » sont fusionnés dans `main`** le 27/12, avec l'accord de José : programme A/B, progression à valider, minuteur, routine du réveil, sauvegarde, et maintenant six quêtes, avatar, expérience, forces et test de cycle, en deux onglets. Voir `docs/SPEC.md`.
 - **Deuxième fusion le 27/12**, avec l'accord de José : style « japonais moderne » avec le fond de José, Séance en une colonne à gauche pour voir ce fond, les quatre images d'hiver, et deux corrections (la case qui effaçait les répétitions ; la tête coupée sur l'écran « Nouvelle étape » après un test).
-- **Images** : étapes 1 à 4 en ligne. **Étapes 5, 6 et 7 sur la branche `v2`, pas encore en ligne** : la 5 sert dès la fin du deuxième test, donc à partir du 08/03/2027 ; `v2/` n'est pas reconstruit. Les suivantes viennent de José, avec `docs/avatar-script-gemini.md`.
-- **En ligne** (`main`) : cette version sous `/v2/`, et la v1 à la racine, intacte. La branche `v2` a en plus les images 5, 6 et 7.
+- **Images** : étapes 1 à 4 en ligne. **Étapes 5 à 8 sur la branche `v2`, pas encore en ligne** : la 5 sert dès la fin du deuxième test, donc à partir du 08/03/2027 ; `v2/` n'est pas reconstruit. Les suivantes viennent de José, avec `docs/avatar-script-gemini.md`.
+- **En ligne** (`main`) : cette version sous `/v2/`, et la v1 à la racine, intacte. La branche `v2` a en plus les images 5 à 8, et le fond jusqu'en bas sur l'écran « Nouvelle étape ».
 - **Vérifié** : 81 tests ; dans le navigateur, parcours complet du 31/12 au 08/02, jeu, minuteur, réveil, écran de 360 px, hors ligne, et remplacement de la version d'octobre et de la version en ligne, déjà installées, sans perte de leurs saisies.
 - **Pas vérifié** : rien n'a encore tourné sur le Pixel (son du minuteur écran éteint, téléchargement du fichier, lisibilité en plein soleil).
 
@@ -23,7 +23,7 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 ## Ajouter une image
 
 1. Vérifier l'image : 1024 × 1024, même cadrage que l'image 1, corps différent de l'étape d'avant.
-2. La convertir en webp (qualité 80), la nommer `app/src/ui/avatar/etape-08.webp`.
+2. La convertir en webp (qualité 80), la nommer `app/src/ui/avatar/etape-09.webp`.
 3. Repérer ses nouveautés : champ `vues` de l'étape dans `app/src/data/jeu.ts`.
 4. Contrôles, build, accord de José.
 
@@ -34,5 +34,5 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 **À faire par José**
 
 - Fond de page : le dessin de José du 27/12 est posé (`app/src/ui/cite.webp`, 756 × 1344). S'il a une version plus grande, la mettre à la place. Script et schémas : `docs/fond-script-gemini.md`.
-- Images du printemps avec Gemini, 8 à 10 (messages dans `docs/avatar-script-gemini.md`) : la 8 avant le 03/05, la 9 avant le 17/05 (semaine du quatrième test). Pour la 9, Claude prépare une maquette à partir de l'image 8. L'été et l'automne restent à détailler.
+- Images du printemps avec Gemini, 9 et 10 (messages dans `docs/avatar-script-gemini.md`) : la 9 avant le 17/05 (semaine du quatrième test), la 10 avant le 07/06. La maquette de la 9 a été envoyée à José le 28/12. L'été et l'automne restent à détailler.
 - Retenter de passer la branche par défaut du dépôt de `Mainold` à `main` (refus de GitHub le 08/10, cause inconnue).

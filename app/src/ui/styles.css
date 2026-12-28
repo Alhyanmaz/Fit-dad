@@ -83,6 +83,11 @@ body::before {
   background: url('./cite.webp') right top / cover no-repeat;
 }
 
+/* Écran sans menu (« Nouvelle étape ») : elle descend jusqu'en bas. */
+body:not(:has(.nav-bas))::before {
+  height: 100lvh;
+}
+
 button,
 input,
 select,

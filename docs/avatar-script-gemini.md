@@ -80,7 +80,7 @@ Commence par l'étape 2, puis attends que j'écrive « suivante ».
 
 Joindre les images 1 et 4, qui montrent le départ et l'état actuel. L'arbre de gauche est un érable : ses fleurs sont minuscules. Les fleurs roses du printemps sont donc sur des cerisiers, derrière le mur.
 
-**Les étapes 5, 6 et 7 sont faites, posées sur la branche `v2` les 27 et 28/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
+**Les étapes 5 à 8 sont faites, posées sur la branche `v2` les 27 et 28/12/2026.** Pour la suite, une image à la fois, chacune dans une nouvelle conversation, en joignant seulement la dernière image réussie : c'est ce qui a marché. Le script complet, plus bas, reste la référence de ce que chaque étape doit montrer.
 
 ### Étape 6, à coller avec l'image 5
 
@@ -134,6 +134,36 @@ Cette image est l'étape 7 d'une série d'illustrations. Crée l'étape 8 en par
 - Visage : en sueur, regard déterminé.
 - Cerisiers derrière le mur : toujours en fleur. Quelques pétales roses volent au vent et sont tombés sur le sol. Aucun pétale devant le visage.
 - Ciel : fin de journée, un léger lavis orangé en bas, derrière les arbres. Le haut reste couleur papier.
+```
+
+### Étape 9
+
+Maquette : image 7 (sans sueur ni pétales) avec le râtelier de l'image 8, taille resserrée de 13 à 17 %, bras épaissis, manches remplacées par de la peau coloriée grossièrement.
+
+**1. Avec la maquette seule** :
+
+```
+Cette image est presque finie. L'homme ne porte plus de manches : ses épaules et le haut de ses bras ont été coloriés grossièrement. Redessine-la au propre, dans exactement le même style : trait à l'encre noire, hachures fines, lavis légers, papier crème.
+
+- Ne déplace aucun contour. La taille est volontairement étroite, les épaules et les bras volontairement épais, et le mur doit rester visible entre le corps et chaque bras. N'élargis ni le kimono, ni la ceinture, ni le pantalon.
+- Épaules et haut des bras : nus, même peau que les avant-bras. Dessine les muscles à l'encre et aux hachures, fermes et crédibles, sans caricature.
+- Kimono : le même bleu nuit, sans manches, avec un bord net autour de chaque épaule.
+- Le ventre est plat et la poitrine pleine : enlève les ombres rondes du kimono au niveau du ventre.
+- Repasse d'un trait d'encre net le bord du kimono, de la ceinture et du pantalon, et redessine proprement les pierres du mur de chaque côté de la taille.
+
+Tout le reste est identique : visage, coiffure, ruban, bandages, kettlebell, sac de frappe, râtelier, cour, équipements, cadrage.
+```
+
+**2. Quand le corps est bon :**
+
+```
+Parfait, garde exactement ce corps, ce visage et cette tenue sans manches. Ne change que ceci :
+- Kettlebell dans sa main : un quart plus grosse. La main et le bras ne bougent pas, la boule grossit vers le bas et vers l'extérieur. Celles du râtelier ne changent pas.
+- Arbres derrière le mur : plus aucune fleur, plus aucun rose. Leur feuillage est vert et dense.
+- Érable, en haut à gauche : feuillage vert, dense.
+- Sol : il vient de pleuvoir. La terre est mouillée, plus foncée, avec quelques petites flaques. Il ne pleut plus.
+
+Tout le reste est identique : style, cadrage, cour, équipements, ciel couleur papier.
 ```
 
 ### Script complet
