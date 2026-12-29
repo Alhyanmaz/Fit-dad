@@ -10,7 +10,7 @@ Coder à partir de `main`, pas de `v2` : `v2` contient des images que José ne v
 | --- | --- |
 | Où cocher | Dans l'onglet « Blessures » seulement. La Séance ne reçoit aucun exercice de soin |
 | Expérience | 0 XP pour tous les soins |
-| Fin | Bouton « Guérie », touché par José. Le 14/02/2027 (pied) devient une date de bilan, sans effet automatique |
+| Fin | Bouton « Guérie », touché par José. Aucune date de fin, et pas de ligne de bilan pour le pied |
 | Vie privée | Dépôt public : le code et les notes ne citent que des zones. Nom, côté, date et avis reçu se tapent sur le téléphone |
 | Pied | Deux exercices par jour, en alternance A et B |
 | Exercices de pied à nommer (`pied_1`, `pied_2`) | Retirés du soir, remplacés par les quatre ci-dessous |
@@ -21,17 +21,20 @@ Coder à partir de `main`, pas de `v2` : `v2` contient des images que José ne v
 
 ## Fiches de départ
 
-| Fiche | Exercice | Dosage | Saisie |
-| --- | --- | --- | --- |
-| Pied et cheville, jour A | Extension de mollet | 3 × 8-15, descente en 3 s ; série 2 genou fléchi | Reps par série, pied gauche et pied droit |
-| | Éversion à l'élastique | 3 × 12-20, retour en 3 s | Pareil |
-| Pied et cheville, jour B | Inversion à l'élastique : le mouvement « adduction du pied » de la note | 3 × 12-20, retour en 3 s | Pareil |
-| | Tibialis raise | 3 × 8-15 | Reps par série ; par pied au dernier niveau |
-| Poignet | Pouce écarté | 5 à 10 reps, tenue 2 à 3 s, trois passages par jour | Trois cases |
-| | Pouce contre index, dès le 11/01/2027 | 5 × 20 s / 60 s | Case, avec minuteur |
-| Cou et épaules | Chin tuck | 2 × 10, tenue de 5 s | Reps par série |
-| | Doorway stretch | 2 × 30 s | Secondes par série, avec minuteur |
+Noms vérifiés en ligne le 29/12/2026, à la demande de José : le nom français explicite, puis le nom anglais courant, en petit. Séries et reps toujours écrites en toutes lettres.
 
+| Fiche | Exercice | Nom anglais | Dosage | Saisie |
+| --- | --- | --- | --- | --- |
+| Pied et cheville, jour A | Extension des mollets | calf raise | 3 séries × 8 à 15 reps, descente en 3 s ; série 2 genou fléchi | Reps par série ; par pied dès le niveau « un pied » |
+| | Éversion de cheville à l'élastique | banded ankle eversion | 3 séries × 12 à 20 reps, retour en 3 s | Reps par série, pied gauche et pied droit |
+| Pied et cheville, jour B | Adduction du pied à l'élastique | banded foot adduction | 3 séries × 12 à 20 reps, retour en 3 s | Pareil |
+| | Relevé tibial | tibialis raise | 3 séries × 8 à 15 reps | Reps par série ; par pied au dernier niveau |
+| Poignet | Extension du pouce, descente lente | eccentric thumb extension | 3 séries × 5 à 10 reps, tenue 2 à 3 s ; une série par passage : matin, midi, soir | Trois cases |
+| | Extension isométrique du pouce, dès le premier jour | isometric thumb extension | 1 série × 5 reps de 20 s, 60 s de repos entre les reps | Case, avec minuteur |
+| Cou et épaules | Rétraction cervicale | chin tuck | 2 séries × 10 reps, tenue de 5 s | Reps par série |
+| | Étirement des pectoraux dans une porte | doorway stretch | 2 séries × 30 s | Secondes par série, avec minuteur |
+
+- « Inversion », dans la demande de José, est ici l'adduction du pied : il a choisi le mouvement de la note (pied à plat, talon pivot), que les sources nomment ainsi.
 - Consignes : celles des trois notes. Niveaux du mollet : ceux de la note.
 - Niveaux du tibialis raise, repris d'octobre [Interprétation] : dos au mur ; pieds plus loin du mur ; descente en 3 s ; un pied à la fois.
 - Progression : la règle de B1, pour le pied seulement, sur la plus petite valeur des deux pieds. Dosage fixe pour le poignet et le cou, sans « Haut du dernier niveau atteint. »
@@ -42,8 +45,18 @@ Coder à partir de `main`, pas de `v2` : `v2` contient des images que José ne v
 - Un petit chiffre sur l'onglet : les exercices de soin qui restent aujourd'hui. Pas de notification.
 - « Guérie » range la fiche dans une liste repliée ; José peut la rouvrir. Les jours déjà notés restent.
 - Les soins sont faisables tous les jours, jour off compris, et à n'importe quelle heure. La règle « pas de musculation le soir » reste donc inchangée.
-- Le bilan du 14/02 est une ligne de texte dans la fiche, pas une alerte.
 - Ni score de douleur ni consigne d'arrêt (règle 6).
+
+## Noms à corriger dans la Séance, à confirmer par José
+
+| Nom actuel | Nom proposé | Raison |
+| --- | --- | --- |
+| Hang knee raise | Hanging knee raise | Nom courant |
+| Hang (deux bras) | Dead hang | Nom courant de la suspension passive |
+| Suitcase marche sur place | Suitcase march | Nom courant de la version sur place |
+| Tuck hang L-sit | Tuck L-sit | Aux barres parallèles, c'est un appui, pas une suspension |
+
+Seul le nom affiché change : ni l'identifiant, ni le dosage, ni les saisies.
 
 ## Points d'attention dans le code
 
@@ -56,7 +69,7 @@ Coder à partir de `main`, pas de `v2` : `v2` contient des images que José ne v
 ## Fini quand
 
 - les trois fiches s'affichent les jours A, B et off, avec les bons exercices ;
-- « Pouce contre index » est absent le 10/01/2027 et présent le 11/01/2027 ;
+- les deux exercices du poignet sont là dès le premier jour ;
 - une hausse est proposée après 3 séances en haut de la fourchette, pas après 2 ;
 - « Guérie », puis « Rouvrir », ne perdent aucune saisie ;
 - l'expérience d'un jour est la même avec et sans soins ;
