@@ -30,9 +30,7 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 ## Questions ouvertes
 
 1. Choix de Claude à confirmer : listes dans `docs/decisions.md`, 26/12 et 27/12/2026.
-2. Bloc « Pied et cheville » du soir, à coder : `docs/note-pied-cheville.md` (29/12/2026, branche `v2`). Régler d'abord les écarts listés dans la note.
-3. Bloc « Poignet » temporaire du midi, à coder : `docs/note-poignet.md` (29/12/2026, branche `v2`).
-4. Chin tuck et doorway stretch, à ajouter à la fin du soir, à coder : `docs/note-chin-tuck-doorway.md` (29/12/2026, branche `v2`).
+2. Onglet « Blessures », à coder : `docs/note-blessures.md` (29/12/2026, branche `v2`), qui réunit les notes `note-pied-cheville.md`, `note-poignet.md` et `note-chin-tuck-doorway.md` et prime sur elles. Décisions de José prises ; il reste à valider l'ensemble avant de coder.
 
 **À faire par José**
 

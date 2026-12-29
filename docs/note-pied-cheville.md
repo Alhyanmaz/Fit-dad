@@ -1,5 +1,7 @@
 # Note pour Claude Code : bloc « Pied et cheville » du soir
 
+> Complétée le 29/12/2026 par [l'onglet « Blessures »](note-blessures.md), qui prime en cas d'écart.
+
 29/12/2026, demande de José. **À coder, rien n'est encore fait.** Cette note remplace la ligne « Deux exercices de pied » de la [note B1](b1-note-de-cadrage.md) et prime sur elle pour ce seul point.
 
 ## Période et fréquence

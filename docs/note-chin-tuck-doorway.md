@@ -1,5 +1,7 @@
 # Note du 29/12/2026 : deux exercices de plus le soir
 
+> Complétée le 29/12/2026 par [l'onglet « Blessures »](note-blessures.md), qui prime en cas d'écart.
+
 Demande de José, **à coder**. Elle complète la [note de cadrage B1](b1-note-de-cadrage.md) et prime sur elle pour ces deux exercices. Rien n'est encore fait dans l'appli.
 
 Coder à partir de `main`, pas de `v2` : `v2` contient des images que José ne veut pas encore en ligne.

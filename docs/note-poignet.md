@@ -1,5 +1,7 @@
 # Note pour Claude Code — bloc « Poignet » temporaire (29/12/2026)
 
+> Complétée le 29/12/2026 par [l'onglet « Blessures »](note-blessures.md), qui prime en cas d'écart.
+
 Demande de José. À coder dans une session dédiée. Partir de `main`, pas de `v2` : `v2` contient des images que José ne veut pas encore en ligne.
 
 ## Objectif
@@ -13,7 +15,7 @@ Ajouter une quête temporaire « Poignet », au midi, visible tous les jours, jo
   "id": "poignet",
   "nom": "Poignet",
   "duree_min": 3,
-  "consigne": "Trois passages dans la journée, espacés. Poignet droit, geste lent.",
+  "consigne": "Trois passages dans la journée, espacés. Geste lent.",
   "jour_off": true,
   "exercices": ["pouce_1", "pouce_2", "pouce_3"]
 },
