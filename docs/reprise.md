@@ -30,6 +30,7 @@ Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le
 ## Questions ouvertes
 
 1. Choix de Claude à confirmer : listes dans `docs/decisions.md`, 26/12 et 27/12/2026.
+2. Bloc « Pied et cheville » du soir, à coder : `docs/note-pied-cheville.md` (29/12/2026, branche `v2`). Régler d'abord les écarts listés dans la note.
 
 **À faire par José**
 
