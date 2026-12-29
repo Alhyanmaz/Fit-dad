@@ -17,23 +17,27 @@ Coder à partir de `main`, pas de `v2` : `v2` contient des images que José ne v
 | Alternance | La même lettre que la Séance du jour |
 | Bandes | Trois crans, que José renomme sur le téléphone |
 | Matin | Aucun changement, corde et burpees compris |
+| Noms | Arbitrés par José le 29/12/2026, un par un : tableaux ci-dessous |
+| Autre langue sous le nom | Nulle part : un seul nom affiché |
 | Autres blessures | José peut en ajouter une : zone, nom, deux exercices avec leur dosage, en cases à cocher |
 
 ## Fiches de départ
 
-Noms vérifiés en ligne le 29/12/2026, à la demande de José : le nom français explicite, puis le nom anglais courant, en petit. Séries et reps toujours écrites en toutes lettres.
+Noms choisis par José le 29/12/2026. Séries et reps toujours écrites en toutes lettres.
 
-| Fiche | Exercice | Nom anglais | Dosage | Saisie |
-| --- | --- | --- | --- | --- |
-| Pied et cheville, jour A | Extension des mollets | calf raise | 3 séries × 8 à 15 reps, descente en 3 s ; série 2 genou fléchi | Reps par série ; par pied dès le niveau « un pied » |
-| | Éversion de cheville à l'élastique | banded ankle eversion | 3 séries × 12 à 20 reps, retour en 3 s | Reps par série, pied gauche et pied droit |
-| Pied et cheville, jour B | Adduction du pied à l'élastique | banded foot adduction | 3 séries × 12 à 20 reps, retour en 3 s | Pareil |
-| | Relevé tibial | tibialis raise | 3 séries × 8 à 15 reps | Reps par série ; par pied au dernier niveau |
-| Poignet | Extension du pouce, descente lente | eccentric thumb extension | 3 séries × 5 à 10 reps, tenue 2 à 3 s ; une série par passage : matin, midi, soir | Trois cases |
-| | Extension isométrique du pouce, dès le premier jour | isometric thumb extension | 1 série × 5 reps de 20 s, 60 s de repos entre les reps | Case, avec minuteur |
-| Cou et épaules | Rétraction cervicale | chin tuck | 2 séries × 10 reps, tenue de 5 s | Reps par série |
-| | Étirement des pectoraux dans une porte | doorway stretch | 2 séries × 30 s | Secondes par série, avec minuteur |
+| Fiche | Exercice | Dosage | Saisie |
+| --- | --- | --- | --- |
+| Pied et cheville, jour A | Extension des mollets | 3 séries × 8 à 15 reps, descente en 3 s ; série 2 genou fléchi | Reps par série ; par pied dès le niveau « un pied » |
+| | Éversion de cheville à l'élastique | 3 séries × 12 à 20 reps, retour en 3 s | Reps par série, pied gauche et pied droit |
+| Pied et cheville, jour B | Adduction du pied à l'élastique | 3 séries × 12 à 20 reps, retour en 3 s | Pareil |
+| | Relevé tibial | 3 séries × 8 à 15 reps | Reps par série ; par pied au dernier niveau |
+| Poignet | Extension du pouce (étirement) | 3 séries × 5 à 10 reps, tenue 2 à 3 s ; une série par passage : matin, midi, soir | Trois cases |
+| | Extension isométrique du pouce, dès le premier jour | 1 série × 5 reps de 20 s, 60 s de repos entre les reps | Case, avec minuteur |
+| Cou et épaules | Rétraction cervicale | 2 séries × 10 reps, tenue de 5 s | Reps par série |
+| | Étirement pectoraux | 2 séries × 30 s | Secondes par série, avec minuteur |
 
+- « Extension du pouce (étirement) » : le geste reste celui de la note, montée accompagnée puis descente lente. La consigne le rappelle, parce que le nom ne le dit pas.
+- « Étirement pectoraux » : l'encadrement de porte reste dans la consigne.
 - « Inversion », dans la demande de José, est ici l'adduction du pied : il a choisi le mouvement de la note (pied à plat, talon pivot), que les sources nomment ainsi.
 - Consignes : celles des trois notes. Niveaux du mollet : ceux de la note.
 - Niveaux du tibialis raise, repris d'octobre [Interprétation] : dos au mur ; pieds plus loin du mur ; descente en 3 s ; un pied à la fois.
@@ -47,14 +51,20 @@ Noms vérifiés en ligne le 29/12/2026, à la demande de José : le nom françai
 - Les soins sont faisables tous les jours, jour off compris, et à n'importe quelle heure. La règle « pas de musculation le soir » reste donc inchangée.
 - Ni score de douleur ni consigne d'arrêt (règle 6).
 
-## Noms à corriger dans la Séance, à confirmer par José
+## Noms à changer dans la Séance, décidés par José
 
-| Nom actuel | Nom proposé | Raison |
+| Nom actuel | Nom choisi | Où |
 | --- | --- | --- |
-| Hang knee raise | Hanging knee raise | Nom courant |
-| Hang (deux bras) | Dead hang | Nom courant de la suspension passive |
-| Suitcase marche sur place | Suitcase march | Nom courant de la version sur place |
-| Tuck hang L-sit | Tuck L-sit | Aux barres parallèles, c'est un appui, pas une suspension |
+| Corde | Corde à sauter | `corde` |
+| Flow rope | Rope flow | `flow_rope` |
+| Suitcase marche sur place | Suitcase march | `suitcase` |
+| Tuck hang L-sit | Hang tuck L-sit | `l_sit` |
+| Hang knee raise | Hanging knee raise | `hang_knee_raise` |
+| Hang | Dead hang | `hang` |
+| Reverse table top | Reverse tabletop | `reverse_table_top` |
+| Shadow sans sauts | Shadowboxing | `shadow` |
+
+Les autres noms de la Séance ne changent pas. « Sans sauts » passe du nom à la consigne du shadow : la règle du programme reste [Interprétation].
 
 Seul le nom affiché change : ni l'identifiant, ni le dosage, ni les saisies.
 
