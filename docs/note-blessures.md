@@ -31,12 +31,12 @@ Noms choisis par José le 29/12/2026. Séries et reps toujours écrites en toute
 | | Éversion de cheville à l'élastique | 3 séries × 12 à 20 reps, retour en 3 s | Reps par série, pied gauche et pied droit |
 | Pied et cheville, jour B | Adduction du pied à l'élastique | 3 séries × 12 à 20 reps, retour en 3 s | Pareil |
 | | Relevé tibial | 3 séries × 8 à 15 reps | Reps par série ; par pied au dernier niveau |
-| Poignet | Extension du pouce (étirement) | 3 séries × 5 à 10 reps, tenue 2 à 3 s ; une série par passage : matin, midi, soir | Trois cases |
-| | Extension isométrique du pouce, dès le premier jour | 1 série × 5 reps de 20 s, 60 s de repos entre les reps | Case, avec minuteur |
+| Poignet | Extension isométrique du pouce, dès le premier jour | 1 série × 5 reps de 20 s, 60 s de repos entre les reps | Case, avec minuteur |
+| | Inclinaison radiale du poignet, dès le premier jour | 2 séries × 10 reps lentes, sans charge | Case |
 | Cou et épaules | Rétraction cervicale | 2 séries × 10 reps, tenue de 5 s | Reps par série |
 | | Étirement pectoraux | 2 séries × 30 s | Secondes par série, avec minuteur |
 
-- « Extension du pouce (étirement) » : le geste reste celui de la note, montée accompagnée puis descente lente. La consigne le rappelle, parce que le nom ne le dit pas.
+- Poignet, mis à jour le 30/12/2026 à la demande de José : « Inclinaison radiale du poignet » remplace « Extension du pouce (étirement) ». Les deux exercices se font une fois par jour. Nom proposé par Claude, à confirmer par José.
 - « Étirement pectoraux » : l'encadrement de porte reste dans la consigne.
 - « Inversion », dans la demande de José, est ici l'adduction du pied : il a choisi le mouvement de la note (pied à plat, talon pivot), que les sources nomment ainsi.
 - Consignes : celles des trois notes. Niveaux du mollet : ceux de la note.

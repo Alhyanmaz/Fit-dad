@@ -1,6 +1,8 @@
 # Note pour Claude Code — bloc « Poignet » temporaire (29/12/2026)
 
 > Complétée le 29/12/2026 par [l'onglet « Blessures »](note-blessures.md), qui prime en cas d'écart.
+>
+> Exercices mis à jour le 30/12/2026 à la demande de José : deux exercices, une fois par jour chacun, dès le premier jour. Les trois passages « Pouce écarté » sont retirés.
 
 Demande de José. À coder dans une session dédiée. Partir de `main`, pas de `v2` : `v2` contient des images que José ne veut pas encore en ligne.
 
@@ -14,38 +16,28 @@ Ajouter une quête temporaire « Poignet », au midi, visible tous les jours, jo
 {
   "id": "poignet",
   "nom": "Poignet",
-  "duree_min": 3,
-  "consigne": "Trois passages dans la journée, espacés. Geste lent.",
+  "duree_min": 8,
+  "consigne": "Une fois par jour. Geste lent.",
   "jour_off": true,
-  "exercices": ["pouce_1", "pouce_2", "pouce_3"]
-},
-{
-  "id": "poignet_iso",
-  "nom": "Poignet, tenue",
-  "duree_min": 6,
-  "jour_off": true,
-  "des": "2027-01-11",
-  "exercices": ["pouce_iso"]
+  "exercices": ["pouce_iso", "poignet_inclinaison"]
 }
 ```
 
 ## 2. `data/programme.json`, « exercices »
 
 ```json
-"pouce_1": {
-  "nom": "Pouce écarté, passage 1",
-  "saisie": "fait",
-  "detail": "5 à 10 reps, tenue 2 à 3 s",
-  "note": "Main sur la tranche, pouce en haut. L'autre main accompagne la montée, puis descente lente."
-},
-"pouce_2": { "nom": "Pouce écarté, passage 2", "saisie": "fait", "detail": "5 à 10 reps, tenue 2 à 3 s" },
-"pouce_3": { "nom": "Pouce écarté, passage 3", "saisie": "fait", "detail": "5 à 10 reps, tenue 2 à 3 s" },
 "pouce_iso": {
-  "nom": "Pouce contre index",
+  "nom": "Extension isométrique du pouce",
   "saisie": "fait",
   "detail": "5 × 20 s / 60 s",
-  "note": "L'index de l'autre main bloque la première phalange du pouce. Pousser vers le haut à environ 25 % de la force, sans bouger.",
+  "note": "Main sur la tranche, pouce en haut. L'index de l'autre main bloque la première phalange du pouce. Pousser vers le haut sans bouger, à 25 % de la force au plus.",
   "minuteur": { "travail_s": 20, "repos_s": 60, "tours": 5 }
+},
+"poignet_inclinaison": {
+  "nom": "Inclinaison radiale du poignet",
+  "saisie": "fait",
+  "detail": "2 × 10 lentes, sans charge",
+  "note": "Avant-bras posé sur la tranche, main dans le vide, pouce relâché contre l'index. Monter puis descendre la main lentement, sans aller en bout de course. Variante : l'autre main bloque côté index, pousser vers le haut sans bouger, 5 × 20 s."
 }
 ```
 
@@ -56,7 +48,7 @@ Ajouter une quête temporaire « Poignet », au midi, visible tous les jours, jo
   id: 'poignet',
   nom: 'Poignet',
   moment: 'midi',
-  categories: ['poignet', 'poignet_iso'],
+  categories: ['poignet'],
   xp: 0,
 },
 ```
@@ -65,12 +57,12 @@ Ajouter une quête temporaire « Poignet », au midi, visible tous les jours, jo
 
 ## 4. Tests
 
-Essai du 29/12 sur une copie de `v2` : programme accepté, 79 tests sur 81 passent. Les deux autres sont à mettre à jour :
+Essai du 30/12 sur une copie de `v2` : programme accepté, 79 tests sur 81 passent. Les deux autres sont à mettre à jour :
 
 - `jeu.test.ts` : sept quêtes un jour de séance, cinq un jour off.
 - `seance.test.ts` : « poignet » reste le jour off.
 
-À ajouter : « poignet_iso » absent le 10/01/2027, présent le 11/01/2027.
+À ajouter : les deux exercices sont présents dès le premier jour.
 
 ## 5. Documents
 
