@@ -1166,7 +1166,7 @@ input::placeholder {
   bottom: 0;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr 1.25fr;
+  grid-template-columns: 1fr 1fr 1.5fr;
   height: calc(var(--hauteur-nav) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--nuit);

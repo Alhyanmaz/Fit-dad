@@ -165,11 +165,15 @@ export function Exercice({
       qualite: auHaut(ex, complete) ? complete.qualite : null,
     });
   };
-  /** Un appui sur la case valide les valeurs affichées ; un second retire la coche. */
-  const cocher = () =>
-    saisie?.fait
-      ? surSaisie(decocher(saisie, cibles))
-      : enregistrer({ valeurs: depart.valeurs.map((v, i) => v ?? cibles.valeurs[i] ?? null) });
+  /**
+   * Un appui sur la case valide les valeurs affichées, sauf si celles de José suffisent déjà (un
+   * seul pied travaillé) ; un second retire la coche.
+   */
+  const cocher = () => {
+    if (saisie?.fait) return surSaisie(decocher(saisie, cibles));
+    if (seriesFaites(ex, niveau, depart.valeurs)) return enregistrer({});
+    enregistrer({ valeurs: depart.valeurs.map((v, i) => v ?? cibles.valeurs[i] ?? null) });
+  };
 
   const choisirNiveau = (rang: number) => {
     if (saisie)
