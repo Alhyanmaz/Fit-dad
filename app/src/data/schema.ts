@@ -49,6 +49,10 @@ const niveau = z
     charge_kg: entierPositif.optional(),
     /** Une charge par série (swing). */
     charges_kg: z.array(entierPositif).min(1).optional(),
+    /** Une valeur par série et par pied. */
+    par_pied: drapeau,
+    /** Le nom de ce niveau se change sur le téléphone, sous cette clé (bandes élastiques). */
+    cle: identifiant.optional(),
     min: entierPositif,
     max: entierPositif,
     interpretation: drapeau,
@@ -80,7 +84,6 @@ const exercice = z
       .optional(),
     detail: texte.optional(),
     note: texte.optional(),
-    renommable: drapeau,
     /** Mouvements d'une routine, dans l'ordre ; « libre » : en répétitions, sans minuteur. */
     etapes: z
       .array(z.strictObject({ nom: texte, fois: entierPositif, libre: drapeau }))
@@ -141,6 +144,14 @@ const moment = z.strictObject({
   categories: z.array(categorie).min(1),
 });
 
+/** Une zone à soigner et ses exercices, hors de la séance et du jeu (onglet « Blessures »). */
+const soin = z.strictObject({
+  id: identifiant,
+  zone: texte,
+  consigne: texte.optional(),
+  exercices: z.union([z.array(identifiant).min(1), parLettre]),
+});
+
 const programmeBrutSchema = z.strictObject({
   version_schema: z.literal(2),
   meta: z.strictObject({
@@ -167,6 +178,7 @@ const programmeBrutSchema = z.strictObject({
   sauvegarde: z.strictObject({ rappel_jours: entierPositif }),
   minuteur: z.strictObject({ preparation_s: entierPositifOuNul, interpretation: drapeau }),
   moments: z.array(moment).length(3),
+  soins: z.array(soin),
   exercices: z.record(identifiant, exercice),
 });
 
@@ -178,6 +190,15 @@ export const programmeSchema = programmeBrutSchema.superRefine((p, ctx) => {
   const places = { A: new Set<string>(), B: new Set<string>() };
   const categories = new Set<string>();
   let seances = 0;
+  const placer = (ici: (string | number)[], exercices: Categorie['exercices']) => {
+    for (const lettre of LETTRES)
+      for (const id of Array.isArray(exercices) ? exercices : exercices[lettre]) {
+        if (!p.exercices[id]) signaler([...ici, 'exercices'], `exercice inconnu : « ${id} »`);
+        if (places[lettre].has(id))
+          signaler([...ici, 'exercices'], `« ${id} » apparaît deux fois le jour ${lettre}`);
+        places[lettre].add(id);
+      }
+  };
 
   p.moments.forEach((m, i) =>
     m.categories.forEach((c, j) => {
@@ -193,22 +214,15 @@ export const programmeSchema = programmeBrutSchema.superRefine((p, ctx) => {
         signaler([...ici, 'des'], `date avant le début du programme (${p.debut})`);
       if (c.minuteur?.travail_s === 'cible')
         signaler([...ici, 'minuteur'], '« cible » ne vaut que pour un exercice');
-      for (const lettre of LETTRES) {
-        const liste = Array.isArray(c.exercices) ? c.exercices : c.exercices[lettre];
-        for (const id of liste) {
-          if (!p.exercices[id]) signaler([...ici, 'exercices'], `exercice inconnu : « ${id} »`);
-          if (places[lettre].has(id))
-            signaler([...ici, 'exercices'], `« ${id} » apparaît deux fois le jour ${lettre}`);
-          places[lettre].add(id);
-        }
-      }
+      placer(ici, c.exercices);
     }),
   );
+  p.soins.forEach((f, i) => placer(['soins', i], f.exercices));
   if (seances !== 1)
     signaler(['moments'], `une seule catégorie porte « seance » (trouvé : ${seances})`);
   for (const id of Object.keys(p.exercices))
     if (!places.A.has(id) && !places.B.has(id))
-      signaler(['exercices', id], 'exercice cité dans aucune catégorie');
+      signaler(['exercices', id], 'exercice cité nulle part');
 });
 
 export type Programme = z.infer<typeof programmeSchema>;
@@ -217,3 +231,4 @@ export type NiveauDExercice = z.infer<typeof niveau>;
 export type ReglageDeMinuteur = z.infer<typeof minuteur>;
 export type Moment = Programme['moments'][number];
 export type Categorie = Moment['categories'][number];
+export type Soin = Programme['soins'][number];

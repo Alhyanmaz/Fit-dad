@@ -12,7 +12,7 @@
 2. `docs/SPEC.md` : ce que fait l'appli, règles métier, étapes.
 3. `docs/decisions.md` : décisions déjà prises ; ne pas les rouvrir sans raison. Celles d'octobre ne valent plus depuis le 26/12/2026.
 
-Selon la tâche : `docs/b1-note-de-cadrage.md` (le programme ; elle prime), `docs/b1-seance-ab.md` (dosages), `data/programme.json` (mêmes valeurs, structurées), `docs/octobre/` et `legacy/` (archives en lecture seule).
+Selon la tâche : `docs/b1-note-de-cadrage.md` (le programme ; elle prime), `docs/b1-seance-ab.md` (dosages), `docs/note-blessures.md` (onglet « Blessures »), `data/programme.json` (mêmes valeurs, structurées), `docs/octobre/` et `legacy/` (archives en lecture seule).
 
 ## Travailler avec José
 
@@ -68,7 +68,7 @@ Toutes dans `app/` (`cd app`), avec Node 22.12 ou plus récent.
 app/                  code de la v2 : src/data (programme, son schéma zod, et le jeu), src/domain (règles métier, fonctions pures), src/storage (base Dexie), src/ui (écrans, dessins de José, polices) ; config/ (sécurité du build)
 v2/                   build de la v2, servi sous /Fit-dad/v2/ (généré, ne pas éditer à la main)
 data/programme.json   programme structuré
-docs/                 b1-* (programme B1), SPEC, decisions, reprise ; octobre/ (documents et programme d'octobre, archivés)
+docs/                 b1-* (programme B1), note-* (soins, 29/12/2026), SPEC, decisions, reprise ; octobre/ (documents et programme d'octobre, archivés)
 legacy/               lever-tot.html (artefact « Lever tôt ») ; suivi-pied-mollet.jsx (source de l'artefact claude.ai d'origine, sans l'export ni les ajouts de la v1 en ligne)
 .claude/ et scripts/  installation des dépendances au démarrage des sessions cloud
 ```

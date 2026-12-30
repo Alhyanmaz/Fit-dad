@@ -1,5 +1,6 @@
 import type { Exercice, ReglageDeMinuteur } from '../data/schema';
 import { versUtc, type DateIso } from '../domain/dates';
+import { remarquesACopier, type Remarque } from '../domain/remarques';
 import type { Saisie } from '../domain/seance';
 
 /** Libellés affichés à l'écran (sans règle métier). */
@@ -18,6 +19,15 @@ export const dateLongue = (date: DateIso): string =>
 /** « 4 janvier ». */
 export const dateCourte = (date: DateIso): string =>
   enTexte(date, { day: 'numeric', month: 'long' });
+
+/** Les changements souhaités, prêts à coller : une ligne numérotée par remarque. */
+export const texteDesRemarques = (remarques: readonly Remarque[]): string =>
+  [
+    'Changements souhaités dans Fit-dad :\n',
+    ...remarquesACopier(remarques).map(
+      (r, i) => `${i + 1}. ${r.ecran}, ${dateCourte(r.le)} : ${r.texte}`,
+    ),
+  ].join('\n');
 
 /** « 1 séance », « 3 séances ». */
 export const pluriel = (n: number, mot: string): string => `${n} ${mot}${n > 1 ? 's' : ''}`;
@@ -54,12 +64,32 @@ export function dosage(ex: Exercice, niveau: number): string {
     return n.min === n.max ? dureeTexte(n.max) : `${n.min} à ${n.max} s`;
   if (ex.serie === 'Minute') return `${ex.series ?? 1} × ${n.max} reps, une série par minute`;
   const reps = n.min === n.max ? `${n.max} reps` : `${n.min} à ${n.max} reps`;
-  return ex.cote ? `${reps} ${ex.cote}` : reps;
+  const cote = ex.cote ?? (n.par_pied ? 'par pied' : null);
+  return cote ? `${reps} ${cote}` : reps;
 }
 
-/** « 12 · 11 », « 10 · 10, tenue 15 s ». */
-export function valeursTexte(ex: Exercice, s: Pick<Saisie, 'valeurs' | 'tenue_s'>): string {
-  const valeurs = s.valeurs.filter((v) => v !== null).join(' · ');
+/** Le même, avec les séries : « 3 séries × 8 à 15 reps par pied ». */
+export function dosageDuSoin(ex: Exercice, niveau: number): string {
+  const texte = dosage(ex, niveau);
+  return ex.series ? `${pluriel(ex.series, 'série')} × ${texte}` : texte;
+}
+
+/** « 12 · 11 », « 10 · 10, tenue 15 s », « gauche 12 · 12 · 12, droit 12 · 11 · 11 ». */
+export function valeursTexte(
+  ex: Exercice,
+  s: Pick<Saisie, 'valeurs' | 'tenue_s' | 'niveau'>,
+): string {
+  const liste = (valeurs: (number | null)[]) => valeurs.filter((v) => v !== null).join(' · ');
+  const pieds = [
+    { nom: 'gauche', valeurs: liste(s.valeurs.slice(0, ex.series)) },
+    { nom: 'droit', valeurs: liste(s.valeurs.slice(ex.series)) },
+  ];
+  const valeurs = ex.niveaux?.[s.niveau]?.par_pied
+    ? pieds
+        .filter((p) => p.valeurs)
+        .map((p) => `${p.nom} ${p.valeurs}`)
+        .join(', ')
+    : liste(s.valeurs);
   const unite = ex.saisie === 'secondes' ? ' s' : '';
   return `${valeurs}${unite}${s.tenue_s !== null ? `, tenue ${s.tenue_s} s` : ''}`;
 }

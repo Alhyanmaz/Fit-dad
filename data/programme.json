@@ -2,13 +2,15 @@
   "version_schema": 2,
   "meta": {
     "titre": "Carnet d'entraînement B1",
-    "version": "2026-12-26",
-    "source": "docs/b1-note-de-cadrage.md (25/12/2026, prime en cas d'écart), puis docs/b1-seance-ab.md (19/12/2026) ; routine du réveil : page « Routine du réveil » de José (28/11/2026). Le programme d'octobre est archivé dans docs/octobre/.",
+    "version": "2026-12-30",
+    "source": "docs/b1-note-de-cadrage.md (25/12/2026, prime en cas d'écart), puis docs/b1-seance-ab.md (19/12/2026) ; routine du réveil : page « Routine du réveil » de José (28/11/2026) ; soins et noms des exercices : docs/note-blessures.md (30/12/2026). Le programme d'octobre est archivé dans docs/octobre/.",
     "conventions": {
       "durees": "secondes dans les clés en _s ; minutes dans les clés en _min",
       "charges": "kg",
       "niveaux": "du plus facile au plus difficile ; min et max : la fourchette, en répétitions ou en secondes",
-      "interpretation": "true = choix de Claude, sans source dans les deux documents B1"
+      "interpretation": "true = choix de Claude, sans source dans les documents B1 ni dans les notes du 29/12/2026",
+      "par_pied": "une valeur par série et par pied : les séries du pied gauche, puis celles du pied droit",
+      "cle": "nom du niveau que José change sur le téléphone"
     }
   },
   "debut": "2027-01-04",
@@ -114,11 +116,10 @@
         },
         {
           "id": "pied",
-          "nom": "Pied",
-          "duree_min": 6,
-          "consigne": "Nomme tes deux exercices : le nom est gardé d'un soir à l'autre.",
+          "nom": "Équilibre",
+          "duree_min": 2,
           "jour_off": true,
-          "exercices": ["pied_1", "pied_2", "equilibre_soir"]
+          "exercices": ["equilibre_soir"]
         },
         {
           "id": "shadow",
@@ -128,6 +129,27 @@
           "exercices": ["shadow"]
         }
       ]
+    }
+  ],
+  "soins": [
+    {
+      "id": "pied",
+      "zone": "Pied et cheville",
+      "exercices": {
+        "A": ["mollet", "eversion"],
+        "B": ["adduction", "tibialis"]
+      }
+    },
+    {
+      "id": "poignet",
+      "zone": "Poignet",
+      "consigne": "Une fois par jour. Geste lent.",
+      "exercices": ["pouce_iso", "poignet_inclinaison"]
+    },
+    {
+      "id": "cou",
+      "zone": "Cou et épaules",
+      "exercices": ["chin_tuck", "doorway"]
     }
   ],
   "exercices": {
@@ -152,13 +174,13 @@
       "minuteur": { "travail_s": 60, "repos_s": 0, "tours": 2, "noms": ["Pied gauche", "Pied droit"] }
     },
     "corde": {
-      "nom": "Corde",
+      "nom": "Corde à sauter",
       "saisie": "fait",
       "detail": "5 × 45 s / 15 s",
       "minuteur": { "travail_s": 45, "repos_s": 15, "tours": 5 }
     },
     "flow_rope": {
-      "nom": "Flow rope",
+      "nom": "Rope flow",
       "saisie": "fait",
       "detail": "5 min",
       "minuteur": { "travail_s": 300, "repos_s": 0, "tours": 1 }
@@ -216,7 +238,7 @@
       ]
     },
     "suitcase": {
-      "nom": "Suitcase marche sur place",
+      "nom": "Suitcase march",
       "saisie": "reps",
       "cote": "par jambe",
       "series": 2,
@@ -262,7 +284,7 @@
       ]
     },
     "hang_knee_raise": {
-      "nom": "Hang knee raise",
+      "nom": "Hanging knee raise",
       "saisie": "reps",
       "series": 2,
       "serie": "Tour",
@@ -272,7 +294,7 @@
       ]
     },
     "l_sit": {
-      "nom": "Tuck hang L-sit",
+      "nom": "Hang tuck L-sit",
       "saisie": "secondes",
       "series": 1,
       "serie": "Tenue",
@@ -326,7 +348,7 @@
       "minuteur": { "travail_s": "cible", "repos_s": 30, "tours": 2, "interpretation": true }
     },
     "hang": {
-      "nom": "Hang",
+      "nom": "Dead hang",
       "saisie": "secondes",
       "series": 2,
       "series_min": 1,
@@ -341,7 +363,7 @@
       "minuteur": { "travail_s": "cible", "repos_s": 0, "tours": 1 }
     },
     "reverse_table_top": {
-      "nom": "Reverse table top",
+      "nom": "Reverse tabletop",
       "saisie": "reps",
       "series": 2,
       "serie": "Série",
@@ -349,20 +371,101 @@
       "note": "La tenue se fait à la fin de chaque série.",
       "niveaux": [{ "nom": "Poids du corps", "min": 5, "max": 10 }]
     },
-    "pied_1": { "nom": "Exercice de pied 1", "saisie": "fait", "renommable": true },
-    "pied_2": { "nom": "Exercice de pied 2", "saisie": "fait", "renommable": true },
     "equilibre_soir": {
       "nom": "Équilibre unipodal",
       "saisie": "fait",
       "detail": "1 min par pied",
+      "note": "Voûte tenue (short foot).",
       "minuteur": { "travail_s": 60, "repos_s": 0, "tours": 2, "noms": ["Pied gauche", "Pied droit"] }
     },
     "shadow": {
-      "nom": "Shadow sans sauts",
+      "nom": "Shadowboxing",
       "saisie": "fait",
       "detail": "3 min",
-      "note": "Garde haute, retour en garde après chaque coup.",
+      "note": "Sans sauts. Garde haute, retour en garde après chaque coup.",
       "minuteur": { "travail_s": 180, "repos_s": 0, "tours": 1 }
+    },
+    "mollet": {
+      "nom": "Extension des mollets",
+      "saisie": "reps",
+      "series": 3,
+      "serie": "Série",
+      "note": "Descente en 3 s. Série 2 genou fléchi.",
+      "niveaux": [
+        { "nom": "Deux pieds", "min": 8, "max": 15 },
+        { "nom": "Montée à deux, descente sur un pied", "min": 8, "max": 15 },
+        { "nom": "Un pied", "par_pied": true, "min": 8, "max": 15 },
+        { "nom": "Un pied", "charge_kg": 5, "par_pied": true, "min": 8, "max": 15 },
+        { "nom": "Un pied", "charge_kg": 10, "par_pied": true, "min": 8, "max": 15 },
+        { "nom": "Un pied", "charge_kg": 16, "par_pied": true, "min": 8, "max": 15 }
+      ]
+    },
+    "eversion": {
+      "nom": "Éversion de cheville à l'élastique",
+      "saisie": "reps",
+      "series": 3,
+      "serie": "Série",
+      "note": "Retour en 3 s. Assis, élastique ancré côté intérieur, pousser le pied vers l'extérieur.",
+      "niveaux": [
+        { "nom": "Bande 1", "cle": "bande_1", "par_pied": true, "min": 12, "max": 20 },
+        { "nom": "Bande 2", "cle": "bande_2", "par_pied": true, "min": 12, "max": 20 },
+        { "nom": "Bande 3", "cle": "bande_3", "par_pied": true, "min": 12, "max": 20 }
+      ]
+    },
+    "adduction": {
+      "nom": "Adduction du pied à l'élastique",
+      "saisie": "reps",
+      "series": 3,
+      "serie": "Série",
+      "note": "Retour en 3 s. Assis, pied à plat, élastique ancré côté extérieur, glisser l'avant-pied vers l'intérieur, talon pivot, genou immobile.",
+      "niveaux": [
+        { "nom": "Bande 1", "cle": "bande_1", "par_pied": true, "min": 12, "max": 20 },
+        { "nom": "Bande 2", "cle": "bande_2", "par_pied": true, "min": 12, "max": 20 },
+        { "nom": "Bande 3", "cle": "bande_3", "par_pied": true, "min": 12, "max": 20 }
+      ]
+    },
+    "tibialis": {
+      "nom": "Relevé tibial",
+      "saisie": "reps",
+      "series": 3,
+      "serie": "Série",
+      "niveaux": [
+        { "nom": "Dos au mur", "min": 8, "max": 15, "interpretation": true },
+        { "nom": "Pieds plus loin du mur", "min": 8, "max": 15, "interpretation": true },
+        { "nom": "Descente en 3 s", "min": 8, "max": 15, "interpretation": true },
+        { "nom": "Un pied à la fois", "par_pied": true, "min": 8, "max": 15, "interpretation": true }
+      ]
+    },
+    "pouce_iso": {
+      "nom": "Extension isométrique du pouce",
+      "saisie": "fait",
+      "detail": "1 série × 5 reps de 20 s, 60 s de repos entre les reps",
+      "note": "Main sur la tranche, pouce en haut. L'index de l'autre main bloque la première phalange du pouce. Pousser vers le haut sans bouger, à 25 % de la force au plus.",
+      "minuteur": { "travail_s": 20, "repos_s": 60, "tours": 5 }
+    },
+    "poignet_inclinaison": {
+      "nom": "Relevé de poignet",
+      "saisie": "fait",
+      "detail": "2 séries × 10 reps lentes, sans charge",
+      "note": "Avant-bras posé sur la tranche, main dans le vide, pouce relâché contre l'index. Monter puis descendre la main lentement, sans aller en bout de course. Variante : l'autre main bloque côté index, pousser vers le haut sans bouger, 5 × 20 s."
+    },
+    "chin_tuck": {
+      "nom": "Rétraction cervicale",
+      "saisie": "reps",
+      "series": 2,
+      "serie": "Série",
+      "note": "Tenue de 5 s à chaque rep. Regard à l'horizontale, recule la tête en double menton, sans la baisser ni la basculer en arrière.",
+      "niveaux": [{ "nom": "Sans charge", "min": 10, "max": 10 }]
+    },
+    "doorway": {
+      "nom": "Étirement pectoraux",
+      "saisie": "secondes",
+      "series": 2,
+      "serie": "Série",
+      "pas": 5,
+      "note": "Avant-bras contre l'encadrement, coudes fléchis un peu sous les épaules, avance le buste sans cambrer.",
+      "niveaux": [{ "nom": "Encadrement de porte", "min": 30, "max": 30 }],
+      "minuteur": { "travail_s": "cible", "repos_s": 15, "tours": 2, "interpretation": true }
     }
   }
 }

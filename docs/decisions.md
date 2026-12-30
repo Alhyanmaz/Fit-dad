@@ -239,7 +239,7 @@ Réponses de José aux captures du soir et à la question 29 de `docs/reprise.md
 
 ## 25/10/2026 — décisions de José (cycle N0, moments, compteurs repliés)
 
-- **Cycle N0**, du lundi 26/10 au dimanche 08/11/2026, identique à N1, pour se familiariser avec l'appli et le programme ; José a une entorse récente et ne pense pas tenir tout le programme avant une quinzaine de jours. N1 commence toujours le lundi 09/11. N0 ne compte pas dans les cycles. Lecture de Claude, signalée à José : le passage à N1 est proposé le 09/11 sans critère de jours tenus, José confirme (règle n° 4) ; c'est un passage à la date, assumé pour une période de familiarisation, et non une progression (règle n° 1). L'appli n'ajoute ni critère de douleur ni consigne d'arrêt (règle n° 6).
+- **Cycle N0**, du lundi 26/10 au dimanche 08/11/2026, identique à N1, pour se familiariser avec l'appli et le programme ; José ne pense pas tenir tout le programme avant une quinzaine de jours. N1 commence toujours le lundi 09/11. N0 ne compte pas dans les cycles. Lecture de Claude, signalée à José : le passage à N1 est proposé le 09/11 sans critère de jours tenus, José confirme (règle n° 4) ; c'est un passage à la date, assumé pour une période de familiarisation, et non une progression (règle n° 1). L'appli n'ajoute ni critère de douleur ni consigne d'arrêt (règle n° 6).
 - **Moments** : sélecteur Matin, Midi, Soir en haut de l'écran Aujourd'hui (le week-end : Week-end, Soir), avec un point de la couleur de la couche atteinte ; ouverture sur le moment de l'heure (proposition de Claude, acceptée : « Oui »).
 - **Compteurs repliés** : les exercices à plusieurs séries tiennent sur une ligne, dépliée d'un appui (« code aussi les sélecteurs dépliés »). La page du samedi passe d'environ 4 700 à 3 000 pixels CSS.
 
@@ -328,6 +328,42 @@ Choix de Claude [Interprétation], à corriger si besoin : fleur pour l'état de
 - José a retravaillé l'image 1 du guerrier dans le style du fond : encre, papier crème, un seul rouge, cheveux brun foncé, lanternes et feuilles d'érable. Elle remplace l'ancienne et devient la référence.
 - Images 2, 3 et 4 faites par José dans ce style, le même jour. La 3 a été refaite : dans la première version, le ventre n'avait presque pas bougé après le test.
 - Script du printemps, choix de Claude [Interprétation] : l'arbre de la cour est un érable, dont les fleurs sont minuscules ; les fleurs roses des étapes 7 et 8 passent donc sur des cerisiers, derrière le mur.
+- Image 5 de José, obtenue avec une maquette de travail préparée par Claude : une copie de son image au torse resserré, que Gemini a redessinée au propre. L'image posée dans l'appli est celle de Gemini, sans retouche.
 - Le pied de l'arbre doit se voir : le fond finit au-dessus du menu, au lieu de passer dessous.
 
 Choix de Claude [Interprétation] : Héros garde l'image et les panneaux en pleine largeur.
+
+## 28/12/2026 — équipements des étapes 8, 10, 11 et 16 (décisions de José)
+
+- **Étape 8** : râtelier de kettlebells, au lieu du makiwara. Le programme B1 utilise quatre poids (16, 20, 24 et 32 kg) et ne contient aucune frappe sur cible. Le râtelier, prévu à l'étape 16, est avancé.
+- **Étape 10** : barres parallèles à hauteur de poitrine (environ 1,20 m), à la place des petites barres posées au sol. Elles prolongent le portique, dans son alignement, et son poteau droit porte un bout de la barre avant. Barres en fer, au même niveau ; poteaux du même bois que ceux du portique. Le râtelier change de place pour leur laisser le mur de droite : il passe sous les anneaux. Seule exception à la règle « un équipement garde sa place ».
+- **Cour élargie à partir de l'été** : le cadre s'agrandit d'un quart, l'homme est dessiné à 80 % de sa taille, même perspective. Les barres et le cercle de corde sont visibles en entier, et il y a de la place pour la deuxième kettlebell et le sandbag.
+- **Étape 11, début de l'été** : deux kettlebells, une dans chaque main, au lieu d'une plus grosse. Aucun exercice du programme B1 ne se fait à deux kettlebells : cela ne concerne que l'avatar.
+- **Étape 16** : sandbag. Il n'est dans aucun exercice du programme B1 : c'est un objet du décor, le programme ne change pas.
+
+Choix de Claude [Interprétation] : trois kettlebells sur le râtelier et une place vide, celle de la kettlebell que l'homme tient en main ; la deuxième kettlebell est identique à la première, et les deux grossissent ensemble aux étapes 13, 17 et 19 ; le sandbag est couché au sol, à droite dans le cercle.
+
+## 29 et 30/12/2026 — onglet « Blessures » et noms des exercices (décisions de José)
+
+Détail dans `note-blessures.md`, qui réunit les trois notes du 29/12.
+
+- **Troisième onglet**, « Blessures ». Les soins se cochent là seulement et ne rapportent pas d'expérience. « Guérie » clôt une fiche : ni date de fin, ni bilan prévu.
+- **Vie privée** : le dépôt est public, il ne cite que des zones. Le nom, le côté, la date et l'avis reçu se tapent sur le téléphone.
+- **Pied** : deux exercices par jour, en alternance parfaite (« pas de jour off », le 30/12) : une paire un jour, l'autre le lendemain, dimanche compris. Ils ne suivent plus la lettre de la séance. Ils remplacent les deux exercices de pied à nommer du soir. L'équilibre du soir reste, « voûte tenue (short foot) ».
+- **Poignet**, corrigé par José le 30/12 : extension isométrique du pouce et « Relevé de poignet » (nom choisi par José ; le geste est l'inclinaison radiale), une fois par jour chacune, dès le premier jour.
+- **Bandes** : trois crans, que José renomme sur le téléphone.
+- **Noms** : José a arbitré chaque nom. Un seul nom affiché, sans traduction dessous. Huit exercices de la séance changent de nom ; ni leur dosage ni leurs saisies ne changent.
+- **Fusion** dans `main` et mise en ligne le 30/12, avec l'accord de José.
+- **Matin** : rien ne change, corde et burpees compris.
+- **Changements souhaités** (30/12) : José les note dans l'appli.
+
+Choix de Claude [Interprétation], à corriger si besoin :
+
+- le chiffre dans le menu, la liste repliée des blessures guéries, la suppression d'une fiche ajoutée tant qu'aucun soin n'y est noté ;
+- la catégorie « Pied » du soir, réduite à l'équilibre, s'appelle « Équilibre » et passe de 6 à 2 min ;
+- les quatre niveaux du relevé tibial, repris d'octobre ; repos de 15 s entre les deux étirements des pectoraux ;
+- un jour sans soin du pied ne décale pas l'alternance : la paire du jour est toujours l'autre que la dernière faite ;
+- les changements se notent par un crayon dans le menu, sur tous les écrans, et partent par copier-coller : l'appli n'envoie rien (règle 7) ;
+- « Sans sauts » passe du nom du shadow à sa consigne.
+
+Technique : base Dexie en version 4 (`blessures`, `remarques`) ; les soins se notent dans le jour, avec le reste. Les sauvegardes faites avant se lisent toujours. L'expérience du Rituel du soir se partage entre cinq exercices au lieu de sept : seuls les jours d'essai déjà notés sont recalculés. Aucune dépendance ajoutée.

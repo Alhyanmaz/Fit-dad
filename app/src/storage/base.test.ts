@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import Dexie from 'dexie';
 import { afterEach, describe, expect, it } from 'vitest';
+import { ficheVide, nouvelleFiche } from '../domain/blessures';
 import { jour, programme, saisie, seance } from '../domain/essais';
 import { niveauDeDepart } from '../domain/progression';
 import { jourVide } from '../domain/seance';
@@ -28,8 +29,30 @@ afterEach(async () => {
 async function baseRemplie(): Promise<Base> {
   const b = nouvelleBase();
   await ecrireJour(b, seance('2027-01-04', 'A'));
-  await ecrireJour(b, jour('2027-01-05', { pied_1: saisie([], { nom: 'Short foot' }) }));
+  await ecrireJour(
+    b,
+    jour('2027-01-05', {
+      pied_1: saisie([], { nom: 'Short foot' }),
+      eversion: saisie([12, 12, 12, null, null, null]),
+    }),
+  );
+  await b.blessures.put({
+    ...ficheVide('poignet'),
+    nom: 'Essai',
+    cote: 'gauche',
+    depuis: '2026-12-01',
+    avis: 'Avis',
+    guerie_le: '2027-01-05',
+  });
+  await b.blessures.put(
+    nouvelleFiche([], {
+      zone: 'Genou',
+      nom: '',
+      exercices: [{ nom: 'Pont', dosage: '2 séries × 10 reps' }],
+    }),
+  );
   await b.niveaux.put({ ...niveauDeDepart(programme, 'kb_press'), niveau: 1 });
+  await b.remarques.put({ id: 1, le: '2027-01-05', ecran: 'Séance', texte: 'Plus gros' });
   await ecrireOptions(b, {
     noms: { pied_1: 'Short foot' },
     minuteurs: { corde: { travail_s: 50, repos_s: 10, tours: 5 }, hang: { repos_s: 0, tours: 2 } },
@@ -72,6 +95,29 @@ describe('enregistrement sur le téléphone (docs/SPEC.md §6.2)', () => {
   });
 });
 
+describe('passage à la version 4 : fiches de blessure et remarques', () => {
+  it('garde les jours, les niveaux et les options déjà sur le téléphone', async () => {
+    const nom = `test-v3-${compteur++}`;
+    const ancienne = new Dexie(nom);
+    ancienne.version(3).stores({
+      journal: 'date',
+      reglages: 'cle',
+      jours: 'date',
+      niveaux: 'exercice',
+      options: 'cle',
+      instantanes: 'cle',
+      tests: 'cycle',
+    });
+    const note = jour('2026-12-31', { pied_1: saisie([], { nom: 'Short foot' }) });
+    await ancienne.table('jours').put(note);
+    ancienne.close();
+    base = new Base(nom);
+    const { jours, blessures, remarques } = await toutLire(base);
+    expect(jours).toEqual([note]);
+    expect([blessures, remarques]).toEqual([[], []]);
+  });
+});
+
 describe('sauvegarde par fichier (docs/SPEC.md §6.3)', () => {
   const EXPORTE_LE = '2027-01-05T20:00:00.000Z';
 
@@ -100,12 +146,16 @@ describe('sauvegarde par fichier (docs/SPEC.md §6.3)', () => {
       jours: [seance('2027-02-01', 'B')],
       niveaux: [],
       tests: [],
+      blessures: [],
+      remarques: [],
       options: optionsVides(),
     };
     await importer(base, { ...autre, octobre: { journal: [], reglages: [] } });
     const apres = await toutLire(base);
     expect(apres.jours.map((j) => j.date)).toEqual(['2027-02-01']);
     expect(apres.tests).toEqual([]);
+    expect(apres.blessures).toEqual([]);
+    expect(apres.remarques).toEqual([]);
     expect(apres.octobre.journal).toHaveLength(1);
     expect(await peutAnnulerLImport(base)).toBe(true);
     await annulerLImport(base);
@@ -113,7 +163,16 @@ describe('sauvegarde par fichier (docs/SPEC.md §6.3)', () => {
     expect(await peutAnnulerLImport(base)).toBe(false);
   });
 
-  it('lit une sauvegarde faite avant les tests de cycle et les étapes', () => {
+  it('annule un import fait avant les fiches de blessure', async () => {
+    base = await baseRemplie();
+    const { blessures, remarques, ...avant } = await toutLire(base);
+    expect([blessures.length, remarques.length]).toEqual([2, 1]);
+    await base.instantanes.put({ cle: 'avant_import', donnees: avant });
+    await annulerLImport(base);
+    expect(await toutLire(base)).toEqual({ ...avant, blessures: [], remarques: [] });
+  });
+
+  it('lit une sauvegarde faite avant les tests de cycle, les étapes et les blessures', () => {
     const lu = lireLeFichier(
       programme,
       JSON.stringify({
@@ -130,6 +189,8 @@ describe('sauvegarde par fichier (docs/SPEC.md §6.3)', () => {
     );
     if (!lu.ok) throw new Error(lu.erreur);
     expect(lu.donnees.tests).toEqual([]);
+    expect(lu.donnees.blessures).toEqual([]);
+    expect(lu.donnees.remarques).toEqual([]);
     expect(lu.donnees.options).toEqual(optionsVides());
   });
 

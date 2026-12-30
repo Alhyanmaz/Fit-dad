@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ajouterJours } from './dates';
 import { jour, programme, saisie, seance } from './essais';
 import {
+  avecSaisie,
   categoriesDuJour,
   decocher,
   estJourOff,
@@ -51,6 +52,17 @@ describe('alternance A/B', () => {
     expect(lettreDuJour(programme, essai, '2027-01-01')).toBe('B');
     expect(lettreDuJour(programme, essai, LUNDI)).toBe('A');
     expect(seancesDeLaSemaine(programme, essai, LUNDI)).toBe(0);
+  });
+});
+
+describe('saisie d’un exercice', () => {
+  it('remplace celle de l’exercice, ou la retire, sans toucher aux autres', () => {
+    const avant = jour(LUNDI, { corde: saisie([]), hang: saisie([60]) });
+    expect(avecSaisie(avant, 'hang', saisie([70])).saisies).toEqual({
+      corde: saisie([]),
+      hang: saisie([70]),
+    });
+    expect(avecSaisie(avant, 'hang', null).saisies).toEqual({ corde: saisie([]) });
   });
 });
 

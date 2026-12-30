@@ -1,18 +1,62 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { XP_DE_RECORD } from '../data/jeu';
 import type { Programme } from '../data/schema';
 import type { DateIso } from '../domain/dates';
 import {
+  adapterLesValeurs,
   auHaut,
   changerDeNiveau,
   ciblesDuJour,
   demanderLaQualite,
   nomDuNiveau,
+  seriesFaites,
   type EtatDeNiveau,
 } from '../domain/progression';
 import { decocher, type Jour, type Qualite, type Saisie } from '../domain/seance';
-import { dateLongue, dosage, etapeTexte, insecable, nomsDesEtapes, valeursTexte } from './libelles';
+import {
+  dateLongue,
+  dosage,
+  dosageDuSoin,
+  etapeTexte,
+  insecable,
+  nomsDesEtapes,
+  valeursTexte,
+} from './libelles';
 import { Proposition } from './Proposition';
+
+/** Un nombre tapé au clavier ; grisé tant qu'il n'est que proposé. */
+function Nombre({
+  nom,
+  valeur,
+  proposee,
+  surChangement,
+}: {
+  /** Nom complet, pour les lecteurs d'écran. */
+  nom: string;
+  valeur: number | null;
+  proposee: number | null;
+  surChangement: (valeur: number | null) => void;
+}) {
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      enterKeyHint="done"
+      autoComplete="off"
+      aria-label={nom}
+      value={valeur ?? ''}
+      placeholder={proposee === null ? '–' : String(proposee)}
+      onFocus={(e) => e.target.select()}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') e.currentTarget.blur();
+      }}
+      onChange={(e) => {
+        const chiffres = e.target.value.replace(/\D/g, '').slice(0, 3);
+        surChangement(chiffres === '' ? null : Number(chiffres));
+      }}
+    />
+  );
+}
 
 /** Valeur saisie directement, ou réglée avec − et + ; grisée tant qu'elle n'est que proposée. */
 export function Valeur({
@@ -25,7 +69,6 @@ export function Valeur({
   surChangement,
 }: {
   libelle: string;
-  /** Nom complet, pour les lecteurs d'écran. */
   nom: string;
   valeur: number | null;
   proposee: number | null;
@@ -44,23 +87,7 @@ export function Valeur({
         <button type="button" aria-label={`${nom} : moins`} onClick={() => regler(-pas)}>
           −
         </button>
-        <input
-          type="text"
-          inputMode="numeric"
-          enterKeyHint="done"
-          autoComplete="off"
-          aria-label={nom}
-          value={valeur ?? ''}
-          placeholder={proposee === null ? '–' : String(proposee)}
-          onFocus={(e) => e.target.select()}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') e.currentTarget.blur();
-          }}
-          onChange={(e) => {
-            const chiffres = e.target.value.replace(/\D/g, '').slice(0, 3);
-            surChangement(chiffres === '' ? null : Number(chiffres));
-          }}
-        />
+        <Nombre nom={nom} valeur={valeur} proposee={proposee} surChangement={surChangement} />
         <button type="button" aria-label={`${nom} : plus`} onClick={() => regler(pas)}>
           +
         </button>
@@ -68,6 +95,8 @@ export function Valeur({
     </div>
   );
 }
+
+const PIEDS = ['Gauche', 'Droit'] as const;
 
 const QUALITES: { valeur: Qualite; libelle: string }[] = [
   { valeur: 'propre', libelle: 'Propre' },
@@ -82,11 +111,10 @@ export function Exercice({
   jours,
   etat,
   aujourdhui,
-  battu,
-  nomLibre,
+  battu = false,
+  soin = false,
   surSaisie,
   surNiveau,
-  surNom,
   surMinuteur,
 }: {
   programme: Programme;
@@ -97,11 +125,11 @@ export function Exercice({
   /** Le jour affiché est celui d'aujourd'hui : les niveaux se changent, les propositions s'affichent. */
   aujourdhui: boolean;
   /** La dernière séance de cet exercice est battue. */
-  battu: boolean;
-  nomLibre: string;
+  battu?: boolean;
+  /** Exercice de soin : son nombre de séries est écrit en toutes lettres. */
+  soin?: boolean;
   surSaisie: (saisie: Saisie | null) => void;
   surNiveau: (etat: EtatDeNiveau) => void;
-  surNom: (nom: string) => void;
   surMinuteur: ((cible_s: number, noms: string[] | null) => void) | null;
 }) {
   const [deplie, setDeplie] = useState(false);
@@ -113,7 +141,7 @@ export function Exercice({
   const variante = nomDuNiveau(ex.niveaux?.[niveau]);
   const cibles = ciblesDuJour(programme, id, niveau, jours, date);
   const fait = saisie?.fait ?? false;
-  const nom = ex.renommable && nomLibre ? nomLibre : ex.nom;
+  const { nom } = ex;
 
   const depart: Saisie = saisie ?? {
     valeurs: cibles.valeurs.map(() => null),
@@ -122,30 +150,36 @@ export function Exercice({
     variante,
     qualite: null,
     tenue_s: null,
-    nom: ex.renommable ? nomLibre || null : null,
+    nom: null,
   };
   const enregistrer = (modif: Partial<Saisie>) => {
     const s = { ...depart, ...modif };
-    const obligatoires = ex.series_min ?? ex.series ?? 0;
-    const remplies = s.valeurs.filter((v) => v !== null).length;
-    const complete = { ...s, fait: ex.saisie === 'fait' || remplies >= obligatoires };
-    if (ex.saisie !== 'fait' && remplies === 0) return surSaisie(null);
+    const complete = {
+      ...s,
+      fait: ex.saisie === 'fait' || seriesFaites(ex, niveau, s.valeurs),
+    };
+    if (ex.saisie !== 'fait' && s.valeurs.every((v) => v === null)) return surSaisie(null);
     surSaisie({
       ...complete,
       tenue_s: complete.tenue_s ?? cibles.tenue_s,
       qualite: auHaut(ex, complete) ? complete.qualite : null,
     });
   };
-  /** Un appui sur la case valide les valeurs affichées ; un second retire la coche. */
-  const cocher = () =>
-    saisie?.fait
-      ? surSaisie(decocher(saisie, cibles))
-      : enregistrer({ valeurs: depart.valeurs.map((v, i) => v ?? cibles.valeurs[i] ?? null) });
+  /**
+   * Un appui sur la case valide les valeurs affichées, sauf si celles de José suffisent déjà (un
+   * seul pied travaillé) ; un second retire la coche.
+   */
+  const cocher = () => {
+    if (saisie?.fait) return surSaisie(decocher(saisie, cibles));
+    if (seriesFaites(ex, niveau, depart.valeurs)) return enregistrer({});
+    enregistrer({ valeurs: depart.valeurs.map((v, i) => v ?? cibles.valeurs[i] ?? null) });
+  };
 
   const choisirNiveau = (rang: number) => {
     if (saisie)
       surSaisie({
         ...saisie,
+        valeurs: adapterLesValeurs(ex, saisie.valeurs, niveau, rang),
         niveau: rang,
         variante: nomDuNiveau(ex.niveaux?.[rang]),
         qualite: null,
@@ -153,12 +187,19 @@ export function Exercice({
     if (aujourdhui && rang !== etat.niveau) surNiveau(changerDeNiveau(etat, rang, date));
   };
 
+  const noter = (rang: number, valeur: number | null) =>
+    enregistrer({
+      valeurs: cibles.valeurs.map((_, i) => (i === rang ? valeur : (depart.valeurs[i] ?? null))),
+    });
+
   const pas = ex.pas ?? 1;
   const unite = ex.saisie === 'secondes' ? ', s' : '';
   const libelleDeSerie = (i: number) =>
     `${ex.serie ?? 'Série'}${cibles.valeurs.length > 1 ? ` ${i + 1}` : ''}`;
-  // Le swing a cinq séries, presque toujours identiques : une ligne, dépliée d'un appui.
-  const repliee = cibles.valeurs.length > 2 && !deplie;
+  const parPied = ex.niveaux?.[niveau]?.par_pied ?? false;
+  // Trois séries ou plus, presque toujours identiques : une ligne, dépliée d'un appui.
+  const repliee = cibles.valeurs.length > 2 && !parPied && !deplie;
+  const derniere = jours.find((j) => j.date === cibles.derniere)?.saisies[id];
   const charges = ex.niveaux?.[niveau]?.charges_kg;
 
   return (
@@ -172,19 +213,8 @@ export function Exercice({
           onClick={cocher}
         />
         <div className="exercice-titre">
-          {ex.renommable ? (
-            <input
-              className="nom-libre"
-              type="text"
-              aria-label={ex.nom}
-              placeholder={`${ex.nom} : son nom`}
-              defaultValue={nomLibre}
-              onBlur={(e) => surNom(e.target.value.trim())}
-            />
-          ) : (
-            <p className="nom">{nom}</p>
-          )}
-          <p className="discret">{dosage(ex, niveau)}</p>
+          <p className="nom">{nom}</p>
+          <p className="discret">{(soin ? dosageDuSoin : dosage)(ex, niveau)}</p>
         </div>
         {surMinuteur && (
           <button
@@ -235,7 +265,34 @@ export function Exercice({
             <p className="discret">{variante}</p>
           )}
 
-          {repliee ? (
+          {parPied ? (
+            <div className="pieds" role="group" aria-label={`${nom}, par pied`}>
+              <span />
+              {PIEDS.map((pied) => (
+                <span key={pied} className="valeur-nom">
+                  {pied}
+                </span>
+              ))}
+              {Array.from({ length: ex.series ?? 1 }, (_, serie) => (
+                <Fragment key={serie}>
+                  <span className="valeur-nom">Série {serie + 1}</span>
+                  {PIEDS.map((pied, cote) => {
+                    const rang = cote * (ex.series ?? 1) + serie;
+                    return (
+                      <div key={pied} className="valeur-champ">
+                        <Nombre
+                          nom={`${nom}, Série ${serie + 1}, pied ${pied.toLowerCase()}`}
+                          valeur={depart.valeurs[rang] ?? null}
+                          proposee={cibles.valeurs[rang] ?? null}
+                          surChangement={(v) => noter(rang, v)}
+                        />
+                      </div>
+                    );
+                  })}
+                </Fragment>
+              ))}
+            </div>
+          ) : repliee ? (
             <button
               type="button"
               className="series-repliees"
@@ -259,13 +316,7 @@ export function Exercice({
                   proposee={cible}
                   repli={cibles.valeurs[0] ?? 0}
                   pas={pas}
-                  surChangement={(v) =>
-                    enregistrer({
-                      valeurs: cibles.valeurs.map((_, j) =>
-                        j === i ? v : (depart.valeurs[j] ?? null),
-                      ),
-                    })
-                  }
+                  surChangement={(v) => noter(i, v)}
                 />
               ))}
               {ex.tenue_s && (
@@ -290,10 +341,9 @@ export function Exercice({
           )}
 
           {battu && <p className="battu">Dernière séance battue : +{XP_DE_RECORD}</p>}
-          {cibles.derniere && (
+          {cibles.derniere && derniere && (
             <p className="discret petit">
-              {dateLongue(cibles.derniere)} :{' '}
-              {valeursTexte(ex, { valeurs: cibles.valeurs, tenue_s: cibles.tenue_s })}
+              {dateLongue(cibles.derniere)} : {valeursTexte(ex, derniere)}
             </p>
           )}
 
