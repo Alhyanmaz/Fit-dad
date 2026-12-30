@@ -364,6 +364,7 @@ small {
 
 .actions button:disabled {
   border-color: var(--trait);
+  background: var(--papier);
   color: var(--doux);
 }
 
