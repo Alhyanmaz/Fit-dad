@@ -91,7 +91,7 @@ describe('soins (docs/note-blessures.md)', () => {
     ]);
     expect(noms(['pouce_iso', 'poignet_inclinaison', 'chin_tuck', 'doorway'])).toEqual([
       'Extension isométrique du pouce',
-      'Inclinaison radiale du poignet',
+      'Relevé de poignet',
       'Rétraction cervicale',
       'Étirement pectoraux',
     ]);

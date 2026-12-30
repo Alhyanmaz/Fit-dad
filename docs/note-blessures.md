@@ -1,6 +1,6 @@
 # Note du 29/12/2026 : onglet « Blessures »
 
-Demande de José. **Codée le 30/12/2026** sur la branche `ccr-5400ddd2-jcuhr3` ; l'état est dans `reprise.md`. Elle réunit les trois notes du même jour ([pied et cheville](note-pied-cheville.md), [poignet](note-poignet.md), [cou et épaules](note-chin-tuck-doorway.md)) et prime sur elles en cas d'écart.
+Demande de José. **Codée le 30/12/2026** et fusionnée dans `main` le même jour ; l'état est dans `reprise.md`. Elle réunit les trois notes du même jour ([pied et cheville](note-pied-cheville.md), [poignet](note-poignet.md), [cou et épaules](note-chin-tuck-doorway.md)) et prime sur elles en cas d'écart.
 
 Coder à partir de `main`, pas de `v2` : `v2` contient des images que José ne veut pas encore en ligne.
 
@@ -32,11 +32,11 @@ Noms choisis par José le 29/12/2026. Séries et reps toujours écrites en toute
 | Pied et cheville, jour B | Adduction du pied à l'élastique | 3 séries × 12 à 20 reps, retour en 3 s | Pareil |
 | | Relevé tibial | 3 séries × 8 à 15 reps | Reps par série ; par pied au dernier niveau |
 | Poignet | Extension isométrique du pouce, dès le premier jour | 1 série × 5 reps de 20 s, 60 s de repos entre les reps | Case, avec minuteur |
-| | Inclinaison radiale du poignet, dès le premier jour | 2 séries × 10 reps lentes, sans charge | Case |
+| | Relevé de poignet, dès le premier jour | 2 séries × 10 reps lentes, sans charge | Case |
 | Cou et épaules | Rétraction cervicale | 2 séries × 10 reps, tenue de 5 s | Reps par série |
 | | Étirement pectoraux | 2 séries × 30 s | Secondes par série, avec minuteur |
 
-- Poignet, mis à jour le 30/12/2026 à la demande de José : « Inclinaison radiale du poignet » remplace « Extension du pouce (étirement) ». Les deux exercices se font une fois par jour. Nom proposé par Claude, à confirmer par José.
+- Poignet, mis à jour le 30/12/2026 à la demande de José : « Relevé de poignet » (pouce en haut : l'inclinaison radiale) remplace « Extension du pouce (étirement) ». Les deux exercices se font une fois par jour. Nom choisi par José le 30/12.
 - « Étirement pectoraux » : l'encadrement de porte reste dans la consigne.
 - « Inversion », dans la demande de José, est ici l'adduction du pied : il a choisi le mouvement de la note (pied à plat, talon pivot), que les sources nomment ainsi.
 - Consignes : celles des trois notes. Niveaux du mollet : ceux de la note.

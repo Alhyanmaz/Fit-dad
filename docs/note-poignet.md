@@ -34,7 +34,7 @@ Ajouter une quête temporaire « Poignet », au midi, visible tous les jours, jo
   "minuteur": { "travail_s": 20, "repos_s": 60, "tours": 5 }
 },
 "poignet_inclinaison": {
-  "nom": "Inclinaison radiale du poignet",
+  "nom": "Relevé de poignet",
   "saisie": "fait",
   "detail": "2 × 10 lentes, sans charge",
   "note": "Avant-bras posé sur la tranche, main dans le vide, pouce relâché contre l'index. Monter puis descendre la main lentement, sans aller en bout de course. Variante : l'autre main bloque côté index, pousser vers le haut sans bouger, 5 × 20 s."
