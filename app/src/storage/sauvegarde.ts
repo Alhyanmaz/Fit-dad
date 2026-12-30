@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { Programme } from '../data/schema';
+import { COTES } from '../domain/blessures';
 import { joursEntre, type DateIso } from '../domain/dates';
 import { lettreFaite, type Jour } from '../domain/seance';
 import type { Donnees } from './base';
@@ -58,6 +59,25 @@ const fichier = z.object({
             z.object({ valeur: nombre, variante: z.string().nullable() }),
           ),
           fini_le: date.nullable(),
+        }),
+      )
+      .default([]),
+    // Absentes des sauvegardes faites avant le 30/12/2026.
+    blessures: z
+      .array(
+        z.object({
+          id: z.string(),
+          nom: z.string(),
+          cote: z.enum(COTES).nullable(),
+          depuis: date.nullable(),
+          avis: z.string(),
+          guerie_le: date.nullable(),
+          ajout: z
+            .object({
+              zone: z.string(),
+              exercices: z.array(z.object({ nom: z.string(), dosage: z.string() })),
+            })
+            .nullable(),
         }),
       )
       .default([]),

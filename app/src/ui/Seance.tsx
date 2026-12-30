@@ -4,17 +4,18 @@ import type { Categorie, Programme, ReglageDeMinuteur } from '../data/schema';
 import { ajouterJours, joursEntre, type DateIso } from '../domain/dates';
 import { bilanDXp, niveauDuTotal, quetesDuJour, type Position } from '../domain/jeu';
 import {
+  avecSaisie,
   estJourOff,
   etatDe,
   exercicesDe,
   lettreDuJour,
   lettreFaite,
   type Etat,
-  type Saisie,
 } from '../domain/seance';
 import { joursSansSauvegarde } from '../storage/sauvegarde';
 import type { Carnet } from './carnet';
 import { Barre, Extrait, Fleur } from './decor';
+import { demandeDeMinuteur } from './demande';
 import { Exercice, IconeMinuteur } from './Exercice';
 import type { Ancre } from './Heros';
 import { dateCourte, dateLongue, insecable, intervalleTexte, reglageDOrigine } from './libelles';
@@ -95,11 +96,6 @@ export function Seance({
     window.scrollBy(0, ligne.getBoundingClientRect().top - avant);
   };
 
-  const saisir = (id: string, saisie: Saisie | null) => {
-    const autres = Object.entries(jour.saisies).filter(([autre]) => autre !== id);
-    const saisies = Object.fromEntries(saisie ? [...autres, [id, saisie] as const] : autres);
-    carnet.modifierJour({ ...jour, saisies });
-  };
   const choisirOff = (voulu: boolean) => {
     const parDefaut = estJourOff(
       programme,
@@ -108,33 +104,6 @@ export function Seance({
     );
     carnet.modifierJour({ ...jour, off: voulu === parDefaut ? null : voulu });
   };
-  /** Le nom vaut pour les prochains soirs, et pour ce soir s'il est déjà coché. */
-  const nommer = (id: string, nom: string) => {
-    carnet.modifierOptions({ ...options, noms: { ...options.noms, [id]: nom } });
-    const saisie = jour.saisies[id];
-    if (saisie) saisir(id, { ...saisie, nom: nom || null });
-  };
-  const demander = (
-    cle: string,
-    titre: string,
-    m: ReglageDeMinuteur,
-    cible_s: number,
-    noms: string[] | null,
-  ) => {
-    const origine = reglageDOrigine(m, cible_s);
-    const garde = options.minuteurs[cle];
-    surMinuteur({
-      cle,
-      titre,
-      origine,
-      reglage: garde ? { ...garde, travail_s: garde.travail_s ?? origine.travail_s } : origine,
-      noms: noms ?? m.noms ?? [],
-      emom: m.emom ?? false,
-      muet: m.muet ?? false,
-      preparation_s: programme.minuteur.preparation_s,
-    });
-  };
-
   const essai = joursEntre(date, programme.debut);
   const sansSauvegarde = joursSansSauvegarde(jours, options.dernier_export, aujourdhui);
   const records = bilan.records[date] ?? [];
@@ -263,7 +232,13 @@ export function Seance({
                           categorie={c}
                           seule={q.categories.length === 1 && c.nom === q.nom}
                           surMinuteur={(minuteur) =>
-                            demander(`cat:${c.id}`, titreDuMinuteur(c), minuteur, 0, null)
+                            surMinuteur(
+                              demandeDeMinuteur(programme, options, {
+                                cle: `cat:${c.id}`,
+                                titre: titreDuMinuteur(c),
+                                minuteur,
+                              }),
+                            )
                           }
                         />
                         <ul className="liste">
@@ -280,14 +255,20 @@ export function Seance({
                                 etat={carnet.niveau(id)}
                                 aujourdhui={date === aujourdhui}
                                 battu={records.includes(id)}
-                                nomLibre={jour.saisies[id]?.nom ?? options.noms[id] ?? ''}
-                                surSaisie={(s) => saisir(id, s)}
+                                surSaisie={(s) => carnet.modifierJour(avecSaisie(jour, id, s))}
                                 surNiveau={carnet.modifierNiveau}
-                                surNom={(nom) => nommer(id, nom)}
                                 surMinuteur={
                                   minuteur
                                     ? (cible_s, noms) =>
-                                        demander(id, ex.nom, minuteur, cible_s, noms)
+                                        surMinuteur(
+                                          demandeDeMinuteur(programme, options, {
+                                            cle: id,
+                                            titre: ex.nom,
+                                            minuteur,
+                                            cible_s,
+                                            noms,
+                                          }),
+                                        )
                                     : null
                                 }
                               />

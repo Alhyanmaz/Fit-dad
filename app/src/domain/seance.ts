@@ -8,7 +8,10 @@ export type Qualite = 'propre' | 'echec';
 
 /** Ce que José saisit pour un exercice, un jour donné. */
 export interface Saisie {
-  /** Une valeur par série, en répétitions ou en secondes ; null tant qu'elle n'est pas saisie. */
+  /**
+   * Une valeur par série, en répétitions ou en secondes ; null tant qu'elle n'est pas saisie.
+   * Niveau « par pied » : les séries du pied gauche, puis celles du pied droit.
+   */
   valeurs: (number | null)[];
   fait: boolean;
   /** Niveau du jour : son rang dans le programme, et son nom tel qu'affiché ce jour-là. */
@@ -17,7 +20,7 @@ export interface Saisie {
   /** Demandée seulement en haut de la fourchette. */
   qualite: Qualite | null;
   tenue_s: number | null;
-  /** Nom donné par José (exercices de pied). */
+  /** Nom donné par José à un exercice de pied, jusqu'au 30/12/2026 ; plus utilisé depuis. */
   nom: string | null;
 }
 
@@ -49,6 +52,15 @@ export function decocher(
   return reglee ? { ...saisie, fait: false } : null;
 }
 
+/** Le jour avec cette saisie à la place de l'ancienne ; null la retire. */
+export function avecSaisie(jour: Jour, exercice: string, saisie: Saisie | null): Jour {
+  const autres = Object.entries(jour.saisies).filter(([autre]) => autre !== exercice);
+  return {
+    ...jour,
+    saisies: Object.fromEntries(saisie ? [...autres, [exercice, saisie] as const] : autres),
+  };
+}
+
 /** Un jour où José n'a rien noté ni choisi n'a pas à être gardé. */
 export const estVide = (jour: Jour): boolean =>
   jour.off === null && jour.lettre === null && Object.keys(jour.saisies).length === 0;
@@ -60,8 +72,10 @@ export const estVide = (jour: Jour): boolean =>
 export const memePeriode = (programme: Programme, a: DateIso, b: DateIso): boolean =>
   a >= programme.debut === b >= programme.debut;
 
-export const exercicesDe = (categorie: Categorie, lettre: Lettre): string[] =>
-  Array.isArray(categorie.exercices) ? categorie.exercices : categorie.exercices[lettre];
+export const exercicesDe = (
+  { exercices }: Pick<Categorie, 'exercices'>,
+  lettre: Lettre,
+): string[] => (Array.isArray(exercices) ? exercices : exercices[lettre]);
 
 /** La séance faite ce jour-là : au moins un exercice de force entamé. */
 export function lettreFaite(programme: Programme, jour: Jour | undefined): Lettre | null {

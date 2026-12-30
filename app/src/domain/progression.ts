@@ -40,7 +40,52 @@ export function nomDuNiveau(niveau: NiveauDExercice | undefined): string | null 
 
 const saisies = (s: Saisie): number[] => s.valeurs.filter((v): v is number => v !== null);
 
-/** Toutes les séries demandées en haut de la fourchette (et la tenue au plus long, s'il y en a une). */
+/** Un seul niveau et une seule valeur visée : rien à monter ni à descendre. */
+const dosageFixe = ({ niveaux }: Exercice): boolean =>
+  niveaux?.length === 1 && niveaux[0]?.min === niveaux[0]?.max;
+
+/**
+ * Toutes les séries obligatoires ont une valeur. Deux pieds : un des deux peut rester vide, mais
+ * pas à moitié.
+ */
+export function seriesFaites(
+  ex: Exercice,
+  niveau: number,
+  valeurs: readonly (number | null)[],
+): boolean {
+  const obligatoires = ex.series_min ?? ex.series ?? 0;
+  const parPied = ex.niveaux?.[niveau]?.par_pied ?? false;
+  const cotes = parPied
+    ? [valeurs.slice(0, ex.series), valeurs.slice(ex.series)]
+    : [valeurs.slice()];
+  const remplies = cotes.map((c) => c.filter((v) => v !== null).length);
+  return (
+    remplies.some((n) => n >= obligatoires) && remplies.every((n) => n === 0 || n >= obligatoires)
+  );
+}
+
+/** Les mêmes valeurs quand le niveau passe d'un pied à deux, ou l'inverse (le plus faible reste). */
+export function adapterLesValeurs(
+  ex: Exercice,
+  valeurs: (number | null)[],
+  de: number,
+  vers: number,
+): (number | null)[] {
+  const avant = ex.niveaux?.[de]?.par_pied ?? false;
+  const apres = ex.niveaux?.[vers]?.par_pied ?? false;
+  if (avant === apres) return valeurs;
+  if (apres) return [...valeurs, ...valeurs];
+  const gauche = valeurs.slice(0, ex.series);
+  return gauche.map((g, i) => {
+    const d = valeurs[gauche.length + i] ?? null;
+    return g === null ? d : d === null ? g : Math.min(g, d);
+  });
+}
+
+/**
+ * Toutes les séries demandées en haut de la fourchette, pour les deux pieds s'il y a lieu (et la
+ * tenue au plus long, s'il y en a une).
+ */
 export function auHaut(ex: Exercice, s: Saisie): boolean {
   const n = ex.niveaux?.[s.niveau];
   if (!n || !s.fait) return false;
@@ -95,7 +140,7 @@ export function analyser(
   const { seances_pour_monter: requis, seances_pour_descendre } = programme.progression;
   const rien: Analyse = { hauts: 0, requis, proposition: null, plafond: false, pas_avant: null };
   const ex = programme.exercices[etat.exercice];
-  if (!ex?.niveaux) return rien;
+  if (!ex?.niveaux || dosageFixe(ex)) return rien;
 
   const recentes = seancesDe(programme, etat.exercice, jours, date).filter(
     (s) => s.saisie.niveau === etat.niveau && s.date >= compteDepuis(programme, etat, date),
@@ -160,7 +205,7 @@ export function demanderLaQualite(
 }
 
 export interface Cibles {
-  /** Une valeur proposée par série ; null pour une série facultative. */
+  /** Une valeur proposée par série, et par pied s'il y a lieu ; null pour une série facultative. */
   valeurs: (number | null)[];
   tenue_s: number | null;
   /** Date de la dernière séance au même niveau, d'où viennent ces valeurs. */
@@ -179,7 +224,8 @@ export function ciblesDuJour(
   const n = ex?.niveaux?.[niveau];
   if (!ex || !n) return { valeurs: [], tenue_s: null, derniere: null };
   const depart = niveau === 0 && ex.depart ? ex.depart : n.min;
-  const obligatoires = ex.series_min ?? ex.series ?? 1;
+  const series = ex.series ?? 1;
+  const obligatoires = ex.series_min ?? series;
   let derniere: { date: DateIso; saisie: Saisie } | null = null;
   for (const j of jours) {
     const saisie = j.saisies[id];
@@ -188,8 +234,8 @@ export function ciblesDuJour(
   }
   return {
     valeurs: Array.from(
-      { length: ex.series ?? 1 },
-      (_, i) => derniere?.saisie.valeurs[i] ?? (i < obligatoires ? depart : null),
+      { length: n.par_pied ? 2 * series : series },
+      (_, i) => derniere?.saisie.valeurs[i] ?? (i % series < obligatoires ? depart : null),
     ),
     tenue_s: ex.tenue_s ? (derniere?.saisie.tenue_s ?? ex.tenue_s.depart) : null,
     derniere: derniere?.date ?? null,

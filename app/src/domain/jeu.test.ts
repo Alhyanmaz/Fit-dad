@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { coutDuNiveau, ETAPES, FORCES, QUETES } from '../data/jeu';
+import { soinsDe } from './blessures';
 import { jour, programme, saisie, seance } from './essais';
 import {
   bilanDXp,
@@ -27,9 +28,10 @@ describe('les données du jeu suivent le programme', () => {
       );
   });
 
-  it('les forces réunissent tous les exercices qui ont plusieurs niveaux', () => {
+  it('les forces réunissent tous les exercices de la séance qui ont plusieurs niveaux', () => {
+    const soins = soinsDe(programme);
     const aNiveaux = Object.entries(programme.exercices)
-      .filter(([, ex]) => (ex.niveaux?.length ?? 0) > 1)
+      .filter(([id, ex]) => !soins.has(id) && (ex.niveaux?.length ?? 0) > 1)
       .map(([id]) => id);
     expect(FORCES.flatMap((f) => f.exercices).sort()).toEqual(aNiveaux.sort());
   });

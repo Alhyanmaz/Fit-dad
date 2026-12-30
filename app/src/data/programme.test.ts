@@ -68,6 +68,74 @@ describe('programme B1 (docs/b1-note-de-cadrage.md)', () => {
   });
 });
 
+describe('soins (docs/note-blessures.md)', () => {
+  const lecture = lireProgramme(programmeBrut);
+  if (!lecture.ok) throw new Error(lecture.erreurs.join('\n'));
+  const p = lecture.programme;
+
+  it('trois fiches ; le pied change avec la lettre', () => {
+    expect(p.soins.map((f) => [f.zone, f.exercices])).toEqual([
+      ['Pied et cheville', { A: ['mollet', 'eversion'], B: ['adduction', 'tibialis'] }],
+      ['Poignet', ['pouce_iso', 'poignet_inclinaison']],
+      ['Cou et épaules', ['chin_tuck', 'doorway']],
+    ]);
+  });
+
+  it('noms arbitrés par José les 29 et 30/12', () => {
+    const noms = (ids: string[]) => ids.map((id) => p.exercices[id]?.nom);
+    expect(noms(['mollet', 'eversion', 'adduction', 'tibialis'])).toEqual([
+      'Extension des mollets',
+      "Éversion de cheville à l'élastique",
+      "Adduction du pied à l'élastique",
+      'Relevé tibial',
+    ]);
+    expect(noms(['pouce_iso', 'poignet_inclinaison', 'chin_tuck', 'doorway'])).toEqual([
+      'Extension isométrique du pouce',
+      'Inclinaison radiale du poignet',
+      'Rétraction cervicale',
+      'Étirement pectoraux',
+    ]);
+    expect(
+      noms([
+        'corde',
+        'flow_rope',
+        'suitcase',
+        'l_sit',
+        'hang_knee_raise',
+        'hang',
+        'reverse_table_top',
+        'shadow',
+      ]),
+    ).toEqual([
+      'Corde à sauter',
+      'Rope flow',
+      'Suitcase march',
+      'Hang tuck L-sit',
+      'Hanging knee raise',
+      'Dead hang',
+      'Reverse tabletop',
+      'Shadowboxing',
+    ]);
+    expect(p.exercices.shadow?.note).toMatch(/^Sans sauts\./);
+  });
+
+  it('le soir garde l’équilibre, sans les deux exercices de pied à nommer', () => {
+    const pied = p.moments[2]?.categories.find((c) => c.id === 'pied');
+    expect(pied?.exercices).toEqual(['equilibre_soir']);
+    expect(p.exercices.equilibre_soir?.note).toMatch(/short foot/);
+    expect(p.exercices.pied_1).toBeUndefined();
+  });
+
+  it('refuse un soin inconnu, ou rangé aussi dans la séance', () => {
+    const faux = copie();
+    faux.soins[1].exercices = ['course', 'hang'];
+    const erreurs = erreursDe(faux);
+    expect(erreurs).toMatch(/soins › 1 › exercices : exercice inconnu : « course »/);
+    expect(erreurs).toMatch(/« hang » apparaît deux fois le jour A/);
+    expect(erreurs).toMatch(/exercices › pouce_iso : exercice cité nulle part/);
+  });
+});
+
 describe('le schéma refuse un programme fautif, avec un message en français', () => {
   it('fichier qui n’est pas un objet, clé inconnue', () => {
     expect(erreursDe([])).toMatch(/objet/i);
@@ -81,7 +149,7 @@ describe('le schéma refuse un programme fautif, avec un message en français', 
     const erreurs = erreursDe(p);
     expect(erreurs).toMatch(/exercice inconnu : « course »/);
     expect(erreurs).toMatch(/« hang » apparaît deux fois le jour A/);
-    expect(erreurs).toMatch(/exercices › marche : exercice cité dans aucune catégorie/);
+    expect(erreurs).toMatch(/exercices › marche : exercice cité nulle part/);
   });
 
   it('fourchette inversée, niveaux absents, charges du swing', () => {

@@ -1,5 +1,6 @@
 import { coutDuNiveau, ETAPES, FORCES, QUETES, XP_DE_RECORD, type Quete } from '../data/jeu';
 import type { Categorie, Programme } from '../data/schema';
+import { soinsDe } from './blessures';
 import { ajouterJours, joursEntre, type DateIso } from './dates';
 import type { EtatDeNiveau } from './progression';
 import { categoriesDuJour, exercicesDe, memePeriode, type Jour, type Lettre } from './seance';
@@ -197,16 +198,20 @@ export interface Exploit {
   niveau: number;
 }
 
-/** La première séance faite à chaque niveau gagné, de la plus récente à la plus ancienne. */
+/**
+ * La première séance faite à chaque niveau gagné, de la plus récente à la plus ancienne. Les soins
+ * n'en sont pas.
+ */
 export function exploits(programme: Programme, jours: readonly Jour[], date: DateIso): Exploit[] {
   const vus = new Map<string, Exploit>();
+  const soins = soinsDe(programme);
   const periode = jours
     .filter((j) => memePeriode(programme, j.date, date))
     .sort((a, b) => (a.date < b.date ? -1 : 1));
   for (const j of periode)
     for (const [exercice, s] of Object.entries(j.saisies)) {
       const cle = `${exercice}:${s.niveau}`;
-      if (s.fait && s.niveau > 0 && !vus.has(cle))
+      if (s.fait && s.niveau > 0 && !soins.has(exercice) && !vus.has(cle))
         vus.set(cle, { date: j.date, exercice, niveau: s.niveau });
     }
   return [...vus.values()].reverse();

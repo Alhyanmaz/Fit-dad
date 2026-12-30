@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Programme } from '../data/schema';
+import type { Fiche } from '../domain/blessures';
 import type { DateIso } from '../domain/dates';
 import type { TestDeCycle } from '../domain/jeu';
 import { niveauDeDepart, type EtatDeNiveau } from '../domain/progression';
@@ -26,6 +27,8 @@ export interface Carnet {
   jours: Jour[];
   /** Tests de fin de cycle, commencés ou finis. */
   tests: TestDeCycle[];
+  /** Fiches de blessure écrites par José ; une zone du programme sans fiche n'y est pas. */
+  blessures: Fiche[];
   options: Options;
   /** Un import peut encore être annulé. */
   annulable: boolean;
@@ -34,6 +37,8 @@ export interface Carnet {
   modifierJour: (jour: Jour) => void;
   modifierNiveau: (etat: EtatDeNiveau) => void;
   modifierTest: (test: TestDeCycle) => void;
+  modifierFiche: (fiche: Fiche) => void;
+  supprimerFiche: (id: string) => void;
   modifierOptions: (options: Options) => void;
   /** Tout ce qui est enregistré, octobre compris, pour l'export. */
   lireTout: () => Promise<Donnees>;
@@ -71,13 +76,14 @@ export function useCarnet(programme: Programme | null): ChargeDuCarnet {
   if (erreur) return { etat: 'erreur', message: erreur };
   if (!donnees || !programme) return { etat: 'charge' };
 
-  const { jours, niveaux, tests } = donnees;
+  const { jours, niveaux, tests, blessures } = donnees;
   const options = { ...optionsVides(), ...donnees.options };
   return {
     etat: 'pret',
     carnet: {
       jours,
       tests,
+      blessures,
       options,
       annulable,
       jour: (date) => jours.find((j) => j.date === date) ?? jourVide(date),
@@ -104,6 +110,16 @@ export function useCarnet(programme: Programme | null): ChargeDuCarnet {
           (d) => d && { ...d, tests: [...d.tests.filter((t) => t.cycle !== test.cycle), test] },
         );
         base.tests.put(test).catch(signaler);
+      },
+      modifierFiche: (fiche) => {
+        setDonnees(
+          (d) => d && { ...d, blessures: [...d.blessures.filter((f) => f.id !== fiche.id), fiche] },
+        );
+        base.blessures.put(fiche).catch(signaler);
+      },
+      supprimerFiche: (id) => {
+        setDonnees((d) => d && { ...d, blessures: d.blessures.filter((f) => f.id !== id) });
+        base.blessures.delete(id).catch(signaler);
       },
       modifierOptions: (nouvelles) => {
         setDonnees((d) => d && { ...d, options: nouvelles });
