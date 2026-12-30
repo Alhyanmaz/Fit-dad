@@ -1,6 +1,6 @@
-import type { Exercice, Programme } from '../data/schema';
+import type { Exercice, Programme, Soin } from '../data/schema';
 import type { DateIso } from './dates';
-import { exercicesDe, type Jour, type Lettre } from './seance';
+import { exercicesDe, lettreEntamee, lettreSuivante, type Jour, type Lettre } from './seance';
 
 /**
  * Onglet « Blessures » (docs/note-blessures.md) : une fiche par zone, deux exercices par jour. Les
@@ -64,18 +64,34 @@ export interface FicheDuJour {
   exercices: string[];
 }
 
+/**
+ * Un soin en deux listes alterne chaque jour, jour off compris, sans suivre la séance : la liste
+ * commencée aujourd'hui, sinon l'autre que la dernière fois.
+ */
+function lettreDuSoin(
+  programme: Programme,
+  soin: Soin,
+  jours: readonly Jour[],
+  date: DateIso,
+): Lettre {
+  const jour = jours.find((j) => j.date === date);
+  const commencee = jour && lettreEntamee(soin, jour);
+  return commencee ?? lettreSuivante(programme, jours, date, (j) => lettreEntamee(soin, j));
+}
+
 /** Les fiches à suivre, puis les guéries ; celles du programme d'abord, puis les ajouts de José. */
 export function fichesDuJour(
   programme: Programme,
   fiches: readonly Fiche[],
-  lettre: Lettre,
+  jours: readonly Jour[],
+  date: DateIso,
 ): { actives: FicheDuJour[]; gueries: FicheDuJour[] } {
   const duProgramme = programme.soins.map((soin) => ({
     id: soin.id,
     zone: soin.zone,
     consigne: soin.consigne ?? null,
     fiche: fiches.find((f) => f.id === soin.id) ?? ficheVide(soin.id),
-    exercices: exercicesDe(soin, lettre),
+    exercices: exercicesDe(soin, lettreDuSoin(programme, soin, jours, date)),
   }));
   const numero = (f: Fiche) => Number(PERSO.exec(f.id)?.[1] ?? 0);
   const ajoutees = fiches

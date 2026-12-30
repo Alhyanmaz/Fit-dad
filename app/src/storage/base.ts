@@ -3,6 +3,7 @@ import type { Fiche } from '../domain/blessures';
 import type { DateIso } from '../domain/dates';
 import type { TestDeCycle } from '../domain/jeu';
 import type { EtatDeNiveau } from '../domain/progression';
+import type { Remarque } from '../domain/remarques';
 import { estVide, type Jour } from '../domain/seance';
 
 /**
@@ -42,11 +43,14 @@ export interface Donnees {
   tests: TestDeCycle[];
   /** Fiches de blessure écrites par José. */
   blessures: Fiche[];
+  /** Changements que José voudrait dans l'appli. */
+  remarques: Remarque[];
   options: Options;
   octobre: { journal: EntreeDOctobre[]; reglages: EntreeDOctobre[] };
 }
 
-type DonneesGardees = Omit<Donnees, 'blessures'> & Partial<Pick<Donnees, 'blessures'>>;
+type Nouvelles = 'blessures' | 'remarques';
+type DonneesGardees = Omit<Donnees, Nouvelles> & Partial<Pick<Donnees, Nouvelles>>;
 
 export class Base extends Dexie {
   /** Saisies de la v2 d'octobre : gardées et exportées, plus jamais affichées (26/12/2026). */
@@ -56,10 +60,11 @@ export class Base extends Dexie {
   niveaux!: Table<EtatDeNiveau, string>;
   tests!: Table<TestDeCycle, number>;
   blessures!: Table<Fiche, string>;
+  remarques!: Table<Remarque, number>;
   options!: Table<Options & { cle: 'options' }, string>;
   /**
-   * Copie de tout, faite juste avant un import, pour pouvoir l'annuler ; sans fiches de blessure
-   * si elle date d'avant la version 4.
+   * Copie de tout, faite juste avant un import, pour pouvoir l'annuler ; sans fiches ni
+   * remarques si elle date d'avant la version 4.
    */
   instantanes!: Table<{ cle: 'avant_import'; donnees: DonneesGardees }, string>;
 
@@ -73,7 +78,7 @@ export class Base extends Dexie {
       instantanes: 'cle',
     });
     this.version(3).stores({ tests: 'cycle' });
-    this.version(4).stores({ blessures: 'id' });
+    this.version(4).stores({ blessures: 'id', remarques: 'id' });
   }
 }
 
@@ -107,6 +112,7 @@ export async function toutLire(base: Base): Promise<Donnees> {
       base.niveaux,
       base.tests,
       base.blessures,
+      base.remarques,
       base.options,
       base.journal,
       base.reglages,
@@ -116,6 +122,7 @@ export async function toutLire(base: Base): Promise<Donnees> {
       niveaux: await base.niveaux.toArray(),
       tests: await base.tests.toArray(),
       blessures: await base.blessures.toArray(),
+      remarques: await base.remarques.toArray(),
       options: await lireOptions(base),
       octobre: {
         journal: await base.journal.toArray(),
@@ -131,11 +138,13 @@ async function ecrireTout(base: Base, donnees: DonneesGardees): Promise<void> {
     base.niveaux.clear(),
     base.tests.clear(),
     base.blessures.clear(),
+    base.remarques.clear(),
   ]);
   await base.jours.bulkPut(donnees.jours);
   await base.niveaux.bulkPut(donnees.niveaux);
   await base.tests.bulkPut(donnees.tests);
   await base.blessures.bulkPut(donnees.blessures ?? []);
+  await base.remarques.bulkPut(donnees.remarques ?? []);
   await ecrireOptions(base, donnees.options);
   // Octobre s'ajoute sans rien effacer : une sauvegarde faite ailleurs peut ne pas l'avoir.
   await base.journal.bulkPut(donnees.octobre.journal);

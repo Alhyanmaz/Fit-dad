@@ -14,7 +14,7 @@ Coder à partir de `main`, pas de `v2` : `v2` contient des images que José ne v
 | Vie privée | Dépôt public : le code et les notes ne citent que des zones. Nom, côté, date et avis reçu se tapent sur le téléphone |
 | Pied | Deux exercices par jour, en alternance A et B |
 | Exercices de pied à nommer (`pied_1`, `pied_2`) | Retirés du soir, remplacés par les quatre ci-dessous |
-| Alternance | La même lettre que la Séance du jour |
+| Alternance | Chaque jour, dimanche compris, sans suivre la lettre de la Séance (José, 30/12) |
 | Bandes | Trois crans, que José renomme sur le téléphone |
 | Matin | Aucun changement, corde et burpees compris |
 | Noms | Arbitrés par José le 29/12/2026, un par un : tableaux ci-dessous |

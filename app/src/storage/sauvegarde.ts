@@ -81,6 +81,9 @@ const fichier = z.object({
         }),
       )
       .default([]),
+    remarques: z
+      .array(z.object({ id: nombre, le: date, ecran: z.string(), texte: z.string() }))
+      .default([]),
     options: z.object({
       noms: z.record(z.string(), z.string()),
       minuteurs: z.record(

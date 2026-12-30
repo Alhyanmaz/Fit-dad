@@ -4,7 +4,6 @@ import { lireProgramme, programmeBrut } from '../data/programme';
 import { fichesDuJour, resteAFaire } from '../domain/blessures';
 import type { DateIso } from '../domain/dates';
 import { position } from '../domain/jeu';
-import { lettreDuJour } from '../domain/seance';
 import type { MinuteurRegle } from '../storage/base';
 import { etapeIllustree } from './avatars';
 import { Blessures } from './Blessures';
@@ -12,8 +11,9 @@ import { useCarnet } from './carnet';
 import { Heros, type Ancre } from './Heros';
 import type { Intervalle } from './libelles';
 import { Minuteur, type DemandeDeMinuteur } from './Minuteur';
-import { NavBas, type Ecran } from './NavBas';
+import { ECRANS, NavBas, type Ecran } from './NavBas';
 import { NouvelleEtape } from './NouvelleEtape';
+import { Remarques } from './Remarques';
 import { Seance } from './Seance';
 
 /** Nombre d'erreurs affichées au plus ; le reste est résumé. */
@@ -37,6 +37,8 @@ export function App() {
   const [minuteur, setMinuteur] = useState<{ demande: DemandeDeMinuteur; numero: number } | null>(
     null,
   );
+  /** Le panneau des changements souhaités est ouvert, par-dessus l'écran en cours. */
+  const [remarques, setRemarques] = useState(false);
   const charge = useCarnet(programme);
 
   // Quand l'appli revient au premier plan le lendemain, elle s'ouvre sur le nouveau jour.
@@ -101,11 +103,7 @@ export function App() {
 
   const demander = (demande: DemandeDeMinuteur) =>
     setMinuteur({ demande, numero: (minuteur?.numero ?? 0) + 1 });
-  const soins = fichesDuJour(
-    programme,
-    carnet.blessures,
-    lettreDuJour(programme, carnet.jours, aujourdhui),
-  );
+  const soins = fichesDuJour(programme, carnet.blessures, carnet.jours, aujourdhui);
 
   return (
     <div className={`cour${minuteur ? ' avec-minuteur' : ''}`}>
@@ -155,7 +153,16 @@ export function App() {
         ecran={ecran}
         soins={resteAFaire(soins.actives, carnet.jour(aujourdhui))}
         surEcran={(vers) => allerA(vers)}
+        surRemarque={() => setRemarques(true)}
       />
+      {remarques && (
+        <Remarques
+          carnet={carnet}
+          ecran={ECRANS.find((e) => e.id === ecran)?.nom ?? ''}
+          aujourdhui={aujourdhui}
+          surFermer={() => setRemarques(false)}
+        />
+      )}
     </div>
   );
 }

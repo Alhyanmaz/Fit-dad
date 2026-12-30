@@ -12,13 +12,14 @@ import {
   type FicheDuJour,
 } from '../domain/blessures';
 import type { DateIso } from '../domain/dates';
-import { avecSaisie, estJourOff, etatDe, lettreDuJour } from '../domain/seance';
+import { avecSaisie, etatDe } from '../domain/seance';
 import type { Carnet } from './carnet';
 import { Fleur } from './decor';
 import { demandeDeMinuteur } from './demande';
 import { Exercice } from './Exercice';
-import { dateCourte, dateLongue, insecable, pluriel } from './libelles';
+import { dateCourte, dateLongue, pluriel } from './libelles';
 import type { DemandeDeMinuteur } from './Minuteur';
+import { Supprimer } from './Supprimer';
 
 const NOM_DU_COTE: Record<(typeof COTES)[number], string> = {
   gauche: 'côté gauche',
@@ -53,8 +54,7 @@ export function Blessures({
 }) {
   const { jours, blessures, options } = carnet;
   const jour = carnet.jour(date);
-  const lettre = lettreDuJour(programme, jours, date);
-  const { actives, gueries } = fichesDuJour(programme, blessures, lettre);
+  const { actives, gueries } = fichesDuJour(programme, blessures, jours, date);
   const soins = useMemo(
     () => programmeDesSoins(programme, blessures, options.noms),
     [programme, blessures, options.noms],
@@ -74,10 +74,7 @@ export function Blessures({
     <main className="ecran blessures">
       <header className="enseigne">
         <h1>Blessures</h1>
-        <p>
-          {dateLongue(date)} · {estJourOff(programme, jours, date) ? 'jour off, soins' : 'jour'}{' '}
-          {lettre}
-        </p>
+        <p>{dateLongue(date)}</p>
       </header>
 
       <div className="corps">
@@ -288,7 +285,6 @@ function MaFiche({
   aujourdhui: DateIso;
 }) {
   const [ouverte, setOuverte] = useState(false);
-  const [aSupprimer, setASupprimer] = useState(false);
   const { options } = carnet;
   const bandes = nomsAChanger(programme, fiche.id);
   const changer = (modif: Partial<Fiche>) => carnet.modifierFiche({ ...fiche, ...modif });
@@ -375,18 +371,10 @@ function MaFiche({
           )}
           {estSupprimable(fiche, carnet.jours) && (
             <div className="actions">
-              <button
-                type="button"
-                className={aSupprimer ? 'principal' : undefined}
-                onClick={() => (aSupprimer ? carnet.supprimerFiche(fiche.id) : setASupprimer(true))}
-              >
-                {aSupprimer ? insecable('Supprimer pour de bon ?') : 'Supprimer cette fiche'}
-              </button>
-              {aSupprimer && (
-                <button type="button" onClick={() => setASupprimer(false)}>
-                  Garder
-                </button>
-              )}
+              <Supprimer
+                libelle="Supprimer cette fiche"
+                surSupprimer={() => carnet.supprimerFiche(fiche.id)}
+              />
             </div>
           )}
         </div>

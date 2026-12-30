@@ -81,30 +81,42 @@ export const exercicesDe = (
 export function lettreFaite(programme: Programme, jour: Jour | undefined): Lettre | null {
   if (!jour) return null;
   const force = programme.moments.flatMap((m) => m.categories).find((c) => c.seance);
-  if (!force) return null;
-  for (const lettre of ['A', 'B'] as const)
-    if (exercicesDe(force, lettre).some((id) => saisieEntamee(jour.saisies[id]))) return lettre;
-  return null;
+  return force ? lettreEntamee(force, jour) : null;
 }
+
+/** La liste, A ou B, dont un exercice au moins est entamé ce jour-là. */
+export const lettreEntamee = (liste: Pick<Categorie, 'exercices'>, jour: Jour): Lettre | null =>
+  (['A', 'B'] as const).find((lettre) =>
+    exercicesDe(liste, lettre).some((id) => saisieEntamee(jour.saisies[id])),
+  ) ?? null;
 
 const autre = (lettre: Lettre): Lettre => (lettre === 'A' ? 'B' : 'A');
 
-/**
- * La lettre du jour : celle déjà commencée, sinon celle choisie par José, sinon « la suivante »
- * de la dernière séance faite. Un jour manqué ne décale rien.
- */
-export function lettreDuJour(programme: Programme, jours: readonly Jour[], date: DateIso): Lettre {
-  const jour = jours.find((j) => j.date === date);
-  const commencee = lettreFaite(programme, jour) ?? jour?.lettre;
-  if (commencee) return commencee;
+/** « La suivante » : l'autre lettre que la dernière fois. Un jour manqué ne décale rien. */
+export function lettreSuivante(
+  programme: Programme,
+  jours: readonly Jour[],
+  date: DateIso,
+  faite: (jour: Jour) => Lettre | null,
+): Lettre {
   let derniere: { date: DateIso; lettre: Lettre } | null = null;
   for (const j of jours) {
     if (j.date >= date || !memePeriode(programme, j.date, date)) continue;
     if (derniere && j.date < derniere.date) continue;
-    const lettre = lettreFaite(programme, j);
+    const lettre = faite(j);
     if (lettre) derniere = { date: j.date, lettre };
   }
   return derniere ? autre(derniere.lettre) : programme.premiere_lettre;
+}
+
+/**
+ * La lettre du jour : celle déjà commencée, sinon celle choisie par José, sinon « la suivante »
+ * de la dernière séance faite.
+ */
+export function lettreDuJour(programme: Programme, jours: readonly Jour[], date: DateIso): Lettre {
+  const jour = jours.find((j) => j.date === date);
+  const commencee = lettreFaite(programme, jour) ?? jour?.lettre;
+  return commencee ?? lettreSuivante(programme, jours, date, (j) => lettreFaite(programme, j));
 }
 
 const lundiDe = (date: DateIso): DateIso =>

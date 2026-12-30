@@ -1,7 +1,15 @@
 import { expect, it } from 'vitest';
 import type { Exercice } from '../data/schema';
 import { programme } from '../domain/essais';
-import { dateCourte, dateLongue, dosage, dosageDuSoin, insecable, valeursTexte } from './libelles';
+import {
+  dateCourte,
+  dateLongue,
+  dosage,
+  dosageDuSoin,
+  insecable,
+  texteDesRemarques,
+  valeursTexte,
+} from './libelles';
 
 const exercice = (id: string): Exercice => {
   const ex = programme.exercices[id];
@@ -42,4 +50,17 @@ it('valeurs notées : pied gauche et pied droit séparés', () => {
   expect(texte('eversion', 0, [14, 13, 12, null, null, null])).toBe('gauche 14 · 13 · 12');
   expect(texte('ring_rows', 0, [12, 11])).toBe('12 · 11');
   expect(texte('hang', 0, [60, null])).toBe('60 s');
+});
+
+it('remarques copiées : une par ligne, avec l’écran et la date, et rien d’autre', () => {
+  expect(
+    texteDesRemarques([
+      { id: 2, le: '2027-01-05', ecran: 'Blessures', texte: 'Deux\nlignes' },
+      { id: 1, le: '2027-01-04', ecran: 'Séance', texte: 'Timer plus gros' },
+    ]),
+  ).toBe(
+    'Changements souhaités dans Fit-dad :\n\n' +
+      '1. Séance, 4 janvier : Timer plus gros\n' +
+      '2. Blessures, 5 janvier : Deux\nlignes',
+  );
 });

@@ -3,6 +3,7 @@ import type { Programme } from '../data/schema';
 import type { Fiche } from '../domain/blessures';
 import type { DateIso } from '../domain/dates';
 import type { TestDeCycle } from '../domain/jeu';
+import type { Remarque } from '../domain/remarques';
 import { niveauDeDepart, type EtatDeNiveau } from '../domain/progression';
 import { jourVide, type Jour } from '../domain/seance';
 import {
@@ -29,6 +30,8 @@ export interface Carnet {
   tests: TestDeCycle[];
   /** Fiches de blessure écrites par José ; une zone du programme sans fiche n'y est pas. */
   blessures: Fiche[];
+  /** Changements que José voudrait dans l'appli. */
+  remarques: Remarque[];
   options: Options;
   /** Un import peut encore être annulé. */
   annulable: boolean;
@@ -39,6 +42,8 @@ export interface Carnet {
   modifierTest: (test: TestDeCycle) => void;
   modifierFiche: (fiche: Fiche) => void;
   supprimerFiche: (id: string) => void;
+  modifierRemarque: (remarque: Remarque) => void;
+  supprimerRemarque: (id: number) => void;
   modifierOptions: (options: Options) => void;
   /** Tout ce qui est enregistré, octobre compris, pour l'export. */
   lireTout: () => Promise<Donnees>;
@@ -76,7 +81,7 @@ export function useCarnet(programme: Programme | null): ChargeDuCarnet {
   if (erreur) return { etat: 'erreur', message: erreur };
   if (!donnees || !programme) return { etat: 'charge' };
 
-  const { jours, niveaux, tests, blessures } = donnees;
+  const { jours, niveaux, tests, blessures, remarques } = donnees;
   const options = { ...optionsVides(), ...donnees.options };
   return {
     etat: 'pret',
@@ -84,6 +89,7 @@ export function useCarnet(programme: Programme | null): ChargeDuCarnet {
       jours,
       tests,
       blessures,
+      remarques,
       options,
       annulable,
       jour: (date) => jours.find((j) => j.date === date) ?? jourVide(date),
@@ -120,6 +126,20 @@ export function useCarnet(programme: Programme | null): ChargeDuCarnet {
       supprimerFiche: (id) => {
         setDonnees((d) => d && { ...d, blessures: d.blessures.filter((f) => f.id !== id) });
         base.blessures.delete(id).catch(signaler);
+      },
+      modifierRemarque: (remarque) => {
+        setDonnees(
+          (d) =>
+            d && {
+              ...d,
+              remarques: [...d.remarques.filter((r) => r.id !== remarque.id), remarque],
+            },
+        );
+        base.remarques.put(remarque).catch(signaler);
+      },
+      supprimerRemarque: (id) => {
+        setDonnees((d) => d && { ...d, remarques: d.remarques.filter((r) => r.id !== id) });
+        base.remarques.delete(id).catch(signaler);
       },
       modifierOptions: (nouvelles) => {
         setDonnees((d) => d && { ...d, options: nouvelles });

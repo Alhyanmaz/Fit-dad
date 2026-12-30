@@ -7,7 +7,9 @@ import {
   nouvelleFiche,
   programmeDesSoins,
   resteAFaire,
+  soinsDe,
 } from './blessures';
+import { ajouterJours } from './dates';
 import { jour, programme, saisie, seance } from './essais';
 import { bilanDXp, exploits } from './jeu';
 import {
@@ -20,30 +22,56 @@ import {
   niveauDeDepart,
   seriesFaites,
 } from './progression';
-import type { Saisie } from './seance';
+import type { Jour, Saisie } from './seance';
 
-const ids = (lettre: 'A' | 'B') =>
-  fichesDuJour(programme, [], lettre).actives.map((f) => f.exercices);
+const LUNDI = '2027-01-04';
+const pied = (jours: Jour[], date: string) =>
+  fichesDuJour(programme, [], jours, date).actives[0]?.exercices;
+const PIED_A = ['mollet', 'eversion'];
+const PIED_B = ['adduction', 'tibialis'];
 
 describe('fiches du jour (docs/note-blessures.md)', () => {
-  it('trois fiches, deux exercices chacune ; le pied alterne avec la lettre du jour', () => {
-    expect(fichesDuJour(programme, [], 'A').actives.map((f) => f.zone)).toEqual([
-      'Pied et cheville',
-      'Poignet',
-      'Cou et épaules',
+  it('trois fiches, deux exercices chacune, dès le premier jour', () => {
+    const { actives } = fichesDuJour(programme, [], [], LUNDI);
+    expect(actives.map((f) => [f.zone, f.exercices])).toEqual([
+      ['Pied et cheville', PIED_A],
+      ['Poignet', ['pouce_iso', 'poignet_inclinaison']],
+      ['Cou et épaules', ['chin_tuck', 'doorway']],
     ]);
-    const poignet = ['pouce_iso', 'poignet_inclinaison'];
-    const cou = ['chin_tuck', 'doorway'];
-    expect(ids('A')).toEqual([['mollet', 'eversion'], poignet, cou]);
-    expect(ids('B')).toEqual([['adduction', 'tibialis'], poignet, cou]);
+  });
+
+  it('le pied alterne chaque jour, dimanches compris, quelle que soit la séance', () => {
+    const jours: Jour[] = [];
+    const suite: unknown[] = [];
+    for (let i = 0; i < 15; i++) {
+      const date = ajouterJours(LUNDI, i);
+      const exercices = pied(jours, date);
+      suite.push(exercices);
+      // Une séance A chaque jour sauf le dimanche : elle ne doit rien changer au pied.
+      const force = i % 7 === 6 ? {} : seance(date, 'A').saisies;
+      jours.push(jour(date, { ...force, [exercices?.[0] ?? '']: saisie([12]) }));
+    }
+    expect(suite).toEqual(suite.map((_, i) => (i % 2 ? PIED_B : PIED_A)));
+  });
+
+  it('un jour sans soin du pied ne décale rien : jamais deux fois les mêmes de suite', () => {
+    const jours = [jour(LUNDI, { eversion: saisie([12]) }), seance('2027-01-05', 'B')];
+    expect(pied(jours, '2027-01-05')).toEqual(PIED_B);
+    expect(pied(jours, '2027-01-06')).toEqual(PIED_B);
+  });
+
+  it('le pied commencé garde ses exercices toute la journée ; le 04/01 repart du début', () => {
+    expect(pied([jour(LUNDI, { mollet: saisie([8]) })], LUNDI)).toEqual(PIED_A);
+    const essai = [jour('2027-01-03', { mollet: saisie([8]) })];
+    expect(pied(essai, LUNDI)).toEqual(PIED_A);
   });
 
   it('« Guérie » range la fiche, « Rouvrir » la ramène', () => {
     const guerie = { ...ficheVide('poignet'), nom: 'Essai', guerie_le: '2027-02-01' };
-    const { actives, gueries } = fichesDuJour(programme, [guerie], 'A');
+    const { actives, gueries } = fichesDuJour(programme, [guerie], [], LUNDI);
     expect(actives.map((f) => f.id)).toEqual(['pied', 'cou']);
     expect(gueries.map((f) => f.id)).toEqual(['poignet']);
-    const rouverte = fichesDuJour(programme, [{ ...guerie, guerie_le: null }], 'A');
+    const rouverte = fichesDuJour(programme, [{ ...guerie, guerie_le: null }], [], LUNDI);
     expect(rouverte.actives.map((f) => f.id)).toEqual(['pied', 'poignet', 'cou']);
     expect(rouverte.actives[1]?.fiche.nom).toBe('Essai');
   });
@@ -66,7 +94,7 @@ describe('fiches du jour (docs/note-blessures.md)', () => {
       ],
     });
     expect([fiche.id, autre.id]).toEqual(['perso_1', 'perso_2']);
-    const { actives } = fichesDuJour(programme, [autre, fiche], 'B');
+    const { actives } = fichesDuJour(programme, [autre, fiche], [], LUNDI);
     expect(actives.slice(3).map((f) => [f.zone, f.exercices])).toEqual([
       ['Genou', ['perso_1_1', 'perso_1_2']],
       ['Coude', ['perso_2_2']],
@@ -91,7 +119,7 @@ describe('fiches du jour (docs/note-blessures.md)', () => {
   it('le chiffre de l’onglet : ce qui reste aujourd’hui, sans les fiches guéries', () => {
     const reste = (guerie_le: string | null, faits: Record<string, Saisie>) =>
       resteAFaire(
-        fichesDuJour(programme, [{ ...ficheVide('cou'), guerie_le }], 'A').actives,
+        fichesDuJour(programme, [{ ...ficheVide('cou'), guerie_le }], [], LUNDI).actives,
         jour('2027-01-04', faits),
       );
     expect(reste(null, {})).toBe(6);
@@ -236,7 +264,7 @@ describe('les soins ne touchent pas au jeu', () => {
   it('l’expérience d’un jour est la même avec et sans soins', () => {
     const date = '2027-01-04';
     const seule = seance(date, 'A');
-    const saisies = Object.fromEntries(ids('A').flatMap((f) => f.map((id) => [id, saisie([15])])));
+    const saisies = Object.fromEntries([...soinsDe(programme)].map((id) => [id, saisie([15])]));
     const avec = { ...seule, saisies: { ...seule.saisies, ...saisies } };
     expect(bilanDXp(programme, [avec], date)).toEqual(bilanDXp(programme, [seule], date));
   });

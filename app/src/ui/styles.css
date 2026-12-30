@@ -831,6 +831,42 @@ input::placeholder {
   resize: vertical;
 }
 
+/* ---------- Changements souhaités ----------
+   En haut de l'écran : le clavier du téléphone couvre le bas. */
+
+.remarques {
+  width: 100%;
+  max-width: 40rem;
+  max-height: 100dvh;
+  margin: 0 auto auto;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem 1.25rem;
+  overflow-y: auto;
+  border: 0;
+  border-bottom: 3px solid var(--encre);
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.remarques[open],
+.remarques section,
+.remarque {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Le contour du champ actif ne doit pas toucher l'écran et la date écrits au-dessus. */
+.remarques .champ {
+  gap: 0.5rem;
+}
+
+.remarques::backdrop {
+  background: #14212ebb;
+}
+
+.remarque + .remarque {
+  margin-top: 1rem;
+}
+
 /* ---------- Héros ---------- */
 
 .grand {
@@ -1071,6 +1107,7 @@ input::placeholder {
   font-size: 1.1875rem;
 }
 
+.fermer,
 .minuteur-fermer {
   width: 44px;
   height: 44px;
@@ -1167,7 +1204,7 @@ input::placeholder {
   bottom: 0;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr 1.5fr;
+  grid-template-columns: 1fr 1fr 1.6fr 50px;
   height: calc(var(--hauteur-nav) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--nuit);
@@ -1184,6 +1221,17 @@ input::placeholder {
   color: #cfd3d6;
   font-family: var(--titres);
   font-size: 1.1875rem;
+}
+
+.noter svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
 }
 
 .reste {
@@ -1215,7 +1263,7 @@ input::placeholder {
 .nav-bas button[aria-current]::before {
   content: '';
   position: absolute;
-  inset: 9px 10px 7px;
+  inset: 9px 5px 7px;
   z-index: -1;
   border-radius: 5px;
   background: var(--rouge);

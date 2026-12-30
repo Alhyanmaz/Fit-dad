@@ -349,11 +349,12 @@ Détail dans `note-blessures.md`, qui réunit les trois notes du 29/12.
 
 - **Troisième onglet**, « Blessures ». Les soins se cochent là seulement et ne rapportent pas d'expérience. « Guérie » clôt une fiche : ni date de fin, ni bilan prévu.
 - **Vie privée** : le dépôt est public, il ne cite que des zones. Le nom, le côté, la date et l'avis reçu se tapent sur le téléphone.
-- **Pied** : deux exercices par jour, en alternance A et B, avec la lettre de la séance. Ils remplacent les deux exercices de pied à nommer du soir. L'équilibre du soir reste, « voûte tenue (short foot) ».
+- **Pied** : deux exercices par jour, en alternance parfaite (« pas de jour off », le 30/12) : une paire un jour, l'autre le lendemain, dimanche compris. Ils ne suivent plus la lettre de la séance. Ils remplacent les deux exercices de pied à nommer du soir. L'équilibre du soir reste, « voûte tenue (short foot) ».
 - **Poignet**, corrigé par José le 30/12 : extension isométrique du pouce et inclinaison radiale du poignet, une fois par jour chacune, dès le premier jour.
 - **Bandes** : trois crans, que José renomme sur le téléphone.
 - **Noms** : José a arbitré chaque nom. Un seul nom affiché, sans traduction dessous. Huit exercices de la séance changent de nom ; ni leur dosage ni leurs saisies ne changent.
 - **Matin** : rien ne change, corde et burpees compris.
+- **Changements souhaités** (30/12) : José les note dans l'appli.
 
 Choix de Claude [Interprétation], à corriger si besoin :
 
@@ -361,6 +362,8 @@ Choix de Claude [Interprétation], à corriger si besoin :
 - le chiffre dans le menu, la liste repliée des blessures guéries, la suppression d'une fiche ajoutée tant qu'aucun soin n'y est noté ;
 - la catégorie « Pied » du soir, réduite à l'équilibre, s'appelle « Équilibre » et passe de 6 à 2 min ;
 - les quatre niveaux du relevé tibial, repris d'octobre ; repos de 15 s entre les deux étirements des pectoraux ;
+- un jour sans soin du pied ne décale pas l'alternance : la paire du jour est toujours l'autre que la dernière faite ;
+- les changements se notent par un crayon dans le menu, sur tous les écrans, et partent par copier-coller : l'appli n'envoie rien (règle 7) ;
 - « Sans sauts » passe du nom du shadow à sa consigne.
 
-Technique : base Dexie en version 4 (`blessures`) ; les soins se notent dans le jour, avec le reste. Les sauvegardes faites avant se lisent toujours. L'expérience du Rituel du soir se partage entre cinq exercices au lieu de sept : seuls les jours d'essai déjà notés sont recalculés. Aucune dépendance ajoutée.
+Technique : base Dexie en version 4 (`blessures`, `remarques`) ; les soins se notent dans le jour, avec le reste. Les sauvegardes faites avant se lisent toujours. L'expérience du Rituel du soir se partage entre cinq exercices au lieu de sept : seuls les jours d'essai déjà notés sont recalculés. Aucune dépendance ajoutée.

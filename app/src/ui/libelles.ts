@@ -1,5 +1,6 @@
 import type { Exercice, ReglageDeMinuteur } from '../data/schema';
 import { versUtc, type DateIso } from '../domain/dates';
+import { remarquesACopier, type Remarque } from '../domain/remarques';
 import type { Saisie } from '../domain/seance';
 
 /** Libellés affichés à l'écran (sans règle métier). */
@@ -18,6 +19,15 @@ export const dateLongue = (date: DateIso): string =>
 /** « 4 janvier ». */
 export const dateCourte = (date: DateIso): string =>
   enTexte(date, { day: 'numeric', month: 'long' });
+
+/** Les changements souhaités, prêts à coller : une ligne numérotée par remarque. */
+export const texteDesRemarques = (remarques: readonly Remarque[]): string =>
+  [
+    'Changements souhaités dans Fit-dad :\n',
+    ...remarquesACopier(remarques).map(
+      (r, i) => `${i + 1}. ${r.ecran}, ${dateCourte(r.le)} : ${r.texte}`,
+    ),
+  ].join('\n');
 
 /** « 1 séance », « 3 séances ». */
 export const pluriel = (n: number, mot: string): string => `${n} ${mot}${n > 1 ? 's' : ''}`;
