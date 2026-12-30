@@ -1,6 +1,6 @@
 # Fit-dad v2, programme B1 : cahier des charges
 
-26/12/2026. Ce document décrit ce que fait l'appli. Le contenu de l'entraînement vient de la [note de cadrage B1](b1-note-de-cadrage.md) (elle prime), puis de la [séance A/B](b1-seance-ab.md). La SPEC et le programme d'octobre sont archivés dans `octobre/` : ils ne valent plus.
+26/12/2026, complété le 30/12/2026 (onglet « Blessures », §5.7). Ce document décrit ce que fait l'appli. Le contenu de l'entraînement vient de la [note de cadrage B1](b1-note-de-cadrage.md) (elle prime), puis de la [séance A/B](b1-seance-ab.md). La SPEC et le programme d'octobre sont archivés dans `octobre/` : ils ne valent plus.
 
 ## 1. Objet
 
@@ -36,7 +36,6 @@ Carnet d'entraînement personnel de José : une appli installée sur son Pixel, 
 - La case valide les valeurs affichées. Un second appui retire la coche : les valeurs réglées par José restent, celles qui étaient proposées redeviennent grises. Un exercice est fait quand toutes ses séries obligatoires ont une valeur.
 - Le niveau (charge ou variante) se change à la main à tout moment.
 - « ‹ » et « › » : compléter un jour passé.
-- Les deux exercices de pied portent le nom que José leur donne.
 
 ### 3.4 Minuteur
 
@@ -62,6 +61,8 @@ Avant le 04/01/2027, tout fonctionne et s'enregistre, mais rien ne compte ensuit
 - « Propre, avec environ 2 reps en réserve ? » est demandé seulement en haut de la fourchette, s'il y a un niveau au-dessus. Sans réponse, la séance ne compte pas pour monter.
 - Accepter : le niveau vaut à la séance suivante et repart du bas de la fourchette. Garder : il faut 3 nouvelles séances avant une autre proposition.
 - Swing : 5 × 10 ; un niveau de plus = une série de plus au kettlebell du dessus ; 4 semaines au moins par niveau.
+- Deux pieds (soins) : une valeur par série et par pied. Un des deux peut rester vide ; c'est la plus petite valeur qui décide.
+- Dosage fixe (soins du poignet, du cou et des épaules) : aucune hausse ni baisse proposée.
 - Deep squat : le contrepoids diminue (16 → 8 kg → poids du corps) quand les 2 × 2 min 30 sont tenues [Interprétation].
 
 ## 5. Écrans et jeu
@@ -72,6 +73,7 @@ Le jeu se calcule à partir de ce que José note. Il ne change jamais l'entraîn
 
 - **Séance** : tout tient dans une colonne à gauche, large de 60 % de l'écran environ ; le fond se voit à droite. De haut en bas : l'enseigne, sans panneau (date et séance, niveau et expérience), la cour entière dans un cadre, puis six quêtes, du matin au soir (§3). Le compte des séances de la semaine est dans Héros.
 - **Héros** : le guerrier en pied, le test de cycle quand il est à faire, « À décider », les forces, la semaine, l'année, les exploits, les tests, le détail par exercice, la sauvegarde (§6.3) et un lien vers la v1. Les courbes viendront après le 04/01.
+- **Blessures** : les fiches de blessure et leurs soins du jour (§5.7).
 - **Nouvelle étape** : la nouvelle image, l'ancienne en petit, ce qui est nouveau dans la cour. José appuie sur « Continuer ».
 
 ### 5.2 Étapes de l'avatar
@@ -95,10 +97,11 @@ Le jeu se calcule à partir de ce que José note. Il ne change jamais l'entraîn
 | Force | Circuit, et isométrie dès le 08/02 | 40 |
 | Power | Swing | 20 |
 | Marche | 30 min le midi | 10 |
-| Rituel du soir | Mobilité, pied, shadow | 20 |
+| Rituel du soir | Mobilité, équilibre, shadow | 20 |
 
 - Chaque exercice fait rapporte sa part de la quête. Battre sa dernière séance au même niveau, sur un exercice de force : 5 de plus.
 - Passer un niveau coûte 250 XP, puis 50 de plus à chaque fois, jusqu'à 750.
+- Les soins ne rapportent rien : ni expérience, ni exploit.
 - L'essai a son propre compte : tout repart de zéro le 04/01/2027.
 
 ### 5.5 Forces
@@ -116,6 +119,18 @@ Pousser, Tirer, Jambes, Gainage, Explosivité : un point par niveau gagné dans 
 - Polices Zen Antique, Zen Kaku Gothic New et Yuji Boku (trois kanji), licence libre OFL, intégrées à l'appli.
 - Téléphone d'abord, de 360 à 430 px ; textes de saisie à 16 px au moins, zones à toucher de 44 px (34 px de large pour les réglages du minuteur). Contraste de 4,5:1 au moins.
 
+### 5.7 Blessures
+
+Dosages et consignes dans la [note du 29/12](note-blessures.md).
+
+- Une fiche par zone, deux exercices par jour. Trois fiches de départ : « Pied et cheville », « Poignet », « Cou et épaules ». Le pied alterne A et B, avec la même lettre que la séance ; le poignet et le cou reviennent chaque jour, jour off compris.
+- Les soins se cochent ici seulement, à toute heure. Même saisie, même minuteur et même progression que la séance (§3.3, §3.4, §4) ; la hausse se valide dans la fiche, pas dans Héros.
+- Le chiffre du menu : les soins qui restent aujourd'hui. Pas de notification.
+- « Ma fiche » : nom, côté, date, avis reçu, et les noms des trois bandes élastiques. Ces notes restent sur le téléphone ; le programme, qui est public, ne cite que des zones.
+- « Guérie » range la fiche dans une liste repliée, « Rouvrir » la ramène ; les jours notés restent.
+- José peut ajouter une blessure : zone, nom, deux exercices avec leur dosage, en cases à cocher. Elle se supprime tant qu'aucun soin n'y est noté.
+- Ni score de douleur, ni consigne d'arrêt (§2, règle 6).
+
 ## 6. Données
 
 ### 6.1 Programme
@@ -124,7 +139,8 @@ Pousser, Tirer, Jambes, Gainage, Explosivité : un point par niveau gagné dans 
 
 ### 6.2 Stockage
 
-- IndexedDB (Dexie), base `fit-dad-v2`, version 3 : `jours`, `niveaux`, `tests` (répétitions max par cycle), `options`, `instantanes`.
+- IndexedDB (Dexie), base `fit-dad-v2`, version 4 : `jours` (soins compris), `niveaux`, `tests` (répétitions max par cycle), `blessures` (fiches), `options`, `instantanes`.
+- Les anciennes saisies des deux exercices de pied à nommer sont gardées et exportées, plus affichées.
 - `journal` et `reglages` : les saisies de la v2 d'octobre, gardées et exportées, plus affichées.
 - La v1 garde ses données dans le `localStorage`, clés `suivi_app_` : la v2 ne les lit pas, ne les écrit pas, ne les efface pas.
 

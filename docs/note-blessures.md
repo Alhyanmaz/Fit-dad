@@ -1,6 +1,6 @@
 # Note du 29/12/2026 : onglet « Blessures »
 
-Demande de José, **à coder, rien n'est encore fait**. Elle réunit les trois notes du même jour ([pied et cheville](note-pied-cheville.md), [poignet](note-poignet.md), [cou et épaules](note-chin-tuck-doorway.md)) et prime sur elles en cas d'écart.
+Demande de José. **Codée le 30/12/2026** sur la branche `ccr-5400ddd2-jcuhr3` ; l'état est dans `reprise.md`. Elle réunit les trois notes du même jour ([pied et cheville](note-pied-cheville.md), [poignet](note-poignet.md), [cou et épaules](note-chin-tuck-doorway.md)) et prime sur elles en cas d'écart.
 
 Coder à partir de `main`, pas de `v2` : `v2` contient des images que José ne veut pas encore en ligne.
 
