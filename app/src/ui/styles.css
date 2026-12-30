@@ -855,8 +855,8 @@ input::placeholder {
 }
 
 /* Le contour du champ actif ne doit pas toucher l'écran et la date écrits au-dessus. */
-.remarques .champ {
-  gap: 0.5rem;
+.remarques .champ textarea {
+  margin-top: 0.5rem;
 }
 
 .remarques::backdrop {
