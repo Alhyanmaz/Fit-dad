@@ -9,10 +9,13 @@ export type Qualite = 'propre' | 'echec';
 /** Ce que José saisit pour un exercice, un jour donné. */
 export interface Saisie {
   /**
-   * Une valeur par série, en répétitions ou en secondes ; null tant qu'elle n'est pas saisie.
+   * Une valeur par série faite, en répétitions ou en secondes (1 pour une simple case) ; null tant
+   * que la série n'est pas faite.
    * Niveau « par pied » : les séries du pied gauche, puis celles du pied droit.
    */
   valeurs: (number | null)[];
+  /** Valeurs réglées par José pour des séries qu'il a ensuite décochées. */
+  prevues?: (number | null)[] | undefined;
   fait: boolean;
   /** Niveau du jour : son rang dans le programme, et son nom tel qu'affiché ce jour-là. */
   niveau: number;
@@ -37,20 +40,6 @@ export const jourVide = (date: DateIso): Jour => ({ date, off: null, lettre: nul
 
 export const saisieEntamee = (s: Saisie | undefined): boolean =>
   s !== undefined && (s.fait || s.valeurs.some((v) => v !== null));
-
-/**
- * Décocher n'efface pas ce que José a réglé lui-même : seule la coche disparaît. Une saisie restée
- * aux valeurs proposées s'en va ; elles se réaffichent en gris.
- */
-export function decocher(
-  saisie: Saisie,
-  cibles: Pick<Saisie, 'valeurs' | 'tenue_s'>,
-): Saisie | null {
-  const reglee =
-    saisie.tenue_s !== cibles.tenue_s ||
-    saisie.valeurs.some((v, i) => v !== (cibles.valeurs[i] ?? null));
-  return reglee ? { ...saisie, fait: false } : null;
-}
 
 /** Le jour avec cette saisie à la place de l'ancienne ; null la retire. */
 export function avecSaisie(jour: Jour, exercice: string, saisie: Saisie | null): Jour {

@@ -1,0 +1,210 @@
+import { describe, expect, it } from 'vitest';
+import { jour, programme, saisie } from './essais';
+import { bilanDXp } from './jeu';
+import { ciblesDuJour } from './progression';
+import {
+  cocherExercice,
+  cocherSerie,
+  decocherExercice,
+  decocherSerie,
+  noterSerie,
+  noterTenue,
+  nomsDesSeries,
+  saisieDuJour,
+  serieFaite,
+} from './series';
+import { etatDe, lettreFaite, type Jour, type Saisie } from './seance';
+
+const LUNDI = '2027-01-04';
+
+/** Un exercice du 4 janvier, sur lequel on appuie comme sur le téléphone. */
+function essai(id: string, niveau = 0, depart?: Saisie, jours: Jour[] = []) {
+  const ex = programme.exercices[id];
+  if (!ex) throw new Error(id);
+  const cibles = ciblesDuJour(programme, id, niveau, jours, LUNDI);
+  let garde: Saisie | null = depart ?? null;
+  const lue = () => saisieDuJour(ex, niveau, garde ?? undefined);
+  return {
+    get saisie() {
+      return garde;
+    },
+    get faites() {
+      return Array.from({ length: ex.series ?? 0 }, (_, i) => serieFaite(ex, lue(), i));
+    },
+    cocher: (serie: number) => (garde = cocherSerie(ex, cibles, lue(), serie)),
+    decocher: (serie: number) => (garde = decocherSerie(ex, cibles, lue(), serie)),
+    toutCocher: () => (garde = cocherExercice(ex, cibles, lue())),
+    toutDecocher: () => (garde = decocherExercice(ex, cibles, lue())),
+    noter: (rang: number, v: number | null) => (garde = noterSerie(ex, cibles, lue(), rang, v)),
+    tenue: (v: number | null) => (garde = noterTenue(ex, cibles, lue(), v)),
+  };
+}
+
+describe('valider chaque série séparément', () => {
+  it('un tour le matin, l’autre le soir : fait au dernier seulement', () => {
+    const e = essai('ring_rows');
+    e.cocher(1);
+    expect(e.saisie).toMatchObject({ valeurs: [null, 10], fait: false });
+    expect(e.faites).toEqual([false, true]);
+    e.cocher(0);
+    expect(e.saisie).toMatchObject({ valeurs: [10, 10], fait: true });
+  });
+
+  it('régler une valeur coche sa série, et elle seule', () => {
+    const e = essai('ring_rows');
+    e.noter(0, 13);
+    expect(e.saisie).toMatchObject({ valeurs: [13, null], fait: false });
+    e.noter(0, null);
+    expect(e.saisie).toBeNull();
+  });
+
+  it('la case de l’exercice valide les séries qui restent, sans toucher aux autres', () => {
+    const e = essai('swing');
+    e.noter(1, 9);
+    e.toutCocher();
+    expect(e.saisie).toMatchObject({ valeurs: [10, 9, 10, 10, 10], fait: true });
+  });
+
+  it('décocher garde la valeur réglée, et la recocher la reprend', () => {
+    const e = essai('ring_rows');
+    e.noter(0, 13);
+    e.cocher(1);
+    e.decocher(0);
+    expect(e.saisie).toMatchObject({ valeurs: [null, 10], prevues: [13, null], fait: false });
+    e.cocher(0);
+    expect(e.saisie).toMatchObject({ valeurs: [13, 10], fait: true });
+    expect(e.saisie).not.toHaveProperty('prevues');
+  });
+
+  it('tout décocher garde aussi les valeurs réglées ; rien n’est plus commencé', () => {
+    const e = essai('ring_rows');
+    e.noter(0, 13);
+    e.cocher(1);
+    e.toutDecocher();
+    expect(e.saisie).toMatchObject({ valeurs: [null, null], prevues: [13, null], fait: false });
+    const j = jour(LUNDI, e.saisie ? { ring_rows: e.saisie } : {});
+    expect(lettreFaite(programme, j)).toBeNull();
+    expect(etatDe(['ring_rows'], j.saisies)).toBe('rien');
+  });
+
+  it('restée aux valeurs proposées, une saisie décochée disparaît', () => {
+    const e = essai('ring_rows');
+    e.cocher(0);
+    e.decocher(0);
+    expect(e.saisie).toBeNull();
+    e.toutCocher();
+    e.toutDecocher();
+    expect(e.saisie).toBeNull();
+  });
+
+  it('une série facultative se coche à part : la case de l’exercice ne la remplit pas', () => {
+    const e = essai('hang');
+    e.toutCocher();
+    expect(e.saisie).toMatchObject({ valeurs: [60, null], fait: true });
+    e.cocher(1);
+    expect(e.saisie).toMatchObject({ valeurs: [60, 60], fait: true });
+  });
+
+  it('une série commencée suffit pour la séance ; l’expérience attend la dernière', () => {
+    const e = essai('ring_rows');
+    const xp = () =>
+      bilanDXp(programme, [jour(LUNDI, e.saisie ? { ring_rows: e.saisie } : {})], LUNDI).total;
+    e.cocher(0);
+    expect(lettreFaite(programme, jour(LUNDI, { ring_rows: e.saisie as Saisie }))).toBe('A');
+    expect(xp()).toBe(0);
+    e.cocher(1);
+    expect(xp()).toBeGreaterThan(0);
+  });
+
+  it('régler la tenue ne valide aucune série', () => {
+    const e = essai('reverse_table_top');
+    e.tenue(15);
+    expect(e.saisie).toMatchObject({ valeurs: [null, null], tenue_s: 15, fait: false });
+    e.cocher(0);
+    expect(e.saisie).toMatchObject({ valeurs: [5, null], tenue_s: 15 });
+    e.decocher(0);
+    e.tenue(10);
+    expect(e.saisie).toBeNull();
+  });
+
+  it('la réponse « propre » s’efface si une série est décochée', () => {
+    const e = essai('ring_rows', 0, saisie([20, 20], { qualite: 'propre' }));
+    e.decocher(1);
+    expect(e.saisie?.qualite).toBeNull();
+  });
+});
+
+describe('deux pieds : une case par série', () => {
+  it('elle valide les deux pieds', () => {
+    const e = essai('eversion');
+    e.cocher(0);
+    expect(e.saisie?.valeurs).toEqual([12, null, null, 12, null, null]);
+    expect(e.faites).toEqual([true, false, false]);
+  });
+
+  it('un seul pied travaillé : elle ne remplit pas l’autre', () => {
+    const e = essai('eversion');
+    e.noter(0, 13);
+    expect(e.faites).toEqual([true, false, false]);
+    e.cocher(1);
+    e.toutCocher();
+    expect(e.saisie).toMatchObject({ valeurs: [13, 12, 12, null, null, null], fait: true });
+    e.toutDecocher();
+    e.toutCocher();
+    expect(e.saisie).toMatchObject({ valeurs: [13, 12, 12, null, null, null], fait: true });
+  });
+});
+
+describe('exercices sans valeur, en plusieurs séries', () => {
+  it('corde, crawl, burpees, équilibre, poignet : une case par série', () => {
+    const series = (id: string) => programme.exercices[id]?.series;
+    expect(
+      ['corde', 'crawl', 'burpees', 'equilibre_matin', 'equilibre_soir', 'poignet_inclinaison'].map(
+        series,
+      ),
+    ).toEqual([5, 5, 5, 2, 2, 2]);
+    expect(['reveil', 'flow_rope', 'marche', 'pouce_iso', 'shadow'].map(series)).toEqual(
+      Array(5).fill(undefined),
+    );
+    const e = essai('equilibre_matin');
+    e.cocher(0);
+    expect(e.saisie?.fait).toBe(false);
+    e.cocher(1);
+    expect(e.saisie?.fait).toBe(true);
+  });
+
+  it('les séries prennent leur nom dans le minuteur, quand chacune en a un', () => {
+    const noms = (id: string) => {
+      const ex = programme.exercices[id];
+      return ex && nomsDesSeries(ex);
+    };
+    expect(noms('equilibre_soir')).toEqual(['Pied gauche', 'Pied droit']);
+    expect(noms('crawl')).toHaveLength(5);
+    expect(noms('burpees')).toBeNull();
+    expect(noms('corde')).toBeNull();
+  });
+
+  it('un exercice d’un seul tenant garde sa seule case', () => {
+    const e = essai('flow_rope');
+    e.toutCocher();
+    expect(e.saisie).toMatchObject({ valeurs: [], fait: true });
+    e.toutDecocher();
+    expect(e.saisie).toBeNull();
+  });
+});
+
+describe('saisies d’avant le 31/12/2026', () => {
+  it('corde déjà cochée : ses cinq séries sont faites', () => {
+    const e = essai('corde', 0, saisie([]));
+    expect(e.faites).toEqual([true, true, true, true, true]);
+    e.decocher(4);
+    expect(e.saisie).toMatchObject({ valeurs: [1, 1, 1, 1, null], fait: false });
+  });
+
+  it('exercice décoché avec ses valeurs : aucune série faite, valeurs gardées', () => {
+    const e = essai('ring_rows', 0, saisie([13, 12], { fait: false }));
+    expect(e.faites).toEqual([false, false]);
+    e.toutCocher();
+    expect(e.saisie).toMatchObject({ valeurs: [13, 12], fait: true });
+  });
+});

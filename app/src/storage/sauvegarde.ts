@@ -27,6 +27,7 @@ const entreeDOctobre = z.record(z.string(), z.unknown());
 
 const saisie = z.object({
   valeurs: z.array(nombre.nullable()).max(20),
+  prevues: z.array(nombre.nullable()).max(20).optional(),
   fait: z.boolean(),
   niveau: nombre,
   variante: z.string().nullable(),

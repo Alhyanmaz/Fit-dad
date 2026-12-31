@@ -1,22 +1,24 @@
-# Reprise de la session (30/12/2026)
+# Reprise de la session (31/12/2026)
 
 ## État
 
+- **Une case par série** : codé le 31/12 sur la branche `ccr-5400ddd2-jcuhr3`, à partir de `main`. **Pas encore en ligne** : la fusion attend l'accord de José. Règles : `docs/SPEC.md` §3.3 ; décision : 31/12/2026.
 - **Onglet « Blessures », nouveaux noms des exercices et crayon « Changements souhaités » : codés et fusionnés dans `main` le 30/12**, avec l'accord de José. Règles : `docs/SPEC.md` §5.7 et §5.8 ; décisions : 29 et 30/12/2026.
 - La branche `v2` n'a pas ce code, et `main` n'a pas les images du printemps : ramener `main` dans `v2` avant d'y travailler.
 - **B1 et la refonte « La cour » sont fusionnés dans `main`** le 27/12, avec l'accord de José : programme A/B, progression à valider, minuteur, routine du réveil, sauvegarde, et maintenant six quêtes, avatar, expérience, forces et test de cycle, en deux onglets. Voir `docs/SPEC.md`.
 - **Deuxième fusion le 27/12**, avec l'accord de José : style « japonais moderne » avec le fond de José, Séance en une colonne à gauche pour voir ce fond, les quatre images d'hiver, et deux corrections (la case qui effaçait les répétitions ; la tête coupée sur l'écran « Nouvelle étape » après un test).
 - **Images** : étapes 1 à 4 en ligne. **Étapes 5 à 10, tout le printemps, sur la branche `v2`, pas encore en ligne** (José a dit non le 28/12 : il voulait d'abord d'autres barres parallèles sur l'image 10) : la 5 sert dès la fin du deuxième test, donc à partir du 08/03/2027 ; `v2/` n'est pas reconstruit. Les suivantes viennent de José, avec `docs/avatar-script-gemini.md`.
 - **En ligne** (`main`) : cette version sous `/v2/`, et la v1 à la racine, intacte. La branche `v2` a en plus les images 5 à 10, et le fond jusqu'en bas sur l'écran « Nouvelle étape ».
-- **Vérifié** : 114 tests ; dans le navigateur, parcours complet du 31/12 au 08/02, jeu, minuteur, réveil, écran de 360 px, hors ligne, et remplacement de la version d'octobre et de la version en ligne, déjà installées, sans perte de leurs saisies ; onglet « Blessures » et alternance du pied sur quatorze jours ; notes des changements ; export et import compris.
+- **Vérifié** : 128 tests ; dans le navigateur, parcours complet du 31/12 au 08/02, jeu, minuteur, réveil, écran de 360 px, hors ligne, et remplacement de la version d'octobre et de la version en ligne, déjà installées, sans perte de leurs saisies ; onglet « Blessures » et alternance du pied sur quatorze jours ; notes des changements ; export et import compris.
 - **Pas vérifié** : rien n'a encore tourné sur le Pixel (copie vers Claude Code, son du minuteur écran éteint, téléchargement du fichier, lisibilité en plein soleil).
 
 ## Prochaine étape
 
-1. **Du 27/12 au 03/01** : essai sur le Pixel, corrections. José voit le bandeau « Nouvelle version prête » et touche « Recharger ». Il note ses remarques avec le crayon, puis « Copier pour Claude ».
-2. **04/01/2027** : première séance, un jour A.
-3. **18/01** : l'avatar passe à l'étape 2. **01/02** : premier test. **Avant le 08/03**, semaine du deuxième test : mettre en ligne les images du printemps (build, tous les contrôles, accord de José).
-4. Ensuite : courbes par exercice, mesure hebdomadaire.
+1. **Accord de José, puis fusion** de la case par série dans `main`.
+2. **Du 27/12 au 03/01** : essai sur le Pixel, corrections. José voit le bandeau « Nouvelle version prête » et touche « Recharger ». Il note ses remarques avec le crayon, puis « Copier pour Claude ».
+3. **04/01/2027** : première séance, un jour A.
+4. **18/01** : l'avatar passe à l'étape 2. **01/02** : premier test. **Avant le 08/03**, semaine du deuxième test : mettre en ligne les images du printemps (build, tous les contrôles, accord de José).
+5. Ensuite : courbes par exercice, mesure hebdomadaire.
 
 ```
 Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le Pixel : …

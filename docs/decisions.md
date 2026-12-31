@@ -367,3 +367,13 @@ Choix de Claude [Interprétation], à corriger si besoin :
 - « Sans sauts » passe du nom du shadow à sa consigne.
 
 Technique : base Dexie en version 4 (`blessures`, `remarques`) ; les soins se notent dans le jour, avec le reste. Les sauvegardes faites avant se lisent toujours. L'expérience du Rituel du soir se partage entre cinq exercices au lieu de sept : seuls les jours d'essai déjà notés sont recalculés. Aucune dépendance ajoutée.
+
+## 31/12/2026 — une case par série (demande de José)
+
+José ne fait pas tous ses exercices d'une traite : il s'entraîne en micro-séances dans la journée. Chaque série se valide séparément (`SPEC.md` §3.3).
+
+- **Le programme ne change pas** : la note B1 garde la force en circuit, 60 s de repos au plus entre les deux tours. L'appli ne vérifie pas l'heure des séries.
+- **Conséquence signalée à José** : des tours espacés de plusieurs heures sont plus faciles que deux tours enchaînés [Interprétation]. Le haut de la fourchette, donc la proposition de monter, peut arriver plus tôt. La progression n'est pas modifiée ; José répond « Propre » ou non.
+- Choix de Claude [Interprétation] : un rond numéroté par série ; un point rouge sur un exercice commencé ; corde, crawl et burpees découpés aussi, sans changer leur dosage ; la routine du réveil garde sa case unique (décision du 26/12).
+
+Technique : `app/src/domain/series.ts`. Une série faite est une valeur dans `valeurs` ; une valeur réglée puis décochée attend dans `prevues`, facultatif. Pas de nouvelle version de la base ; les saisies d'avant se lisent toujours.

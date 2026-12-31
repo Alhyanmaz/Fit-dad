@@ -2,7 +2,7 @@
   "version_schema": 2,
   "meta": {
     "titre": "Carnet d'entraînement B1",
-    "version": "2026-12-30",
+    "version": "2026-12-31",
     "source": "docs/b1-note-de-cadrage.md (25/12/2026, prime en cas d'écart), puis docs/b1-seance-ab.md (19/12/2026) ; routine du réveil : page « Routine du réveil » de José (28/11/2026) ; soins et noms des exercices : docs/note-blessures.md (30/12/2026). Le programme d'octobre est archivé dans docs/octobre/.",
     "conventions": {
       "durees": "secondes dans les clés en _s ; minutes dans les clés en _min",
@@ -170,12 +170,16 @@
     "equilibre_matin": {
       "nom": "Équilibre unipodal",
       "saisie": "fait",
+      "series": 2,
+      "serie": "Série",
       "detail": "1 min par pied",
       "minuteur": { "travail_s": 60, "repos_s": 0, "tours": 2, "noms": ["Pied gauche", "Pied droit"] }
     },
     "corde": {
       "nom": "Corde à sauter",
       "saisie": "fait",
+      "series": 5,
+      "serie": "Série",
       "detail": "5 × 45 s / 15 s",
       "minuteur": { "travail_s": 45, "repos_s": 15, "tours": 5 }
     },
@@ -188,6 +192,8 @@
     "crawl": {
       "nom": "Crawl",
       "saisie": "fait",
+      "series": 5,
+      "serie": "Série",
       "detail": "5 × 1 min",
       "minuteur": {
         "travail_s": 60,
@@ -199,6 +205,8 @@
     "burpees": {
       "nom": "Burpees",
       "saisie": "fait",
+      "series": 5,
+      "serie": "Minute",
       "detail": "5 par minute, 5 min",
       "minuteur": { "travail_s": 60, "repos_s": 0, "tours": 5, "emom": true, "noms": ["5 burpees"] }
     },
@@ -374,6 +382,8 @@
     "equilibre_soir": {
       "nom": "Équilibre unipodal",
       "saisie": "fait",
+      "series": 2,
+      "serie": "Série",
       "detail": "1 min par pied",
       "note": "Voûte tenue (short foot).",
       "minuteur": { "travail_s": 60, "repos_s": 0, "tours": 2, "noms": ["Pied gauche", "Pied droit"] }
@@ -446,6 +456,8 @@
     "poignet_inclinaison": {
       "nom": "Relevé de poignet",
       "saisie": "fait",
+      "series": 2,
+      "serie": "Série",
       "detail": "2 séries × 10 reps lentes, sans charge",
       "note": "Avant-bras posé sur la tranche, main dans le vide, pouce relâché contre l'index. Monter puis descendre la main lentement, sans aller en bout de course. Variante : l'autre main bloque côté index, pousser vers le haut sans bouger, 5 × 20 s."
     },
