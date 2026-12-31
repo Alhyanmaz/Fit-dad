@@ -18,7 +18,7 @@ export interface Saisie {
   prevues?: (number | null)[] | undefined;
   /**
    * Séries faites en plus de celles du programme, ce jour-là seulement : elles ne comptent ni dans
-   * la progression, ni dans l'expérience.
+   * la progression, ni dans l'expérience. Par pied : deux valeurs par série, gauche puis droite.
    */
   en_plus?: (number | null)[] | undefined;
   fait: boolean;

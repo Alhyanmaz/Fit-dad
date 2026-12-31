@@ -175,12 +175,44 @@ export const noterSerie = (
     prevues: remplacer(s.prevues ?? vide(ex, s.niveau), new Map([[rang, null]])),
   });
 
-/** Une série de plus que prévu, déjà faite, à la valeur de la dernière. */
-export const ajouterSerie = (ex: Exercice, cibles: Cibles, s: Saisie) =>
-  ranger(ex, cibles, {
-    ...s,
-    en_plus: [...(s.en_plus ?? []), s.valeurs.at(-1) ?? cibles.valeurs[0] ?? null],
+/** Valeurs par série en plus : une, ou deux à la suite, gauche puis droite. */
+const largeur = (ex: Exercice, niveau: number): number => (parPied(ex, niveau) ? 2 : 1);
+
+/** Les séries en plus du jour, avec la valeur de chaque pied s'il y a lieu. */
+export function seriesEnPlus(ex: Exercice, s: Saisie): (number | null)[][] {
+  const enPlus = s.en_plus ?? [];
+  const n = largeur(ex, s.niveau);
+  return Array.from({ length: Math.ceil(enPlus.length / n) }, (_, i) =>
+    enPlus.slice(i * n, (i + 1) * n),
+  );
+}
+
+/** Ce que propose une série en plus : la valeur de la dernière prévue, pour les pieds travaillés. */
+export function proposeesEnPlus(ex: Exercice, cibles: Cibles, s: Saisie): (number | null)[] {
+  const utiles = cotesUtiles(ex, s);
+  return Array.from({ length: largeur(ex, s.niveau) }, (_, c) => {
+    const r = (c + 1) * (ex.series ?? 1) - 1;
+    return utiles.includes(c)
+      ? (s.valeurs[r] ?? s.prevues?.[r] ?? cibles.valeurs[r] ?? cibles.valeurs[0] ?? null)
+      : null;
   });
+}
+
+const avecEnPlus = (ex: Exercice, cibles: Cibles, s: Saisie, series: (number | null)[][]) =>
+  ranger(ex, cibles, { ...s, en_plus: series.flat() });
+
+/** Une série de plus que prévu, déjà faite. */
+export const ajouterSerie = (ex: Exercice, cibles: Cibles, s: Saisie) =>
+  avecEnPlus(ex, cibles, s, [...seriesEnPlus(ex, s), proposeesEnPlus(ex, cibles, s)]);
+
+/** Une série en plus effacée au clavier : la remettre à la valeur proposée. */
+export const cocherEnPlus = (ex: Exercice, cibles: Cibles, s: Saisie, serie: number) =>
+  avecEnPlus(
+    ex,
+    cibles,
+    s,
+    seriesEnPlus(ex, s).map((v, i) => (i === serie ? proposeesEnPlus(ex, cibles, s) : v)),
+  );
 
 export const noterEnPlus = (
   ex: Exercice,
@@ -190,19 +222,28 @@ export const noterEnPlus = (
   valeur: number | null,
 ) => ranger(ex, cibles, { ...s, en_plus: remplacer(s.en_plus ?? [], new Map([[rang, valeur]])) });
 
-export const retirerEnPlus = (ex: Exercice, cibles: Cibles, s: Saisie, rang: number) =>
-  ranger(ex, cibles, { ...s, en_plus: (s.en_plus ?? []).filter((_, i) => i !== rang) });
+export const retirerEnPlus = (ex: Exercice, cibles: Cibles, s: Saisie, serie: number) =>
+  avecEnPlus(
+    ex,
+    cibles,
+    s,
+    seriesEnPlus(ex, s).filter((_, i) => i !== serie),
+  );
 
 export const noterTenue = (ex: Exercice, cibles: Cibles, s: Saisie, tenue_s: number | null) =>
   ranger(ex, cibles, { ...s, tenue_s });
 
 /** La même saisie à un autre niveau : les séries faites le restent. */
 export function autreNiveau(ex: Exercice, s: Saisie, niveau: number): Saisie {
-  const { prevues, ...reste } = s;
+  const { prevues, en_plus, ...reste } = s;
+  const uneSerie = { ...ex, series: 1 };
   return {
     ...reste,
     valeurs: adapterLesValeurs(ex, s.valeurs, s.niveau, niveau),
     ...(prevues && { prevues: adapterLesValeurs(ex, prevues, s.niveau, niveau) }),
+    ...(en_plus && {
+      en_plus: seriesEnPlus(ex, s).flatMap((v) => adapterLesValeurs(uneSerie, v, s.niveau, niveau)),
+    }),
     niveau,
     variante: nomDuNiveau(ex.niveaux?.[niveau]),
     qualite: null,

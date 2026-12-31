@@ -380,7 +380,9 @@ Technique : `app/src/domain/series.ts`. Une série faite est une valeur dans `va
 
 **Le même jour, deux demandes de plus.**
 
-- **« + 1 série »** : proposé par Claude, accepté par José. Le nombre de séries du programme ne change pas ; une série ajoutée se note sans compter dans la progression ni dans l'expérience (`SPEC.md` §3.3). Choix de Claude [Interprétation] : le bouton n'apparaît qu'une fois les séries prévues faites ; dix ajouts au plus par jour ; pas de bouton dans « Blessures », où les dosages sont fixes. Remplacer un exercice par un autre n'est pas possible.
+- **« + 1 série »** : proposé par Claude, accepté par José. Le nombre de séries du programme ne change pas ; une série ajoutée se note sans compter dans la progression ni dans l'expérience (`SPEC.md` §3.3). Choix de Claude [Interprétation] : le bouton n'apparaît qu'une fois les séries prévues faites ; dix ajouts au plus par jour ; pas de bouton dans « Blessures », où les dosages sont fixes (**changé le même jour, voir plus bas**). Remplacer un exercice par un autre n'est pas possible.
 - **« Blessures »** : l'extension isométrique du pouce a une case par série (5), le relevé de poignet se note en reps (2 × 10, fixe). Dosage total inchangé. Une coche d'avant se lit comme le dosage prévu.
 
 Technique : `en_plus`, facultatif, dans la saisie ; `enReps` relit les anciennes coches à l'affichage, sans réécrire la base.
+- **« + 1 série » aussi dans « Blessures »** (demande de José, le même jour, après la mise en ligne) : tous les soins du programme l'ont, dosages fixes compris. Le dosage prévu et la progression du pied ne changent pas. Par pied, une série ajoutée a deux valeurs, ou une seule si un seul pied a travaillé. Les exercices que José ajoute lui-même gardent leur case unique.
+- **Relevé de poignet** : la variante sans bouger, 5 × 20 s, reste dans la consigne (José, 31/12). La saisie reste en reps ; José choisit lui-même quand s'en servir (règle 6).

@@ -56,6 +56,10 @@ it('une série en plus s’écrit à part', () => {
   expect(valeursTexte(exercice('ring_rows'), { ...s, en_plus: [9, 8] })).toBe(
     '12 · 11, en plus 9 · 8',
   );
+  const pieds = { ...s, valeurs: [12, 12, 12, 11, 11, 11], en_plus: [10, 9, 8, null] };
+  expect(valeursTexte(exercice('eversion'), pieds)).toBe(
+    'gauche 12 · 12 · 12, droit 11 · 11 · 11, en plus gauche 10 · 8, droit 9',
+  );
   expect(valeursTexte(exercice('hang'), { ...s, en_plus: [40] })).toBe('12 · 11 s, en plus 40 s');
 });
 

@@ -4,6 +4,8 @@ import { bilanDXp } from './jeu';
 import { auHaut, basManque, ciblesDuJour } from './progression';
 import {
   ajouterSerie,
+  autreNiveau,
+  cocherEnPlus,
   cocherExercice,
   cocherSerie,
   decocherExercice,
@@ -16,6 +18,7 @@ import {
   nomsDesSeries,
   saisieDuJour,
   serieFaite,
+  seriesEnPlus,
   toutesFaites,
 } from './series';
 import { etatDe, lettreFaite, type Jour, type Saisie } from './seance';
@@ -43,6 +46,10 @@ function essai(id: string, niveau = 0, depart?: Saisie, jours: Jour[] = []) {
     noter: (rang: number, v: number | null) => (garde = noterSerie(ex, cibles, lue(), rang, v)),
     ajouter: () => (garde = ajouterSerie(ex, cibles, lue())),
     noterEnPlus: (i: number, v: number | null) => (garde = noterEnPlus(ex, cibles, lue(), i, v)),
+    cocherEnPlus: (i: number) => (garde = cocherEnPlus(ex, cibles, lue(), i)),
+    get enPlus() {
+      return seriesEnPlus(ex, lue());
+    },
     retirer: (i: number) => (garde = retirerEnPlus(ex, cibles, lue(), i)),
     get toutes() {
       return toutesFaites(ex, lue());
@@ -214,6 +221,77 @@ describe('une série en plus', () => {
   it('n’est pas reproposée la fois suivante', () => {
     const jours = [jour(LUNDI, { ring_rows: saisie([12, 11], { en_plus: [9] }) })];
     expect(ciblesDuJour(programme, 'ring_rows', 0, jours, '2027-01-06').valeurs).toEqual([12, 11]);
+  });
+});
+
+describe('une série en plus dans « Blessures »', () => {
+  it('deux pieds : une valeur par pied, celle de la dernière série de chacun', () => {
+    const e = essai('eversion');
+    e.toutCocher();
+    e.noter(2, 14);
+    e.noter(5, 13);
+    e.ajouter();
+    expect(e.enPlus).toEqual([[14, 13]]);
+    e.noterEnPlus(1, 11);
+    e.ajouter();
+    expect(e.enPlus).toEqual([
+      [14, 11],
+      [14, 13],
+    ]);
+    expect(e.saisie?.valeurs).toEqual([12, 12, 14, 12, 12, 13]);
+  });
+
+  it('deux pieds : un appui la retire entière', () => {
+    const e = essai('eversion');
+    e.toutCocher();
+    e.ajouter();
+    e.ajouter();
+    e.noterEnPlus(2, 15);
+    e.retirer(0);
+    expect(e.enPlus).toEqual([[15, 12]]);
+  });
+
+  it('un seul pied travaillé : elle ne remplit pas l’autre', () => {
+    const e = essai('eversion');
+    e.noter(0, 13);
+    e.toutCocher();
+    e.ajouter();
+    expect(e.enPlus).toEqual([[12, null]]);
+  });
+
+  it('effacée au clavier, sa case la remet à la valeur proposée', () => {
+    const e = essai('eversion');
+    e.toutCocher();
+    e.ajouter();
+    e.noterEnPlus(0, null);
+    e.noterEnPlus(1, null);
+    e.cocherEnPlus(0);
+    expect(e.enPlus).toEqual([[12, 12]]);
+  });
+
+  it('suit un changement de niveau, d’une valeur à deux et retour', () => {
+    const mollet = programme.exercices.mollet;
+    const unPied = mollet?.niveaux?.findIndex((n) => n.par_pied) ?? -1;
+    if (!mollet || unPied < 1) throw new Error('mollet');
+    const a_deux = saisie([10, 10, 9], { en_plus: [8, 7] });
+    const a_un = autreNiveau(mollet, a_deux, unPied);
+    expect(a_un.en_plus).toEqual([8, 8, 7, 7]);
+    const reglee = { ...a_un, en_plus: [8, 6, null, 7] };
+    expect(autreNiveau(mollet, reglee, 0).en_plus).toEqual([6, 7]);
+  });
+
+  it('dosage fixe et cases seules : une série de plus aussi', () => {
+    for (const [id, valeur] of [
+      ['poignet_inclinaison', 10],
+      ['chin_tuck', 10],
+      ['doorway', 30],
+      ['pouce_iso', 1],
+    ] as const) {
+      const e = essai(id);
+      e.toutCocher();
+      e.ajouter();
+      expect(e.saisie?.en_plus).toEqual([valeur]);
+    }
   });
 });
 

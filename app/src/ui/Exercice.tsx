@@ -13,6 +13,7 @@ import { saisieEntamee, type Jour, type Qualite, type Saisie } from '../domain/s
 import {
   ajouterSerie,
   autreNiveau,
+  cocherEnPlus,
   cocherExercice,
   cocherSerie,
   decocherExercice,
@@ -21,9 +22,11 @@ import {
   noterEnPlus,
   noterSerie,
   noterTenue,
+  proposeesEnPlus,
   retirerEnPlus,
   saisieDuJour,
   serieFaite,
+  seriesEnPlus,
   toutesFaites,
 } from '../domain/series';
 import {
@@ -216,43 +219,34 @@ export function Exercice({
       />
     );
   };
-  const enPlus = depart.en_plus ?? [];
-  /** Ce qu'une série en plus propose : la valeur de la dernière série prévue. */
-  const proposeeEnPlus = reglee(series - 1) ?? cibles.valeurs[0] ?? null;
+  const enPlus = seriesEnPlus(ex, depart);
+  const proposees = proposeesEnPlus(ex, cibles, depart);
+  const proposeeEnPlus = proposees[0] ?? null;
   const nomEnPlus = (i: number) => `${nom}, ${motDeSerie} ${series + i + 1}`;
   /** Une série en plus : sa case la retire. */
   const caseEnPlus = (i: number) => {
-    const faite = enPlus[i] !== null;
+    const faite = enPlus[i]?.some((v) => v !== null) ?? false;
     return (
       <CaseDeSerie
         key={`plus-${i}`}
         serie={series + i}
         nom={nomEnPlus(i)}
         faite={faite}
-        surAppui={() =>
-          surSaisie(
-            faite
-              ? retirerEnPlus(ex, cibles, depart, i)
-              : noterEnPlus(ex, cibles, depart, i, proposeeEnPlus),
-          )
-        }
+        surAppui={() => surSaisie((faite ? retirerEnPlus : cocherEnPlus)(ex, cibles, depart, i))}
       />
     );
   };
-  const boutonEnPlus = !soin &&
-    series > 0 &&
-    enPlus.length < EN_PLUS_MAX &&
-    toutesFaites(ex, depart) && (
-      <div className="actions">
-        <button
-          type="button"
-          aria-label={`${nom} : ajouter 1 ${motDeSerie.toLowerCase()}`}
-          onClick={() => surSaisie(ajouterSerie(ex, cibles, depart))}
-        >
-          + 1 {motDeSerie.toLowerCase()}
-        </button>
-      </div>
-    );
+  const boutonEnPlus = series > 0 && enPlus.length < EN_PLUS_MAX && toutesFaites(ex, depart) && (
+    <div className="actions">
+      <button
+        type="button"
+        aria-label={`${nom} : ajouter 1 ${motDeSerie.toLowerCase()}`}
+        onClick={() => surSaisie(ajouterSerie(ex, cibles, depart))}
+      >
+        + 1 {motDeSerie.toLowerCase()}
+      </button>
+    </div>
+  );
   const casesDesSeries = (
     <div className="cases" role="group" aria-label={`${nom}, séries`}>
       {Array.from({ length: series }, (_, i) => caseDeSerie(i))}
@@ -377,6 +371,23 @@ export function Exercice({
                   })}
                 </Fragment>
               ))}
+              {enPlus.map((valeurs, i) => (
+                <Fragment key={`plus-${i}`}>
+                  {caseEnPlus(i)}
+                  {PIEDS.map((pied, cote) => (
+                    <div key={pied} className="valeur-champ">
+                      <Nombre
+                        nom={`${nomEnPlus(i)}, pied ${pied.toLowerCase()}`}
+                        valeur={valeurs[cote] ?? null}
+                        proposee={proposees[cote] ?? null}
+                        surChangement={(v) =>
+                          surSaisie(noterEnPlus(ex, cibles, depart, i * PIEDS.length + cote, v))
+                        }
+                      />
+                    </div>
+                  ))}
+                </Fragment>
+              ))}
             </div>
           ) : repliee ? (
             <>
@@ -390,7 +401,7 @@ export function Exercice({
               >
                 <span className={fait ? '' : 'discret'}>
                   {cibles.valeurs.map((c, i) => reglee(i) ?? c ?? '–').join(' · ')}
-                  {enPlus.map((v) => ` + ${v ?? proposeeEnPlus ?? '–'}`)}
+                  {enPlus.map(([v]) => ` + ${v ?? proposeeEnPlus ?? '–'}`)}
                 </span>
                 <span className="lien-texte">Modifier</span>
               </button>
@@ -410,13 +421,13 @@ export function Exercice({
                   surChangement={(v) => noter(i, v)}
                 />
               ))}
-              {enPlus.map((v, i) => (
+              {enPlus.map(([v], i) => (
                 <Valeur
                   key={`plus-${i}`}
                   avant={caseEnPlus(i)}
                   libelle={null}
                   nom={nomEnPlus(i)}
-                  valeur={v}
+                  valeur={v ?? null}
                   proposee={proposeeEnPlus}
                   repli={proposeeEnPlus ?? 0}
                   pas={pas}
