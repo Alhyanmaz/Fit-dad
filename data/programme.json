@@ -449,17 +449,19 @@
     "pouce_iso": {
       "nom": "Extension isométrique du pouce",
       "saisie": "fait",
-      "detail": "1 série × 5 reps de 20 s, 60 s de repos entre les reps",
+      "series": 5,
+      "serie": "Série",
+      "detail": "5 séries × 1 rep de 20 s, 60 s de repos",
       "note": "Main sur la tranche, pouce en haut. L'index de l'autre main bloque la première phalange du pouce. Pousser vers le haut sans bouger, à 25 % de la force au plus.",
       "minuteur": { "travail_s": 20, "repos_s": 60, "tours": 5 }
     },
     "poignet_inclinaison": {
       "nom": "Relevé de poignet",
-      "saisie": "fait",
+      "saisie": "reps",
       "series": 2,
       "serie": "Série",
-      "detail": "2 séries × 10 reps lentes, sans charge",
-      "note": "Avant-bras posé sur la tranche, main dans le vide, pouce relâché contre l'index. Monter puis descendre la main lentement, sans aller en bout de course. Variante : l'autre main bloque côté index, pousser vers le haut sans bouger, 5 × 20 s."
+      "note": "Avant-bras posé sur la tranche, main dans le vide, pouce relâché contre l'index. Monter puis descendre la main lentement, sans aller en bout de course. Variante : l'autre main bloque côté index, pousser vers le haut sans bouger, 5 × 20 s.",
+      "niveaux": [{ "nom": "Sans charge", "min": 10, "max": 10 }]
     },
     "chin_tuck": {
       "nom": "Rétraction cervicale",

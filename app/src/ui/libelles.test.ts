@@ -35,9 +35,8 @@ it('dosage d’un soin : séries et reps en toutes lettres', () => {
   expect(dosageDuSoin(exercice('mollet'), 2)).toBe('3 séries × 8 à 15 reps par pied');
   expect(dosageDuSoin(exercice('chin_tuck'), 0)).toBe('2 séries × 10 reps');
   expect(dosageDuSoin(exercice('doorway'), 0)).toBe('2 séries × 30 s');
-  expect(dosageDuSoin(exercice('poignet_inclinaison'), 0)).toBe(
-    '2 séries × 10 reps lentes, sans charge',
-  );
+  expect(dosageDuSoin(exercice('poignet_inclinaison'), 0)).toBe('2 séries × 10 reps');
+  expect(dosageDuSoin(exercice('pouce_iso'), 0)).toBe('5 séries × 1 rep de 20 s, 60 s de repos');
   expect(dosage(exercice('ring_rows'), 0)).toBe('10 à 20 reps');
 });
 
@@ -50,6 +49,14 @@ it('valeurs notées : pied gauche et pied droit séparés', () => {
   expect(texte('eversion', 0, [14, 13, 12, null, null, null])).toBe('gauche 14 · 13 · 12');
   expect(texte('ring_rows', 0, [12, 11])).toBe('12 · 11');
   expect(texte('hang', 0, [60, null])).toBe('60 s');
+});
+
+it('une série en plus s’écrit à part', () => {
+  const s = { niveau: 0, valeurs: [12, 11], tenue_s: null };
+  expect(valeursTexte(exercice('ring_rows'), { ...s, en_plus: [9, 8] })).toBe(
+    '12 · 11, en plus 9 · 8',
+  );
+  expect(valeursTexte(exercice('hang'), { ...s, en_plus: [40] })).toBe('12 · 11 s, en plus 40 s');
 });
 
 it('remarques copiées : une par ligne, avec l’écran et la date, et rien d’autre', () => {
