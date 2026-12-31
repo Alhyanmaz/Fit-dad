@@ -16,6 +16,11 @@ export interface Saisie {
   valeurs: (number | null)[];
   /** Valeurs réglées par José pour des séries qu'il a ensuite décochées. */
   prevues?: (number | null)[] | undefined;
+  /**
+   * Séries faites en plus de celles du programme, ce jour-là seulement : elles ne comptent ni dans
+   * la progression, ni dans l'expérience.
+   */
+  en_plus?: (number | null)[] | undefined;
   fait: boolean;
   /** Niveau du jour : son rang dans le programme, et son nom tel qu'affiché ce jour-là. */
   niveau: number;
@@ -39,7 +44,7 @@ export interface Jour {
 export const jourVide = (date: DateIso): Jour => ({ date, off: null, lettre: null, saisies: {} });
 
 export const saisieEntamee = (s: Saisie | undefined): boolean =>
-  s !== undefined && (s.fait || s.valeurs.some((v) => v !== null));
+  s !== undefined && (s.fait || [...s.valeurs, ...(s.en_plus ?? [])].some((v) => v !== null));
 
 /** Le jour avec cette saisie à la place de l'ancienne ; null la retire. */
 export function avecSaisie(jour: Jour, exercice: string, saisie: Saisie | null): Jour {

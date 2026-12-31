@@ -77,7 +77,7 @@ export function dosageDuSoin(ex: Exercice, niveau: number): string {
 /** « 12 · 11 », « 10 · 10, tenue 15 s », « gauche 12 · 12 · 12, droit 12 · 11 · 11 ». */
 export function valeursTexte(
   ex: Exercice,
-  s: Pick<Saisie, 'valeurs' | 'tenue_s' | 'niveau'>,
+  s: Pick<Saisie, 'valeurs' | 'tenue_s' | 'niveau' | 'en_plus'>,
 ): string {
   const liste = (valeurs: (number | null)[]) => valeurs.filter((v) => v !== null).join(' · ');
   const pieds = [
@@ -91,7 +91,9 @@ export function valeursTexte(
         .join(', ')
     : liste(s.valeurs);
   const unite = ex.saisie === 'secondes' ? ' s' : '';
-  return `${valeurs}${unite}${s.tenue_s !== null ? `, tenue ${s.tenue_s} s` : ''}`;
+  const tenue = s.tenue_s !== null ? `, tenue ${s.tenue_s} s` : '';
+  const enPlus = liste(s.en_plus ?? []);
+  return `${valeurs}${unite}${tenue}${enPlus && `, en plus ${enPlus}${unite}`}`;
 }
 
 type Etapes = NonNullable<Exercice['etapes']>;

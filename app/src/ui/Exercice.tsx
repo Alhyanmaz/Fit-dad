@@ -11,16 +11,20 @@ import {
 } from '../domain/progression';
 import { saisieEntamee, type Jour, type Qualite, type Saisie } from '../domain/seance';
 import {
+  ajouterSerie,
   autreNiveau,
   cocherExercice,
   cocherSerie,
   decocherExercice,
   decocherSerie,
   nomsDesSeries,
+  noterEnPlus,
   noterSerie,
   noterTenue,
+  retirerEnPlus,
   saisieDuJour,
   serieFaite,
+  toutesFaites,
 } from '../domain/series';
 import {
   dateLongue,
@@ -137,6 +141,9 @@ function CaseDeSerie({
 
 const PIEDS = ['Gauche', 'Droit'] as const;
 
+/** Séries en plus par jour, au maximum : de quoi arrêter un doigt qui insiste. */
+const EN_PLUS_MAX = 10;
+
 const QUALITES: { valeur: Qualite; libelle: string }[] = [
   { valeur: 'propre', libelle: 'Propre' },
   { valeur: 'echec', libelle: "À l'échec ou dégradé" },
@@ -195,8 +202,8 @@ export function Exercice({
 
   const pas = ex.pas ?? 1;
   const series = ex.series ?? 0;
-  const nomDeSerie = (i: number) =>
-    `${nom}, ${ex.serie ?? 'Série'}${series > 1 ? ` ${i + 1}` : ''}`;
+  const motDeSerie = ex.serie ?? 'Série';
+  const nomDeSerie = (i: number) => `${nom}, ${motDeSerie}${series > 1 ? ` ${i + 1}` : ''}`;
   const caseDeSerie = (i: number) => {
     const faite = serieFaite(ex, depart, i);
     return (
@@ -209,9 +216,47 @@ export function Exercice({
       />
     );
   };
+  const enPlus = depart.en_plus ?? [];
+  /** Ce qu'une série en plus propose : la valeur de la dernière série prévue. */
+  const proposeeEnPlus = reglee(series - 1) ?? cibles.valeurs[0] ?? null;
+  const nomEnPlus = (i: number) => `${nom}, ${motDeSerie} ${series + i + 1}`;
+  /** Une série en plus : sa case la retire. */
+  const caseEnPlus = (i: number) => {
+    const faite = enPlus[i] !== null;
+    return (
+      <CaseDeSerie
+        key={`plus-${i}`}
+        serie={series + i}
+        nom={nomEnPlus(i)}
+        faite={faite}
+        surAppui={() =>
+          surSaisie(
+            faite
+              ? retirerEnPlus(ex, cibles, depart, i)
+              : noterEnPlus(ex, cibles, depart, i, proposeeEnPlus),
+          )
+        }
+      />
+    );
+  };
+  const boutonEnPlus = !soin &&
+    series > 0 &&
+    enPlus.length < EN_PLUS_MAX &&
+    toutesFaites(ex, depart) && (
+      <div className="actions">
+        <button
+          type="button"
+          aria-label={`${nom} : ajouter 1 ${motDeSerie.toLowerCase()}`}
+          onClick={() => surSaisie(ajouterSerie(ex, cibles, depart))}
+        >
+          + 1 {motDeSerie.toLowerCase()}
+        </button>
+      </div>
+    );
   const casesDesSeries = (
     <div className="cases" role="group" aria-label={`${nom}, séries`}>
       {Array.from({ length: series }, (_, i) => caseDeSerie(i))}
+      {enPlus.map((_, i) => caseEnPlus(i))}
     </div>
   );
   const noms = nomsDesSeries(ex);
@@ -275,10 +320,17 @@ export function Exercice({
                 <span>{n}</span>
               </li>
             ))}
+            {enPlus.map((_, i) => (
+              <li key={`plus-${i}`}>
+                {caseEnPlus(i)}
+                <span>En plus</span>
+              </li>
+            ))}
           </ul>
         ) : (
           casesDesSeries
         ))}
+      {!ex.niveaux && boutonEnPlus}
 
       {ex.niveaux && (
         <div className="exercice-corps">
@@ -338,6 +390,7 @@ export function Exercice({
               >
                 <span className={fait ? '' : 'discret'}>
                   {cibles.valeurs.map((c, i) => reglee(i) ?? c ?? '–').join(' · ')}
+                  {enPlus.map((v) => ` + ${v ?? proposeeEnPlus ?? '–'}`)}
                 </span>
                 <span className="lien-texte">Modifier</span>
               </button>
@@ -357,6 +410,19 @@ export function Exercice({
                   surChangement={(v) => noter(i, v)}
                 />
               ))}
+              {enPlus.map((v, i) => (
+                <Valeur
+                  key={`plus-${i}`}
+                  avant={caseEnPlus(i)}
+                  libelle={null}
+                  nom={nomEnPlus(i)}
+                  valeur={v}
+                  proposee={proposeeEnPlus}
+                  repli={proposeeEnPlus ?? 0}
+                  pas={pas}
+                  surChangement={(n) => surSaisie(noterEnPlus(ex, cibles, depart, i, n))}
+                />
+              ))}
               {ex.tenue_s && (
                 <Valeur
                   libelle="Tenue, s"
@@ -370,6 +436,8 @@ export function Exercice({
               )}
             </div>
           )}
+
+          {boutonEnPlus}
 
           {battu && <p className="battu">Dernière séance battue : +{XP_DE_RECORD}</p>}
           {cibles.derniere && derniere && (

@@ -377,3 +377,10 @@ José ne fait pas tous ses exercices d'une traite : il s'entraîne en micro-séa
 - Choix de Claude [Interprétation] : un rond numéroté par série ; un point rouge sur un exercice commencé ; corde, crawl et burpees découpés aussi, sans changer leur dosage ; la routine du réveil garde sa case unique (décision du 26/12).
 
 Technique : `app/src/domain/series.ts`. Une série faite est une valeur dans `valeurs` ; une valeur réglée puis décochée attend dans `prevues`, facultatif. Pas de nouvelle version de la base ; les saisies d'avant se lisent toujours.
+
+**Le même jour, deux demandes de plus.**
+
+- **« + 1 série »** : proposé par Claude, accepté par José. Le nombre de séries du programme ne change pas ; une série ajoutée se note sans compter dans la progression ni dans l'expérience (`SPEC.md` §3.3). Choix de Claude [Interprétation] : le bouton n'apparaît qu'une fois les séries prévues faites ; dix ajouts au plus par jour ; pas de bouton dans « Blessures », où les dosages sont fixes. Remplacer un exercice par un autre n'est pas possible.
+- **« Blessures »** : l'extension isométrique du pouce a une case par série (5), le relevé de poignet se note en reps (2 × 10, fixe). Dosage total inchangé. Une coche d'avant se lit comme le dosage prévu.
+
+Technique : `en_plus`, facultatif, dans la saisie ; `enReps` relit les anciennes coches à l'affichage, sans réécrire la base.

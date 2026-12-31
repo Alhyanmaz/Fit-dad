@@ -51,6 +51,14 @@ it('valeurs notées : pied gauche et pied droit séparés', () => {
   expect(texte('hang', 0, [60, null])).toBe('60 s');
 });
 
+it('une série en plus s’écrit à part', () => {
+  const s = { niveau: 0, valeurs: [12, 11], tenue_s: null };
+  expect(valeursTexte(exercice('ring_rows'), { ...s, en_plus: [9, 8] })).toBe(
+    '12 · 11, en plus 9 · 8',
+  );
+  expect(valeursTexte(exercice('hang'), { ...s, en_plus: [40] })).toBe('12 · 11 s, en plus 40 s');
+});
+
 it('remarques copiées : une par ligne, avec l’écran et la date, et rien d’autre', () => {
   expect(
     texteDesRemarques([

@@ -85,12 +85,16 @@ function cotesUtiles(ex: Exercice, s: Saisie): number[] {
 const rangsDe = (ex: Exercice, s: Saisie, serie: number): number[] =>
   cotesUtiles(ex, s).map((c) => c * (ex.series ?? 1) + serie);
 
+/** Toutes les séries du programme, facultatives comprises. */
+export const toutesFaites = (ex: Exercice, s: Saisie): boolean =>
+  Array.from({ length: ex.series ?? 0 }, (_, i) => serieFaite(ex, s, i)).every(Boolean);
+
 export const serieFaite = (ex: Exercice, s: Saisie, serie: number): boolean =>
   rangsDe(ex, s, serie).every((r) => pleine(s.valeurs[r]));
 
 /** Ce qui se garde de la saisie ; null quand il n'y a rien de plus que les valeurs proposées. */
 function ranger(ex: Exercice, cibles: Cibles, s: Saisie): Saisie | null {
-  const { prevues: avant, ...reste } = s;
+  const { prevues: avant, en_plus = [], ...reste } = s;
   // Un seul pied travaillé : à garder même aux valeurs proposées, pour ne pas remplir l'autre.
   const unPied = parPied(ex, s.niveau) && cotesUtiles(ex, s).length === 1;
   const prevues = s.valeurs.map((v, i) => {
@@ -99,9 +103,11 @@ function ranger(ex: Exercice, cibles: Cibles, s: Saisie): Saisie | null {
   });
   const fait = ex.series ? seriesFaites(ex, s.niveau, s.valeurs) : s.fait;
   const tenueReglee = pleine(s.tenue_s) && s.tenue_s !== cibles.tenue_s;
-  if (!fait && !tenueReglee && !s.valeurs.some(pleine) && !prevues.some(pleine)) return null;
+  const notee = [...s.valeurs, ...prevues, ...en_plus].some(pleine);
+  if (!fait && !tenueReglee && !notee) return null;
   const complete: Saisie = { ...reste, fait, tenue_s: s.tenue_s ?? cibles.tenue_s };
   if (prevues.some(pleine)) complete.prevues = prevues;
+  if (en_plus.length > 0) complete.en_plus = en_plus;
   return { ...complete, qualite: auHaut(ex, complete) ? s.qualite : null };
 }
 
@@ -168,6 +174,24 @@ export const noterSerie = (
     valeurs: remplacer(s.valeurs, new Map([[rang, valeur]])),
     prevues: remplacer(s.prevues ?? vide(ex, s.niveau), new Map([[rang, null]])),
   });
+
+/** Une série de plus que prévu, déjà faite, à la valeur de la dernière. */
+export const ajouterSerie = (ex: Exercice, cibles: Cibles, s: Saisie) =>
+  ranger(ex, cibles, {
+    ...s,
+    en_plus: [...(s.en_plus ?? []), s.valeurs.at(-1) ?? cibles.valeurs[0] ?? null],
+  });
+
+export const noterEnPlus = (
+  ex: Exercice,
+  cibles: Cibles,
+  s: Saisie,
+  rang: number,
+  valeur: number | null,
+) => ranger(ex, cibles, { ...s, en_plus: remplacer(s.en_plus ?? [], new Map([[rang, valeur]])) });
+
+export const retirerEnPlus = (ex: Exercice, cibles: Cibles, s: Saisie, rang: number) =>
+  ranger(ex, cibles, { ...s, en_plus: (s.en_plus ?? []).filter((_, i) => i !== rang) });
 
 export const noterTenue = (ex: Exercice, cibles: Cibles, s: Saisie, tenue_s: number | null) =>
   ranger(ex, cibles, { ...s, tenue_s });

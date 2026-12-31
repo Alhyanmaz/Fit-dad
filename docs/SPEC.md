@@ -36,6 +36,7 @@ Carnet d'entraînement personnel de José : une appli installée sur son Pixel, 
 - **Une case par série**, avec son numéro, à toute heure : José s'entraîne en micro-séances. Un appui valide la valeur affichée ; régler une valeur coche aussi sa série. Pied gauche et pied droit : une case pour les deux, ou pour le seul pied travaillé ce jour-là.
 - La case de l'exercice valide les séries qui restent, sauf une série facultative sans valeur. Point rouge : commencé. Cochée : toutes les séries obligatoires sont faites ; l'expérience, la progression et la question « Propre » attendent ce moment.
 - Un second appui retire la coche : les valeurs réglées par José restent, celles qui étaient proposées redeviennent grises.
+- **« + 1 série »** (« + 1 tour », « + 1 minute ») apparaît quand toutes les séries prévues sont faites, facultative comprise. La série ajoutée est déjà cochée, à la valeur de la dernière ; un appui sur sa case la retire. Elle ne vaut que ce jour-là : ni progression, ni expérience, ni proposition pour la séance suivante. Pas dans « Blessures », au dosage fixe.
 - Sans valeur à noter, mais une case par série : corde, crawl, burpees, équilibre (une par pied), extension isométrique du pouce. Une seule case : routine du réveil, rope flow, mobilité, marche, shadow, et les exercices ajoutés par José dans « Blessures ».
 - Le niveau (charge ou variante) se change à la main à tout moment.
 - « ‹ » et « › » : compléter un jour passé.

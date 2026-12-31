@@ -1,18 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import { jour, programme, saisie } from './essais';
 import { bilanDXp } from './jeu';
-import { ciblesDuJour } from './progression';
+import { auHaut, basManque, ciblesDuJour } from './progression';
 import {
+  ajouterSerie,
   cocherExercice,
   cocherSerie,
   decocherExercice,
   decocherSerie,
   enReps,
+  noterEnPlus,
   noterSerie,
   noterTenue,
+  retirerEnPlus,
   nomsDesSeries,
   saisieDuJour,
   serieFaite,
+  toutesFaites,
 } from './series';
 import { etatDe, lettreFaite, type Jour, type Saisie } from './seance';
 
@@ -37,6 +41,12 @@ function essai(id: string, niveau = 0, depart?: Saisie, jours: Jour[] = []) {
     toutCocher: () => (garde = cocherExercice(ex, cibles, lue())),
     toutDecocher: () => (garde = decocherExercice(ex, cibles, lue())),
     noter: (rang: number, v: number | null) => (garde = noterSerie(ex, cibles, lue(), rang, v)),
+    ajouter: () => (garde = ajouterSerie(ex, cibles, lue())),
+    noterEnPlus: (i: number, v: number | null) => (garde = noterEnPlus(ex, cibles, lue(), i, v)),
+    retirer: (i: number) => (garde = retirerEnPlus(ex, cibles, lue(), i)),
+    get toutes() {
+      return toutesFaites(ex, lue());
+    },
     tenue: (v: number | null) => (garde = noterTenue(ex, cibles, lue(), v)),
   };
 }
@@ -132,6 +142,78 @@ describe('valider chaque série séparément', () => {
     const e = essai('ring_rows', 0, saisie([20, 20], { qualite: 'propre' }));
     e.decocher(1);
     expect(e.saisie?.qualite).toBeNull();
+  });
+});
+
+describe('une série en plus', () => {
+  it('se propose quand toutes les séries prévues sont faites, la facultative comprise', () => {
+    const e = essai('hang');
+    e.toutCocher();
+    expect(e.toutes).toBe(false);
+    e.cocher(1);
+    expect(e.toutes).toBe(true);
+  });
+
+  it('s’ajoute déjà faite, à la valeur de la dernière série ; se règle, puis se retire', () => {
+    const e = essai('ring_rows');
+    e.cocher(0);
+    e.noter(1, 12);
+    e.ajouter();
+    expect(e.saisie).toMatchObject({ valeurs: [10, 12], en_plus: [12], fait: true });
+    e.ajouter();
+    e.noterEnPlus(0, 9);
+    expect(e.saisie?.en_plus).toEqual([9, 12]);
+    e.retirer(0);
+    expect(e.saisie?.en_plus).toEqual([12]);
+    e.retirer(0);
+    expect(e.saisie).not.toHaveProperty('en_plus');
+  });
+
+  it('effacer sa valeur au clavier ne la retire pas', () => {
+    const e = essai('ring_rows');
+    e.toutCocher();
+    e.ajouter();
+    e.noterEnPlus(0, null);
+    expect(e.saisie?.en_plus).toEqual([null]);
+    e.noterEnPlus(0, 7);
+    expect(e.saisie?.en_plus).toEqual([7]);
+  });
+
+  it('exercice sans valeur : une case de plus', () => {
+    const e = essai('corde');
+    e.toutCocher();
+    e.ajouter();
+    expect(e.saisie).toMatchObject({ valeurs: [1, 1, 1, 1, 1], en_plus: [1], fait: true });
+  });
+
+  it('reste notée quand l’exercice est décoché', () => {
+    const e = essai('ring_rows');
+    e.toutCocher();
+    e.ajouter();
+    e.toutDecocher();
+    expect(e.saisie).toMatchObject({ valeurs: [null, null], en_plus: [10], fait: false });
+    expect(etatDe(['ring_rows'], { ring_rows: e.saisie as Saisie })).toBe('entame');
+  });
+
+  it('ne compte ni pour monter, ni pour redescendre, ni pour l’expérience', () => {
+    const sans = saisie([20, 20], { qualite: 'propre' });
+    const avec = { ...sans, en_plus: [4] };
+    const ex = programme.exercices.ring_rows;
+    if (!ex) throw new Error('ring_rows');
+    expect(auHaut(ex, avec)).toBe(true);
+    expect(basManque(ex, avec)).toBe(false);
+    const xp = (s: Saisie) =>
+      bilanDXp(
+        programme,
+        [jour('2027-01-04', { ring_rows: sans }), jour('2027-01-06', { ring_rows: s })],
+        '2027-01-06',
+      );
+    expect(xp(avec)).toEqual(xp(sans));
+  });
+
+  it('n’est pas reproposée la fois suivante', () => {
+    const jours = [jour(LUNDI, { ring_rows: saisie([12, 11], { en_plus: [9] }) })];
+    expect(ciblesDuJour(programme, 'ring_rows', 0, jours, '2027-01-06').valeurs).toEqual([12, 11]);
   });
 });
 
