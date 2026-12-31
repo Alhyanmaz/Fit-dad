@@ -385,3 +385,4 @@ Technique : `app/src/domain/series.ts`. Une série faite est une valeur dans `va
 
 Technique : `en_plus`, facultatif, dans la saisie ; `enReps` relit les anciennes coches à l'affichage, sans réécrire la base.
 - **« + 1 série » aussi dans « Blessures »** (demande de José, le même jour, après la mise en ligne) : tous les soins du programme l'ont, dosages fixes compris. Le dosage prévu et la progression du pied ne changent pas. Par pied, une série ajoutée a deux valeurs, ou une seule si un seul pied a travaillé. Les exercices que José ajoute lui-même gardent leur case unique.
+- **Relevé de poignet** : la variante sans bouger, 5 × 20 s, reste dans la consigne (José, 31/12). La saisie reste en reps ; José choisit lui-même quand s'en servir (règle 6).
