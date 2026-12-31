@@ -80,19 +80,27 @@ export function valeursTexte(
   s: Pick<Saisie, 'valeurs' | 'tenue_s' | 'niveau' | 'en_plus'>,
 ): string {
   const liste = (valeurs: (number | null)[]) => valeurs.filter((v) => v !== null).join(' · ');
-  const pieds = [
-    { nom: 'gauche', valeurs: liste(s.valeurs.slice(0, ex.series)) },
-    { nom: 'droit', valeurs: liste(s.valeurs.slice(ex.series)) },
-  ];
-  const valeurs = ex.niveaux?.[s.niveau]?.par_pied
-    ? pieds
-        .filter((p) => p.valeurs)
-        .map((p) => `${p.nom} ${p.valeurs}`)
-        .join(', ')
+  const parPied = ex.niveaux?.[s.niveau]?.par_pied ?? false;
+  const pieds = (gauche: (number | null)[], droit: (number | null)[]) =>
+    [
+      { nom: 'gauche', valeurs: liste(gauche) },
+      { nom: 'droit', valeurs: liste(droit) },
+    ]
+      .filter((p) => p.valeurs)
+      .map((p) => `${p.nom} ${p.valeurs}`)
+      .join(', ');
+  const valeurs = parPied
+    ? pieds(s.valeurs.slice(0, ex.series), s.valeurs.slice(ex.series))
     : liste(s.valeurs);
   const unite = ex.saisie === 'secondes' ? ' s' : '';
   const tenue = s.tenue_s !== null ? `, tenue ${s.tenue_s} s` : '';
-  const enPlus = liste(s.en_plus ?? []);
+  const plus = s.en_plus ?? [];
+  const enPlus = parPied
+    ? pieds(
+        plus.filter((_, i) => i % 2 === 0),
+        plus.filter((_, i) => i % 2 === 1),
+      )
+    : liste(plus);
   return `${valeurs}${unite}${tenue}${enPlus && `, en plus ${enPlus}${unite}`}`;
 }
 
