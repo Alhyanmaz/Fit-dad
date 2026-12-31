@@ -222,7 +222,8 @@ export function ciblesDuJour(
 ): Cibles {
   const ex = programme.exercices[id];
   const n = ex?.niveaux?.[niveau];
-  if (!ex || !n) return { valeurs: [], tenue_s: null, derniere: null };
+  if (!ex || !n)
+    return { valeurs: Array<number>(ex?.series ?? 0).fill(1), tenue_s: null, derniere: null };
   const depart = niveau === 0 && ex.depart ? ex.depart : n.min;
   const series = ex.series ?? 1;
   const obligatoires = ex.series_min ?? series;

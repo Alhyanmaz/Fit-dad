@@ -34,6 +34,7 @@ async function baseRemplie(): Promise<Base> {
     jour('2027-01-05', {
       pied_1: saisie([], { nom: 'Short foot' }),
       eversion: saisie([12, 12, 12, null, null, null]),
+      chin_tuck: saisie([null, 10], { prevues: [8, null], fait: false }),
     }),
   );
   await b.blessures.put({

@@ -65,7 +65,7 @@ const niveau = z
 const exercice = z
   .strictObject({
     nom: texte,
-    /** « fait » : une case à cocher ; « reps » et « secondes » : une valeur par série. */
+    /** « fait » : des cases seules ; « reps » et « secondes » : une valeur par série. */
     saisie: z.enum(['fait', 'reps', 'secondes']),
     cote: z.enum(['par bras', 'par jambe', 'par côté', 'par pied']).optional(),
     series: entierPositif.optional(),

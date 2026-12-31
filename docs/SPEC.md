@@ -1,6 +1,6 @@
 # Fit-dad v2, programme B1 : cahier des charges
 
-26/12/2026, complété le 30/12/2026 (onglet « Blessures », §5.7 ; changements souhaités, §5.8). Ce document décrit ce que fait l'appli. Le contenu de l'entraînement vient de la [note de cadrage B1](b1-note-de-cadrage.md) (elle prime), puis de la [séance A/B](b1-seance-ab.md). La SPEC et le programme d'octobre sont archivés dans `octobre/` : ils ne valent plus.
+26/12/2026, complété le 30/12/2026 (onglet « Blessures », §5.7 ; changements souhaités, §5.8) et le 31/12/2026 (une case par série, §3.3). Ce document décrit ce que fait l'appli. Le contenu de l'entraînement vient de la [note de cadrage B1](b1-note-de-cadrage.md) (elle prime), puis de la [séance A/B](b1-seance-ab.md). La SPEC et le programme d'octobre sont archivés dans `octobre/` : ils ne valent plus.
 
 ## 1. Objet
 
@@ -33,7 +33,10 @@ Carnet d'entraînement personnel de José : une appli installée sur son Pixel, 
 
 - Six quêtes pliables sur une page, sous Matin, Midi et Soir ; une seule ouverte à la fois. Au départ s'ouvre la quête entamée, sinon la première à faire du moment (matin avant 12h, midi jusqu'à 17h) ; ensuite, rien ne bouge tout seul. Une fleur dit où en est chaque quête : cercle vide, petite fleur dans le cercle, fleur ouverte et cochée. Fermée, une quête montre son nom, sa durée et son expérience ; ouverte, elle garde la même largeur.
 - Une valeur par série, tapée au clavier ou réglée avec − et +. En gris : la valeur proposée, celle de la dernière séance au même niveau, sinon le bas de la fourchette. Une valeur grise n'est pas enregistrée.
-- La case valide les valeurs affichées. Un second appui retire la coche : les valeurs réglées par José restent, celles qui étaient proposées redeviennent grises. Un exercice est fait quand toutes ses séries obligatoires ont une valeur.
+- **Une case par série**, avec son numéro, à toute heure : José s'entraîne en micro-séances. Un appui valide la valeur affichée ; régler une valeur coche aussi sa série. Pied gauche et pied droit : une case pour les deux, ou pour le seul pied travaillé ce jour-là.
+- La case de l'exercice valide les séries qui restent, sauf une série facultative sans valeur. Point rouge : commencé. Cochée : toutes les séries obligatoires sont faites ; l'expérience, la progression et la question « Propre » attendent ce moment.
+- Un second appui retire la coche : les valeurs réglées par José restent, celles qui étaient proposées redeviennent grises.
+- Sans valeur à noter, mais une case par série : corde, crawl, burpees, équilibre (une par pied), relevé de poignet. Une seule case : routine du réveil, rope flow, mobilité, marche, shadow, extension isométrique du pouce, et les exercices ajoutés par José dans « Blessures ».
 - Le niveau (charge ou variante) se change à la main à tout moment.
 - « ‹ » et « › » : compléter un jour passé.
 

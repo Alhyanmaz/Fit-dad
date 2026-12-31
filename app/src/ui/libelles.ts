@@ -68,10 +68,10 @@ export function dosage(ex: Exercice, niveau: number): string {
   return cote ? `${reps} ${cote}` : reps;
 }
 
-/** Le même, avec les séries : « 3 séries × 8 à 15 reps par pied ». */
+/** Le même, avec les séries, sauf s'il est déjà écrit en toutes lettres : « 3 séries × 8 à 15 reps par pied ». */
 export function dosageDuSoin(ex: Exercice, niveau: number): string {
   const texte = dosage(ex, niveau);
-  return ex.series ? `${pluriel(ex.series, 'série')} × ${texte}` : texte;
+  return ex.series && ex.niveaux ? `${pluriel(ex.series, 'série')} × ${texte}` : texte;
 }
 
 /** « 12 · 11 », « 10 · 10, tenue 15 s », « gauche 12 · 12 · 12, droit 12 · 11 · 11 ». */
