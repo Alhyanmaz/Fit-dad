@@ -161,7 +161,10 @@ describe('dosages des soins', () => {
       repos_s: 60,
       tours: 5,
     });
-    expect(programme.exercices.poignet_inclinaison?.saisie).toBe('fait');
+    expect(programme.exercices.pouce_iso).toMatchObject({ saisie: 'fait', series: 5 });
+    const { poignet_inclinaison, chin_tuck } = programme.exercices;
+    expect(poignet_inclinaison).toMatchObject({ saisie: 'reps', series: 2 });
+    expect(poignet_inclinaison?.niveaux).toEqual(chin_tuck?.niveaux);
   });
 
   it('mollet : une valeur par pied à partir du niveau « Un pied »', () => {

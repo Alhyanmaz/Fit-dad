@@ -7,6 +7,7 @@ import {
   cocherSerie,
   decocherExercice,
   decocherSerie,
+  enReps,
   noterSerie,
   noterTenue,
   nomsDesSeries,
@@ -156,15 +157,13 @@ describe('deux pieds : une case par série', () => {
 });
 
 describe('exercices sans valeur, en plusieurs séries', () => {
-  it('corde, crawl, burpees, équilibre, poignet : une case par série', () => {
+  it('corde, crawl, burpees, équilibre, pouce : une case par série', () => {
     const series = (id: string) => programme.exercices[id]?.series;
     expect(
-      ['corde', 'crawl', 'burpees', 'equilibre_matin', 'equilibre_soir', 'poignet_inclinaison'].map(
-        series,
-      ),
-    ).toEqual([5, 5, 5, 2, 2, 2]);
-    expect(['reveil', 'flow_rope', 'marche', 'pouce_iso', 'shadow'].map(series)).toEqual(
-      Array(5).fill(undefined),
+      ['corde', 'crawl', 'burpees', 'equilibre_matin', 'equilibre_soir', 'pouce_iso'].map(series),
+    ).toEqual([5, 5, 5, 2, 2, 5]);
+    expect(['reveil', 'flow_rope', 'marche', 'shadow'].map(series)).toEqual(
+      Array(4).fill(undefined),
     );
     const e = essai('equilibre_matin');
     e.cocher(0);
@@ -199,6 +198,26 @@ describe('saisies d’avant le 31/12/2026', () => {
     expect(e.faites).toEqual([true, true, true, true, true]);
     e.decocher(4);
     expect(e.saisie).toMatchObject({ valeurs: [1, 1, 1, 1, null], fait: false });
+  });
+
+  it('exercice coché quand il n’avait que des cases, compté depuis en reps : le dosage prévu', () => {
+    const id = 'poignet_inclinaison';
+    const lus = (s: Saisie) => enReps(programme, [jour('2026-12-31', { [id]: s })]);
+    const apres = { valeurs: [10, 10], fait: true, variante: 'Sans charge' };
+    expect(lus(saisie([1, 1]))[0]?.saisies[id]).toMatchObject(apres);
+    expect(lus(saisie([]))[0]?.saisies[id]).toMatchObject(apres);
+    expect(lus(saisie([1, null], { fait: false }))[0]?.saisies[id]?.valeurs).toEqual([10, null]);
+    expect(ciblesDuJour(programme, id, 0, lus(saisie([1, 1])), '2027-01-01').valeurs).toEqual([
+      10, 10,
+    ]);
+  });
+
+  it('les autres saisies ne changent pas', () => {
+    const notee = saisie([8, 9], { variante: 'Sans charge' });
+    const jours = [
+      jour(LUNDI, { poignet_inclinaison: notee, corde: saisie([]), pied_1: saisie([]) }),
+    ];
+    expect(enReps(programme, jours)).toEqual(jours);
   });
 
   it('exercice décoché avec ses valeurs : aucune série faite, valeurs gardées', () => {

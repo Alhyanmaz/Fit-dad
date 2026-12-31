@@ -35,9 +35,8 @@ it('dosage d’un soin : séries et reps en toutes lettres', () => {
   expect(dosageDuSoin(exercice('mollet'), 2)).toBe('3 séries × 8 à 15 reps par pied');
   expect(dosageDuSoin(exercice('chin_tuck'), 0)).toBe('2 séries × 10 reps');
   expect(dosageDuSoin(exercice('doorway'), 0)).toBe('2 séries × 30 s');
-  expect(dosageDuSoin(exercice('poignet_inclinaison'), 0)).toBe(
-    '2 séries × 10 reps lentes, sans charge',
-  );
+  expect(dosageDuSoin(exercice('poignet_inclinaison'), 0)).toBe('2 séries × 10 reps');
+  expect(dosageDuSoin(exercice('pouce_iso'), 0)).toBe('5 séries × 1 rep de 20 s, 60 s de repos');
   expect(dosage(exercice('ring_rows'), 0)).toBe('10 à 20 reps');
 });
 

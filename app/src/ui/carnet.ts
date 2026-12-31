@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Programme } from '../data/schema';
 import type { Fiche } from '../domain/blessures';
 import type { DateIso } from '../domain/dates';
@@ -6,6 +6,7 @@ import type { TestDeCycle } from '../domain/jeu';
 import type { Remarque } from '../domain/remarques';
 import { niveauDeDepart, type EtatDeNiveau } from '../domain/progression';
 import { jourVide, type Jour } from '../domain/seance';
+import { enReps } from '../domain/series';
 import {
   annulerLImport,
   Base,
@@ -78,10 +79,15 @@ export function useCarnet(programme: Programme | null): ChargeDuCarnet {
     );
   }, []);
 
+  const jours = useMemo(
+    () => (programme && donnees ? enReps(programme, donnees.jours) : []),
+    [programme, donnees],
+  );
+
   if (erreur) return { etat: 'erreur', message: erreur };
   if (!donnees || !programme) return { etat: 'charge' };
 
-  const { jours, niveaux, tests, blessures, remarques } = donnees;
+  const { niveaux, tests, blessures, remarques } = donnees;
   const options = { ...optionsVides(), ...donnees.options };
   return {
     etat: 'pret',

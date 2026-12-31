@@ -1,6 +1,6 @@
-import type { Exercice } from '../data/schema';
+import type { Exercice, Programme } from '../data/schema';
 import { adapterLesValeurs, auHaut, nomDuNiveau, seriesFaites, type Cibles } from './progression';
-import type { Saisie } from './seance';
+import type { Jour, Saisie } from './seance';
 
 /**
  * Valider chaque série séparément, à n'importe quel moment de la journée (docs/SPEC.md §3.3).
@@ -43,6 +43,30 @@ export function saisieDuJour(ex: Exercice, niveau: number, saisie: Saisie | unde
   if (!saisie.fait && !saisie.prevues && seriesFaites(ex, niveau, saisie.valeurs))
     return { ...saisie, valeurs: vide(ex, niveau), prevues: saisie.valeurs };
   return saisie;
+}
+
+/**
+ * Un exercice qui n'avait que des cases, et dont on note maintenant les répétitions : ses séries
+ * cochées valent le dosage prévu, pas « 1 rep ». Ces saisies-là n'ont pas de variante.
+ */
+export function enReps(programme: Programme, jours: readonly Jour[]): Jour[] {
+  const convertir = (id: string, s: Saisie): Saisie => {
+    const ex = programme.exercices[id];
+    const n = ex?.niveaux?.[s.niveau];
+    if (!n || s.variante !== null) return s;
+    const { valeurs } = saisieDuJour(ex, s.niveau, s);
+    return {
+      ...s,
+      valeurs: valeurs.map((v) => (pleine(v) ? n.min : null)),
+      variante: nomDuNiveau(n),
+    };
+  };
+  return jours.map((j) => ({
+    ...j,
+    saisies: Object.fromEntries(
+      Object.entries(j.saisies).map(([id, s]) => [id, convertir(id, s)] as const),
+    ),
+  }));
 }
 
 /** Le côté d'un rang : 0 à gauche, 1 à droite ; toujours 0 sans les deux pieds. */

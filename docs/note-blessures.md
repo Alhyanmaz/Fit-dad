@@ -31,8 +31,8 @@ Noms choisis par José le 29/12/2026. Séries et reps toujours écrites en toute
 | | Éversion de cheville à l'élastique | 3 séries × 12 à 20 reps, retour en 3 s | Reps par série, pied gauche et pied droit |
 | Pied et cheville, jour B | Adduction du pied à l'élastique | 3 séries × 12 à 20 reps, retour en 3 s | Pareil |
 | | Relevé tibial | 3 séries × 8 à 15 reps | Reps par série ; par pied au dernier niveau |
-| Poignet | Extension isométrique du pouce, dès le premier jour | 1 série × 5 reps de 20 s, 60 s de repos entre les reps | Case, avec minuteur |
-| | Relevé de poignet, dès le premier jour | 2 séries × 10 reps lentes, sans charge | Case |
+| Poignet | Extension isométrique du pouce, dès le premier jour | 5 séries × 1 rep de 20 s, 60 s de repos | Une case par série, avec minuteur |
+| | Relevé de poignet, dès le premier jour | 2 séries × 10 reps, sans charge | Reps par série, dosage fixe |
 | Cou et épaules | Rétraction cervicale | 2 séries × 10 reps, tenue de 5 s | Reps par série |
 | | Étirement pectoraux | 2 séries × 30 s | Secondes par série, avec minuteur |
 
