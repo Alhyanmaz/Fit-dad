@@ -2,7 +2,7 @@
 
 ## État
 
-- **« + 1 série » et nouvelle saisie de deux exercices de « Blessures »** : codés le 31/12 sur la branche `ccr-5400ddd2-jcuhr3`, à partir de `main`. **Pas encore en ligne** : la fusion attend l'accord de José. Règles : `docs/SPEC.md` §3.3.
+- **« + 1 série » et nouvelle saisie de deux exercices de « Blessures »** : codés et fusionnés dans `main` le 31/12, avec l'accord de José. Règles : `docs/SPEC.md` §3.3.
 - **Une case par série** : codée et fusionnée dans `main` le 31/12, avec l'accord de José. Règles : `docs/SPEC.md` §3.3 ; décision : 31/12/2026.
 - **Onglet « Blessures », nouveaux noms des exercices et crayon « Changements souhaités » : codés et fusionnés dans `main` le 30/12**, avec l'accord de José. Règles : `docs/SPEC.md` §5.7 et §5.8 ; décisions : 29 et 30/12/2026.
 - La branche `v2` n'a pas ce code, et `main` n'a pas les images du printemps : ramener `main` dans `v2` avant d'y travailler.
@@ -15,11 +15,10 @@
 
 ## Prochaine étape
 
-1. **Accord de José, puis fusion** dans `main` de « + 1 série » et des deux exercices.
-2. **Du 27/12 au 03/01** : essai sur le Pixel, corrections. José voit le bandeau « Nouvelle version prête » et touche « Recharger ». Il note ses remarques avec le crayon, puis « Copier pour Claude ».
-3. **04/01/2027** : première séance, un jour A.
-4. **18/01** : l'avatar passe à l'étape 2. **01/02** : premier test. **Avant le 08/03**, semaine du deuxième test : mettre en ligne les images du printemps (build, tous les contrôles, accord de José).
-5. Ensuite : courbes par exercice, mesure hebdomadaire.
+1. **Du 27/12 au 03/01** : essai sur le Pixel, corrections. José voit le bandeau « Nouvelle version prête » et touche « Recharger ». Il note ses remarques avec le crayon, puis « Copier pour Claude ».
+2. **04/01/2027** : première séance, un jour A.
+3. **18/01** : l'avatar passe à l'étape 2. **01/02** : premier test. **Avant le 08/03**, semaine du deuxième test : mettre en ligne les images du printemps (build, tous les contrôles, accord de José).
+4. Ensuite : courbes par exercice, mesure hebdomadaire.
 
 ```
 Pars de main. Lis CLAUDE.md et docs/reprise.md. Voici mes retours d'essai sur le Pixel : …
